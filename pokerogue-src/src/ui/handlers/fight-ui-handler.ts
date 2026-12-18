@@ -132,7 +132,7 @@ export class FightUiHandler extends UiHandler implements InfoToggle {
     if (pokemon.summonData.turnCount <= 1) {
       this.setCursor(0);
     } else {
-      this.setCursor(this.fieldIndex ? this.cursor2 : this.cursor);
+      this.setCursor(pokemon.getMoveset()[this.getCursor()] ? this.getCursor() : 0);
     }
     this.displayMoves();
     this.toggleInfo(false); // in case cancel was pressed while info toggle is active
@@ -291,6 +291,11 @@ export class FightUiHandler extends UiHandler implements InfoToggle {
   }
 
   setCursor(cursor: number): boolean {
+    // Never select an empty slot on a partially filled moveset.
+    const pokemon = (globalScene.phaseManager.getCurrentPhase() as CommandPhase).getPokemon();
+    if (!pokemon.getMoveset()[cursor]) {
+      return false;
+    }
     const ui = this.getUi();
 
     this.moveInfoOverlay.clear();
