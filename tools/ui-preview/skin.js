@@ -233,6 +233,38 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 .sheet .skill.source em{color:#87d9d0;margin-left:18px}
 .sheet .moveHint{border-top:1px solid #ffffff26;margin-top:30px;padding-top:24px;font-size:24px;color:#ccdbec}
 .sheet .moveHint b{color:#ffcb98}
+
+.sheet .draft{display:grid;grid-template-columns:464px 1fr;gap:44px;margin-top:24px}
+.draft .candidates{display:grid;gap:12px;grid-auto-rows:201px}
+.draft.six .candidates{grid-auto-rows:95px}
+.sheet .draft .row{justify-content:flex-start;gap:20px;padding:0 16px}
+.draft .face{display:grid;place-items:center;width:184px}
+.six .face{width:95px}
+.draft .face .mon{max-height:180px;max-width:180px;background-size:contain;background-position:center;background-repeat:no-repeat}
+.six .face .mon{max-height:90px;max-width:90px}
+.draft .candidate{display:grid;gap:12px;min-width:0;font-size:28px}
+.draft.six .candidate{grid-template-columns:1fr auto;align-items:center;flex:1;gap:5px;font-size:24px}
+.draft .candidate strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.draft .candidate small,.draft .label{color:#a5c3df;font-size:20px;letter-spacing:1px}
+.draft.six small{grid-column:1/-1}
+.draft .details{padding:0 4px;font-size:22px}
+.draft .lineup{min-height:42px}
+.draft .ability{min-height:111px;padding:10px 18px;background:#ffffff09;border-left:3px solid #ffc699;line-height:1.42}
+.draft .ability b{font-size:26px;color:#ffcd9d}
+.draft .traits{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin:7px 0 16px}
+.draft .traits b{display:block;margin-top:9px;height:7px;background:#08172c}
+.draft .traits i{display:block;height:7px;background:#80d8c2;clip-path:none}
+.draft .attack{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:18px;border-top:1px solid #ffffff24;min-height:91px;padding:5px 0}
+.draft .attack strong{display:flex;align-items:center;gap:7px;font-size:22px}
+.draft .attack small{display:block;white-space:nowrap;font:18px/1.7 "Microsoft Yahei";color:#b3cbe3}
+.draft .attack .effect{font:20px/1.35 "Microsoft Yahei";color:#e3ebf6}
+.sheet .saveRows{display:grid;gap:13px;margin-top:27px}
+.sheet .saveRows .row{height:116px;display:grid;grid-template-columns:130px 1fr 470px;gap:30px}
+.saveRows .slotNum{color:#a6c8e8;font:30px Consolas;border-right:1px solid #ffffff35}
+.saveRows .sel .slotNum{color:#ffcd9f}
+.saveRows .subline{display:block;color:#b7cce2;font-size:21px;margin-top:8px}
+.saveRows .icons{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.saveRows strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px;font-size:26px}
 </style><main></main>`;
 	const main = dom.querySelector("main");
 	root.style.cssText = "position:fixed;z-index:9999;pointer-events:none";
@@ -1480,79 +1512,168 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			textOf(h.titleText) || "选择一只宝可梦",
 		);
 	}
+	function savePage(h) {
+		const slots = h.sessionSlots || [],
+			index = h.cursor + (h.scrollCursor || 0);
+		const rows = slots
+			.map((slot, i) => {
+				const data = slot.saveData,
+					parts = slot.list.filter((o) => o.visible && o.text).map(textOf);
+				const icons = [];
+				function collect(o) {
+					if (!o?.visible) return;
+					if (o.texture?.key?.includes("pokemon_icons"))
+						icons.push(tile(o, 68));
+					else o.list?.forEach(collect);
+				}
+				collect(slot);
+				const title = slot.malformed
+					? "存档异常"
+					: data
+						? parts[0] || esc(data.name)
+						: slot.hasData === false
+							? "空存档"
+							: parts[0] || "读取中…";
+				return listRow(
+					i === index,
+					'<span class="slotNum"># ' +
+						String(i + 1).padStart(2, "0") +
+						"</span><span><strong>" +
+						title +
+						"</strong>" +
+						(data
+							? '<span class="subline">' +
+								parts.slice(1, 4).join("　") +
+								"</span>"
+							: "") +
+						'</span><span class="icons">' +
+						icons.slice(0, 6).join("") +
+						"</span>",
+				);
+			})
+			.join("");
+		return shell(
+			"存档",
+			"SAVE DATA",
+			'<div class="saveRows">' + rows + "</div>",
+			textOf(h.message) || "↑ ↓　选择存档",
+		);
+	}
 	function starterPage(s, h) {
-		if (!h.filteredStarterIds?.length || h.filteredStarterIds.length > 6)
-			return "";
-		const items = h.filteredStarterIds.map(
-				(id, i) =>
-					h.randomStarters?.find((r) => r.id === id) || {
-						id,
-						shiny: h.starterContainers[i]?.shinyIcons?.some((o) => o.visible),
-					},
-			),
-			card = items
-				.map(({ id, shiny }, i) => {
-					const c = h.starterContainers[i],
-						sp = c.species;
-					if (!sp) return "";
-					const pick = h.partyStarterIds?.includes(id);
-					const art = initialSprite(
-						s,
-						sp,
-						shiny,
-						items.length > 3 ? 156 : 252,
-						c.icon,
-					);
-					return listRow(
-						(h.cursorObj.visible && h.cursor === i) ||
-							(h.partyCursorObj?.visible &&
-								h.partyStarterIds[h.partyIconsCursorIndex] === id),
-						'<span class="sub">No. ' +
-							String(id).padStart(4, "0") +
-							'</span><span class="mini" style="height:298px">' +
-							art +
-							'</span><span style="font-size:29px">' +
-							starterName(h, id, sp) +
-							(shiny ? " ★" : "") +
-							"</span><span>" +
-							badge(sp.type1) +
-							(sp.type2 != null && sp.type2 >= 0 ? badge(sp.type2) : "") +
-							"</span><em>" +
-							(pick ? "已选择" : "") +
-							"</em>",
-						'item" style="height:482px',
-					);
-				})
-				.join("");
-		const a = h.starterSummary;
-		const notes = h.showIvsMode
-			? visibleText(a.statsContainer)
-			: [
-					"特性　" + textOf(a.pokemonAbilityText),
-					"性格　" + textOf(a.pokemonNatureText),
-					"招式　" +
-						a.pokemonMoveLabels
-							.map(textOf)
-							.filter((t) => t !== "-")
-							.join(" · "),
-				];
+		const ids = h.filteredStarterIds;
+		if (!ids?.length || ids.length > 6) return "";
+		const test = ids.length > 3,
+			preview = h.getStarterPreview?.(),
+			a = h.starterSummary;
+		const cards = ids
+			.map((id, i) => {
+				const c = h.starterContainers[i],
+					sp = c?.species;
+				if (!sp) return "";
+				const shiny = h.randomStarters?.find((r) => r.id === id)?.shiny,
+					pick = h.partyStarterIds.includes(id);
+				return listRow(
+					(h.cursorObj.visible && h.cursor === i) ||
+						(h.partyCursorObj?.visible &&
+							h.partyStarterIds[h.partyIconsCursorIndex] === id),
+					'<span class="face">' +
+						initialSprite(s, sp, shiny, test ? 88 : 178, c.icon) +
+						'</span><span class="candidate"><small>No. ' +
+						String(id).padStart(4, "0") +
+						(pick ? "　✓ 已选" : "") +
+						"</small><strong>" +
+						starterName(h, id, sp) +
+						(shiny ? " ★" : "") +
+						"</strong><span>" +
+						badge(sp.type1) +
+						(sp.type2 >= 0 && sp.type2 != null ? badge(sp.type2) : "") +
+						"</span></span>",
+				);
+			})
+			.join("");
+		const ivs = preview?.ivs || [],
+			ability = preview?.ability;
+		const traits = ivs
+			.map(
+				(n, i) =>
+					'<span class="lineup">' +
+					["HP", "攻击", "防御", "特攻", "特防", "速度"][i] +
+					"<em>" +
+					n +
+					"</em></span>",
+			)
+			.map(
+				(t, i) =>
+					"<div>" +
+					t +
+					'<b><i style="width:' +
+					(ivs[i] / 31) * 100 +
+					'%"></i></b></div>',
+			)
+			.join("");
+		const moves = (preview?.moves || [])
+			.filter(Boolean)
+			.map((m) => {
+				const effect = strip(m.effect);
+				return (
+					'<div class="attack"><span><strong>' +
+					badge(m.type) +
+					category(m.category) +
+					esc(m.name) +
+					"</strong><small>威力 " +
+					(m.power > 0 ? m.power : "—") +
+					"　命中 " +
+					(m.accuracy > 0 ? m.accuracy : "—") +
+					"　PP " +
+					m.pp +
+					'</small></span><span class="effect" style="font-size:' +
+					(effect.length > 88 ? 16 : effect.length > 58 ? 18 : 20) +
+					'px">' +
+					effect +
+					"</span></div>"
+				);
+			})
+			.join("");
+		const details = preview
+			? '<div class="ability"><div class="lineup"><b>特性　' +
+				esc(ability.name) +
+				"</b><span>性格　" +
+				textOf(a.pokemonNatureText).replace(" (-)", "（无修正）") +
+				'</span></div><span style="font-size:' +
+				(ability.description.length > 80 ? 17 : 20) +
+				'px">' +
+				strip(ability.description) +
+				'</span></div><div class="lineup label">个体值　/ 31</div><div class="traits">' +
+				traits +
+				'</div><div class="lineup label">初始招式</div>' +
+				moves
+			: '<div class="note">' +
+				(textOf(a.pokemonAbilityText) || "选择伙伴查看资料") +
+				"　" +
+				a.pokemonMoveLabels.map(textOf).join("　") +
+				"</div>";
+		const hint = h.showIvsMode
+			? "个体值已显示　 X　返回"
+			: h.randomCursorObj.visible
+				? "▶　随机"
+				: h.startCursorObj.visible
+					? "▶　开始冒险"
+					: h.partyCursorObj?.visible
+						? "已选队伍　" + (h.partyIconsCursorIndex + 1)
+						: h.partyStarterIds.length
+							? "Enter　开始冒险"
+							: "← →　切换伙伴";
 		return shell(
 			"选择最初的伙伴",
 			"STARTER",
-			grid(items.length, card) +
-				'<div class="desc">' +
-				notes.join("　") +
-				"</div>",
-			textOf(h.message) ||
-				(h.randomCursorObj.visible
-					? "▶　随机"
-					: h.startCursorObj.visible
-						? "▶　开始冒险"
-						: h.partyCursorObj?.visible
-							? "已选队伍　" + (h.partyIconsCursorIndex + 1)
-							: h.partyStarterIds.length
-								? "Enter　开始冒险"
-								: "选择一只宝可梦"),
+			'<div class="draft ' +
+				(test ? "six" : "") +
+				'"><div class="candidates">' +
+				cards +
+				'</div><div class="details">' +
+				details +
+				"</div></div>",
+			hint,
 		);
 	}
 	function pageFor(mode, h, s, u, m) {
@@ -1637,15 +1758,16 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			case 6:
 				return storePage(s, h, m);
 			case 7:
+				return savePage(h);
 			case 40: {
-				const slots = mode === 7 ? h.sessionSlots : h.runs;
+				const slots = h.runs;
 				const start = h.scrollCursor || 0;
 				return shell(
-					mode === 7 ? "存档" : "历史记录",
-					mode === 7 ? "SAVE DATA" : "HISTORY",
+					"历史记录",
+					"HISTORY",
 					"<br>" +
 						(slots
-							?.slice(start, start + (mode === 7 ? 2 : 3))
+							?.slice(start, start + 3)
 							.map((o, i) =>
 								listRow(
 									h.cursor === i,
@@ -2220,6 +2342,11 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			maskBattleWidgets(s, u, m);
 		if (html !== prev) {
 			main.innerHTML = html;
+			const details = main.querySelector(".draft .details");
+			if (details && details.scrollHeight > 645) {
+				details.style.transformOrigin = "top left";
+				details.style.transform = "scale(" + 645 / details.scrollHeight + ")";
+			}
 			prev = html;
 		}
 	}

@@ -6,6 +6,7 @@ type HTTP_URL = `http${"" | "s"}://${string}`;
 // Declaration merging for vite's `import.meta.env`.
 
 interface ImportMetaEnv {
+  readonly VITE_STARTER_PREVIEW?: "1";
   // TODO: There doesn't appear to be a way to override Vite's definition of MODE;
   // it still shows up as "string"...
   readonly MODE: "development" | "beta" | "production" | "test" | "app";

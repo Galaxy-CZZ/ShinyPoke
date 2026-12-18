@@ -12,7 +12,7 @@ import {
   getValueReductionCandyCounts,
   POKERUS_STARTER_COUNT,
 } from "#balance/starters";
-import { allMoves } from "#data/data-lists";
+import { allAbilities, allMoves } from "#data/data-lists";
 import { Egg } from "#data/egg";
 import { getNatureName } from "#data/nature";
 import type { PokemonSpecies } from "#data/pokemon-species";
@@ -624,8 +624,11 @@ export class StarterSelectUiHandler extends MessageUiHandler {
         }
       })();
     }
-    /* 每次进这个界面都重新抽三只 */
-    this.randomStarters = null;
+    // Returning from a submenu also calls show(), without a new run callback.
+    if (args[0] instanceof Function || import.meta.env.VITE_STARTER_PREVIEW !== "1") {
+      this.randomStarters = null;
+      this.starterRolls.clear();
+    }
 
     /* 图鉴基础解锁：只点亮「非闪光 + 双性别 + 默认变体 + 默认形态」。
        闪光位留空，抽到闪光个体后才写入（用过才解锁）。
@@ -2096,6 +2099,48 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     return [isDupe, removeIndex];
   }
 
+  // Keep a candidate's preview stable until the next draft, even after removing it.
+  private readonly starterRolls = new Map<StarterSpeciesId, { ivs: number[]; abilityIndex: number }>();
+
+  private getStarterRoll(starterId: StarterSpeciesId) {
+    const cached = this.starterRolls.get(starterId);
+    if (cached) return cached;
+    /* 本项目：IV 真随机（原版靠扭蛋提升上限，0 表示未提升，不是「随机」） */
+    const rolledIvs = [0, 0, 0, 0, 0, 0].map(() => Math.floor(Math.random() * 32));
+
+    /* 特性随机：第一 / 第二特性都可选，隐藏特性 10% 概率直接给 */
+    const speciesForAbility = speciesDataRegistry.getSpecies(starterId);
+    const hasSecondAbility = speciesForAbility.ability2 !== speciesForAbility.ability1;
+    const hasHiddenAbility =
+      speciesForAbility.abilityHidden !== speciesForAbility.ability1
+      && speciesForAbility.abilityHidden !== AbilityId.NONE;
+    let rolledAbilityIndex = 0;
+    if (hasHiddenAbility && Math.random() < 0.1) {
+      rolledAbilityIndex = 2;
+    } else if (hasSecondAbility) {
+      rolledAbilityIndex = Math.random() < 0.5 ? 0 : 1;
+    }
+
+
+    const result = { ivs: rolledIvs, abilityIndex: rolledAbilityIndex };
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1") this.starterRolls.set(starterId, result);
+    return result;
+  }
+
+  public getStarterPreview() {
+    const id = this.lastStarterId;
+    if (import.meta.env.VITE_STARTER_PREVIEW !== "1" || !id) return;
+    const roll = this.starterRolls.get(id);
+    if (!roll) return;
+    const { formIndex } = getStarterDetailsFromPreferences(id, this.starterPreferences[id]);
+    const form = speciesDataRegistry.getPokemonSpeciesForm(id, formIndex);
+    return {
+      ivs: roll.ivs,
+      ability: allAbilities[form.getAbility(roll.abilityIndex)],
+      moves: (this.starterMoveset ?? []).map(id => allMoves[id]),
+    };
+  }
+
   private addToParty(
     starterId: StarterSpeciesId,
     dexAttr: bigint,
@@ -2123,21 +2168,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
 
     const { dexEntry, starterDataEntry } = getStarterData(starterId);
 
-    /* 本项目：IV 真随机（原版靠扭蛋提升上限，0 表示未提升，不是「随机」） */
-    const rolledIvs = [0, 0, 0, 0, 0, 0].map(() => Math.floor(Math.random() * 32));
-
-    /* 特性随机：第一 / 第二特性都可选，隐藏特性 10% 概率直接给 */
-    const speciesForAbility = speciesDataRegistry.getSpecies(starterId);
-    const hasSecondAbility = speciesForAbility.ability2 !== speciesForAbility.ability1;
-    const hasHiddenAbility =
-      speciesForAbility.abilityHidden !== speciesForAbility.ability1
-      && speciesForAbility.abilityHidden !== AbilityId.NONE;
-    let rolledAbilityIndex = 0;
-    if (hasHiddenAbility && Math.random() < 0.1) {
-      rolledAbilityIndex = 2;
-    } else if (hasSecondAbility) {
-      rolledAbilityIndex = Math.random() < 0.5 ? 0 : 1;
-    }
+    const { ivs, abilityIndex: rolledAbilityIndex } = this.getStarterRoll(starterId);
 
     /* 闪光只看本次抽签结果 */
     const candidate = this.randomStarters?.find(r => r.id === starterId);
@@ -2157,7 +2188,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
       pokerus: this.pokerusSpeciesIds.includes(starterId),
       nickname: this.starterPreferences[starterId]?.nickname,
       teraType,
-      ivs: rolledIvs,
+      ivs: ivs.slice(),
     };
 
     this.partyStarters.push(starter);
@@ -2288,6 +2319,9 @@ export class StarterSelectUiHandler extends MessageUiHandler {
         picked.push({ id, shiny });
       }
       this.randomStarters = picked;
+      if (import.meta.env.VITE_STARTER_PREVIEW === "1") {
+        for (const { id } of picked) this.getStarterRoll(id);
+      }
     }
     this.filteredStarterIds = this.randomStarters.map(r => r.id);
   }
@@ -2565,6 +2599,8 @@ export class StarterSelectUiHandler extends MessageUiHandler {
    */
   private setStarterDetails(starterId: StarterSpeciesId, save = true): void {
     const starterDetails = getStarterDetailsFromPreferences(starterId, this.starterPreferences[starterId]);
+    const roll = this.starterRolls.get(starterId);
+    if (roll) starterDetails.abilityIndex = roll.abilityIndex;
     const { shiny, variant, female, formIndex, abilityIndex, natureIndex, teraType } = starterDetails;
 
     this.starterSummary.setStarterDetails(starterId, starterDetails);
