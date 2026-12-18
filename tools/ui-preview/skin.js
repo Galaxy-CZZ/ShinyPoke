@@ -210,6 +210,22 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 
 
 .sheet .rewards .item{height:295px;font-size:26px;gap:25px}.sheet .rewards .items{margin:70px 0 36px}.sheet .rewards .item .mon{transform:scale(1.5);margin:14px}.sheet .rewards .item em{font-size:22px!important}.sheet .rewards+.items{margin-bottom:45px}.sheet .setting span.dim{font-size:21px}
+
+.condition{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;padding:2px 8px 2px 5px;border-radius:5px;color:white;font:700 18px/24px "Microsoft Yahei";letter-spacing:1px}
+.condition svg{width:21px;height:21px}
+.hud .identity{display:flex;align-items:center;gap:6px;height:36px;white-space:nowrap}
+.identity .nickname{overflow:hidden;text-overflow:ellipsis}
+.identity .glyph,.identity .condition,.identity small{flex:none}
+.identity small{margin-left:auto;font-size:20px}
+.readout{display:flex;align-items:center;justify-content:center;background:#07122577;bottom:230px}
+.readout article,.readout article *{position:static;float:none}.readout article{padding:25px 35px;background:#101f34fa;border-top:3px solid #ffc48b;width:1220px;box-shadow:0 12px 35px #03112377}
+.readout header{color:#ffcca0;font-size:29px;margin-bottom:18px}
+.readout .stages{display:grid;grid-template-columns:2.3fr repeat(7,1fr);text-align:center;align-items:center;font-size:24px;padding:10px 0;border-top:1px solid #ffffff22}
+.stages span:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.readout .zones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font:23px/1.45 "Microsoft Yahei"}
+.zones span{background:#ffffff09;padding:10px 20px;white-space:pre-line}
+.zones b{color:#add8f8;display:block;margin-bottom:6px}
+.readout p{width:auto;height:auto;padding:0;letter-spacing:normal;font:22px/1.4 "Microsoft Yahei";margin:13px 0 0}
 </style><main></main>`;
 	const main = dom.querySelector("main");
 	root.style.cssText = "position:fixed;z-index:9999;pointer-events:none";
@@ -357,8 +373,62 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				(x) => esc(x.type.name) + (x.stackCount > 1 ? " ×" + x.stackCount : ""),
 			)
 			.join("　") || "无";
+	const displayName = (p) => esc(p.getNameToRender?.() || p.name);
+	function starterName(h, id, sp) {
+		const value = h.starterPreferences?.[id]?.nickname;
+		if (value)
+			try {
+				return (
+					esc(
+						new TextDecoder().decode(
+							Uint8Array.from(atob(value), (c) => c.charCodeAt(0)),
+						),
+					) || esc(sp.getName())
+				);
+			} catch {}
+		return esc(sp.getName());
+	}
+	const conditions = [
+		null,
+		["中毒", "#7844a2", "M12 3Q1 16 8 20Q12 23 16 20Q23 16 12 3Z M9 15L10 17"],
+		[
+			"剧毒",
+			"#a32377",
+			"M7 16Q0 13 5 6Q12 0 19 6Q24 13 17 16V21H7Z M8 11h1M15 11h1M12 18v3",
+		],
+		["麻痹", "#ffdb65", "M14 2L4 14H11L9 22L20 9H13Z"],
+		["睡眠", "#4565aa", "M3 12h7l-7 8h7M13 3h8l-8 9h8"],
+		[
+			"冰冻",
+			"#8be0f1",
+			"M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3",
+		],
+		[
+			"灼伤",
+			"#bd452c",
+			"M12 2Q13 9 6 12L5 9Q0 22 12 22Q24 21 19 9L17 12Q18 6 12 2Z M10 21L12 15L15 21",
+		],
+		["濒死", "#596176", "M4 4L20 20M4 20L20 4"],
+	];
+	function condition(p) {
+		const id = p.status?.effect,
+			meta = conditions[id];
+		if (!meta) return "";
+		const [label, color, d] = meta;
+		return (
+			'<span class="condition" style="background:' +
+			color +
+			";color:" +
+			([3, 5].includes(id) ? "#162235" : "white") +
+			'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+			d +
+			'"/></svg>' +
+			label +
+			"</span>"
+		);
+	}
 	const nameOf = (p) =>
-		esc(p.name) +
+		displayName(p) +
 		(p.shiny ? " ★" : "") +
 		(p.gender === 0
 			? ' <span style="color:#99d3ff">♂</span>'
@@ -367,10 +437,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				: "");
 	function health(p) {
 		const ratio = p.hp / p.getMaxHp();
-		let status =
-			["", "中毒", "剧毒", "麻痹", "睡眠", "冰冻", "灼伤", "濒死"][
-				p.status?.effect
-			] || "";
+		const status = condition(p);
 		return (
 			'<div class="health"><b style="width:' +
 			100 * ratio +
@@ -1199,7 +1266,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			')"></span>'
 		);
 	}
-	function optionsPage(h, base, prompt, tip = "") {
+	function optionsPage(h, base, prompt, tip = "", targets = []) {
 		const selected = h.cursor + (h.scrollCursor || 0),
 			all = h.options || [],
 			first = Math.max(0, Math.min(selected - 5, all.length - 9));
@@ -1213,7 +1280,11 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					(o.disabled || o.selectable === false ? "disabled" : "") +
 					'">' +
 					(selected === first + i ? "▶　" : "　　") +
-					strip(o.label) +
+					(targets[first + i] &&
+					o.label.startsWith(targets[first + i].name + "　")
+						? displayName(targets[first + i]) +
+							strip(o.label.slice(targets[first + i].name.length))
+						: strip(o.label)) +
 					"</span>",
 			)
 			.join("");
@@ -1403,7 +1474,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 							'</span><span class="mini" style="height:298px">' +
 							art +
 							'</span><span style="font-size:29px">' +
-							esc(sp.getName()) +
+							starterName(h, id, sp) +
 							(shiny ? " ★" : "") +
 							"</span><span>" +
 							badge(sp.type1) +
@@ -1695,11 +1766,96 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				base,
 				base && prompt && base.includes(prompt.slice(0, -1)) ? "" : prompt,
 				tip,
+				baseMode === 4 && mode === 15 ? s.getPlayerParty() : [],
 			);
 		}
 		return pageFor(mode, h, s, u, m);
 	}
 
+	function readout(s) {
+		const mons = [...s.getEnemyField(), ...s.getPlayerField()].filter(
+			(p) => p?.battleInfo?.visible,
+		);
+		const arena = s.arenaFlyout,
+			field = arena?.flyoutParent?.alpha > 0;
+		if (field) hide(arena);
+		let body = "";
+		if (mons.some((p) => p.battleInfo.statsContainer?.alpha > 0)) {
+			const row = (cells) =>
+				'<div class="stages">' +
+				cells.map((v) => "<span>" + v + "</span>").join("") +
+				"</div>";
+			body =
+				"<header>能力变化</header>" +
+				row([
+					"宝可梦",
+					"攻击",
+					"防御",
+					"特攻",
+					"特防",
+					"速度",
+					"命中",
+					"闪避",
+				]) +
+				mons
+					.map((p) =>
+						row([
+							displayName(p),
+							...Array.from({ length: 7 }, (_, i) => {
+								const n = p.getStatStage(i + 1);
+								return n
+									? '<b style="color:' +
+											(n > 0 ? "#91ecc2" : "#ffa49a") +
+											'">' +
+											(n > 0 ? "▲ +" : "▼ ") +
+											n +
+											"</b>"
+									: '<span style="color:#8094ab">—</span>';
+							}),
+						]),
+					)
+					.join("");
+		} else {
+			if (field) {
+				const zone = (label, t) =>
+					"<span><b>" +
+					label +
+					"</b>" +
+					((t?.text || "")
+						.trim()
+						.split("\n")
+						.map((l) => strip(l) + (l.includes("[s=") ? "（已失效）" : ""))
+						.join("\n") || "无") +
+					"</span>";
+				body =
+					"<header>天气与场地　" +
+					(["清晨", "白天", "黄昏", "夜晚"][s.arena?.getTimeOfDay?.()] || "") +
+					'</header><div class="zones">' +
+					zone("我方", arena.flyoutTextPlayer) +
+					zone("天气与全场效果", arena.flyoutTextField) +
+					zone("对方", arena.flyoutTextEnemy) +
+					"</div>";
+			}
+			for (const p of s.getEnemyField()) {
+				const f = p?.battleInfo?.flyoutMenu;
+				if (!f?.flyoutVisible) continue;
+				const moves = f.flyoutText
+					.filter(
+						(t) => t?.visible && t.text && !/^[?？]+$/.test(t.text.trim()),
+					)
+					.map(textOf);
+				body +=
+					"<p>" +
+					displayName(p) +
+					"　" +
+					(moves.join("　·　") || "暂无已知招式") +
+					"</p>";
+			}
+		}
+		return body
+			? '<section class="readout"><article>' + body + "</article></section>"
+			: "";
+	}
 	function hpPanel(s, mode, player, moves, selected) {
 		let html = "";
 		const field = s.getPlayerField();
@@ -1715,22 +1871,15 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					"px;" +
 					(player === p ? "border-color:#ffb17c" : "") +
 					'">' +
-					esc(p.name) +
-					"　" +
+					'<span class="identity"><span class="nickname">' +
+					displayName(p) +
+					"</span>" +
 					p.getTypes().map(badge).join("") +
-					(["", "毒", "剧毒", "麻痹", "睡眠", "冰冻", "灼伤", "濒死"][
-						p.status?.effect
-					]
-						? '<span style="color:#ffd096;font-size:19px">' +
-							["", "毒", "剧毒", "麻痹", "睡眠", "冰冻", "灼伤", "濒死"][
-								p.status.effect
-							] +
-							"</span>"
-						: "") +
+					condition(p) +
 					"<small>Lv." +
 					p.level +
 					(a ? "　" + p.hp + "/" + p.getMaxHp() : "") +
-					'</small><div class="hp"><div style="width:' +
+					'</small></span><div class="hp"><div style="width:' +
 					hp +
 					"%;background:" +
 					(hp < 20 ? "#fd7970" : hp < 50 ? "#ffd079" : "#8fe4ba") +
@@ -1873,7 +2022,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 							.map((o) => o.text);
 						html +=
 							'<div style="left:100px;top:725px;color:#ffcfac;font-size:36px">' +
-							esc(player.name) +
+							displayName(player) +
 							'<br><span style="color:white;font-size:29px">该怎么办？</span></div>';
 						if (h.teraButton?.visible)
 							html +=
@@ -1972,6 +2121,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		if (on && h)
 			html +=
 				triggerExtra(s, u, mode, h, m) + (dialogue ? "" : liveBars(s, mode, m));
+		if (
+			on &&
+			[0, 2, 3, 5].includes(mode) &&
+			!dialogue &&
+			s.currentBattle?.started
+		)
+			html += readout(s);
 		// CommandPhase can briefly switch to MESSAGE before SelectTargetPhase.
 		const bridge =
 			on &&
