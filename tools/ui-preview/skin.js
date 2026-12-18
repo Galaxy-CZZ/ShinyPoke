@@ -226,6 +226,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 .zones span{background:#ffffff09;padding:10px 20px;white-space:pre-line}
 .zones b{color:#add8f8;display:block;margin-bottom:6px}
 .readout p{width:auto;height:auto;padding:0;letter-spacing:normal;font:22px/1.4 "Microsoft Yahei";margin:13px 0 0}
+
+.learnLevel{display:inline-block;width:118px;color:#aad3ef;font:22px "Microsoft Yahei";font-variant-numeric:tabular-nums}
+.choose .learnLevel{color:inherit}
+.sheet .skill.source{box-shadow:inset 0 0 0 2px #87d9d0}
+.sheet .skill.source em{color:#87d9d0;margin-left:18px}
+.sheet .moveHint{border-top:1px solid #ffffff26;margin-top:30px;padding-top:24px;font-size:24px;color:#ccdbec}
+.sheet .moveHint b{color:#ffcb98}
 </style><main></main>`;
 	const main = dom.querySelector("main");
 	root.style.cssText = "position:fixed;z-index:9999;pointer-events:none";
@@ -606,7 +613,9 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				row("距离下一等级", texts.at(-1) || "");
 			help += "　　 Z　查看" + (iv ? "能力值" : "个体值");
 		} else {
-			const idx = h.moveCursor ?? 0,
+			const selecting = !!h.moveSelect,
+				swapping = selecting && h.selectedMoveIndex >= 0,
+				idx = selecting ? h.moveCursor : -1,
 				moves = p.getMoveset(),
 				move = idx === 4 ? h.newMove : moves[idx]?.getMove();
 			body =
@@ -614,13 +623,14 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					.map(
 						(m, i) =>
 							'<div class="row skill ' +
-							(idx === i ? "sel" : "") +
+							(idx === i ? "sel " : "") +
+							(swapping && h.selectedMoveIndex === i ? "source" : "") +
 							'"><span>' +
 							badge(m.getMove().type) +
 							category(m.getMove().category) +
 							"</span>" +
 							esc(m.getName()) +
-							(h.selectedMoveIndex === i ? "<em>交换中</em>" : "") +
+							(swapping && h.selectedMoveIndex === i ? "<em>待交换</em>" : "") +
 							'<span class="digits">PP　' +
 							(m.getMovePp() - m.ppUsed) +
 							" / " +
@@ -649,7 +659,18 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						strip(move.effect) +
 						"</div>"
 					: "");
-			help = "↑ ↓　选择招式　　 Z　招式操作";
+			if (!selecting)
+				body +=
+					'<div class="moveHint">按 <b>Z</b> 查看招式详情或调整顺序</div>';
+			help = !selecting
+				? "↑ ↓　切换宝可梦　　 Z　选择招式"
+				: idx === 4 && !h.newMove
+					? "↑ ↓　选择招式　　 Z　退出选择"
+					: h.newMove
+						? "↑ ↓　选择招式　　 Z　确认"
+						: swapping
+							? "↑ ↓　选择交换位置　　 Z　确认交换"
+							: "↑ ↓　选择招式　　 Z　招式操作";
 		}
 		return (
 			'<section class="sheet"><header><span>宝可梦概要<small>SUMMARY</small></span><span class="tabs">' +
@@ -674,7 +695,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			body +
 			"</div></div><footer><span>" +
 			help +
-			'</span><span class="dim">← →　分页　　 X　返回</span></footer></section>'
+			'</span><span class="dim">' +
+			(t === 2 && h.moveSelect
+				? h.newMove
+					? "X　取消"
+					: "X　退出选择"
+				: "← →　分页　　 X　返回") +
+			"</span></footer></section>"
 		);
 	}
 
@@ -1266,7 +1293,18 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			')"></span>'
 		);
 	}
-	function optionsPage(h, base, prompt, tip = "", targets = []) {
+	function dexLabel(label, levels, index) {
+		const level = levels?.[index]?.[0];
+		if (level == null) return strip(label);
+		const tag = level > 0 ? "Lv. " + level : level === 0 ? "进化时" : "回忆";
+		return (
+			'<span class="learnLevel">' +
+			tag +
+			"</span>" +
+			strip(label.replace(/^\s*\d*\s+/u, ""))
+		);
+	}
+	function optionsPage(h, base, prompt, tip = "", targets = [], levels) {
 		const selected = h.cursor + (h.scrollCursor || 0),
 			all = h.options || [],
 			first = Math.max(0, Math.min(selected - 5, all.length - 9));
@@ -1284,7 +1322,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					o.label.startsWith(targets[first + i].name + "　")
 						? displayName(targets[first + i]) +
 							strip(o.label.slice(targets[first + i].name.length))
-						: strip(o.label)) +
+						: dexLabel(o.label, levels, first + i)) +
 					"</span>",
 			)
 			.join("");
@@ -1736,11 +1774,17 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			const dex = baseMode === 31 ? u.handlers[31] : null;
 			const move = dex?.moveInfoOverlay,
 				info = dex?.infoOverlay;
+			const levels = dex?.cursor === 2 ? dex.levelMoves : null;
+			const type =
+				"normal fighting flying poison ground rock bug ghost steel fire water grass electric psychic ice dragon dark fairy stellar"
+					.split(" ")
+					.indexOf(move?.typ?.frame?.name);
 			const kind = ["physical", "special", "status"].indexOf(
 				move?.cat?.frame?.name,
 			);
 			const desc = move?.visible
-				? (kind >= 0 ? category(kind) + "　" : "") +
+				? (type >= 0 ? badge(type) + " " : "") +
+					(kind >= 0 ? category(kind) + "　" : "") +
 					"威力 " +
 					textOf(move.pow) +
 					"　命中 " +
@@ -1754,8 +1798,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					: "";
 			const tip = desc
 				? '<aside style="left:85px;right:auto;width:610px;box-sizing:border-box"><strong>' +
-					strip(
+					dexLabel(
 						h.options?.[h.cursor + (h.scrollCursor || 0)]?.label || "说明",
+						levels,
+						h.cursor + (h.scrollCursor || 0),
 					) +
 					'</strong><span class="pick">' +
 					desc.replaceAll("\n", "") +
@@ -1767,6 +1813,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				base && prompt && base.includes(prompt.slice(0, -1)) ? "" : prompt,
 				tip,
 				baseMode === 4 && mode === 15 ? s.getPlayerParty() : [],
+				levels,
 			);
 		}
 		return pageFor(mode, h, s, u, m);
