@@ -26,8 +26,47 @@ SOFTWARE.
 	let masked = [],
 		lift = [],
 		game;
+	// Render-only offsets. Restore before the next Phaser update.
+	let slides = [],
+		introBattle,
+		waiting = false,
+		entryAt = null;
+	function stageTrainers(s) {
+		const b = s.currentBattle,
+			t = b?.trainer;
+		if (b !== introBattle || !on) {
+			introBattle = b;
+			waiting = false;
+			entryAt = null;
+		}
+		if (!on || !t) return;
+		if (
+			!b.started &&
+			t.config?.dialogueColor != null &&
+			t.getKey?.()?.startsWith("idol_")
+		) {
+			waiting = true;
+			hide(t);
+			hide(s.trainer);
+			return;
+		}
+		if (waiting && b.started) {
+			waiting = false;
+			entryAt = performance.now();
+		}
+		if (entryAt === null) return;
+		const progress = Math.min(1, (performance.now() - entryAt) / 520);
+		if (progress >= 1) {
+			entryAt = null;
+			return;
+		}
+		const dx = (s.scaledCanvas.width + 60) * (1 - progress) ** 3;
+		if (s.trainer) slides.push([s.trainer, -dx]);
+		slides.push([t, dx]);
+	}
 	function up() {
 		safeTick();
+		for (const [o, dx] of slides) o.x += dx;
 		for (const o of masked)
 			if (o?.alpha) {
 				hidden.push([o, o.alpha]);
@@ -36,6 +75,8 @@ SOFTWARE.
 		for (const o of lift) o.y -= o === lift[0] ? 13 : 22;
 	}
 	function down() {
+		for (const [o, dx] of slides) o.x -= dx;
+		slides = [];
 		restore();
 		for (const o of lift) o.y += o === lift[0] ? 13 : 22;
 	}
@@ -826,7 +867,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		return detailBox("操作提示", [textOf(h.message)]);
 	}
 	function triggerExtra(s, u, mode, h, m) {
-		if (!on || u.overlayActive) return "";
+		if (!on) return "";
 		if (h.tutorialActive) return guide(h);
 		if (h.moveInfoOverlay?.visible && [3, 6, 8, 10].includes(mode))
 			return movePanel(h.moveInfoOverlay);
@@ -1089,7 +1130,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		hide(m.bg);
 		hide(m.message.parentContainer);
 		return (
-			'<section class="shade" style="background:linear-gradient(transparent 65%,#101d31f5 78%,#101d31)"><div style="left:95px;top:733px;color:#ffc99b">选择目标　　<span style="color:white">' +
+			'<section class="shade" style="background:linear-gradient(transparent 68%,#101d31f5 75%,#101d31)"><div style="left:95px;top:733px;color:#ffc99b">选择目标　　<span style="color:white">' +
 			nameOf(p) +
 			"　" +
 			p.getTypes().map(badge).join("") +
@@ -1624,8 +1665,12 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			const dex = baseMode === 31 ? u.handlers[31] : null;
 			const move = dex?.moveInfoOverlay,
 				info = dex?.infoOverlay;
+			const kind = ["physical", "special", "status"].indexOf(
+				move?.cat?.frame?.name,
+			);
 			const desc = move?.visible
-				? "威力 " +
+				? (kind >= 0 ? category(kind) + "　" : "") +
+					"威力 " +
 					textOf(move.pow) +
 					"　命中 " +
 					textOf(move.acc) +
@@ -1698,7 +1743,12 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			});
 		return html;
 	}
-	let dialogueUntil = 0;
+	let dialogueUntil = 0,
+		blankSince = null;
+	const veil = document.createElement("div");
+	veil.style.cssText =
+		"position:absolute;inset:0;background:black;pointer-events:none;opacity:0";
+	main.after(veil);
 	function tick() {
 		if (!game && !window.__scene?.ui?.getHandler) {
 			id = requestAnimationFrame(safeTick);
@@ -1712,6 +1762,8 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			game.events.on("prerender", up);
 			game.events.on("postrender", down);
 		}
+		const lastMask = masked,
+			lastLift = lift;
 		lift = [];
 		masked = [];
 		const h = u.getHandler(),
@@ -1722,6 +1774,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		root.style.left = rect.left + "px";
 		root.style.top = rect.top + "px";
 		main.style.transform = "scale(" + rect.width / 1600 + ")";
+		root.style.width = rect.width + "px";
+		root.style.height = rect.height + "px";
+		veil.style.opacity =
+			on && u.overlay?.visible ? String(u.overlay.alpha) : "0";
+		stageTrainers(s);
+		if (on && [2, 3, 5].includes(mode))
+			lift = s.getPlayerField().filter(Boolean);
 		const selected = mode === 3 ? h.getCursor() : -1;
 		if (selected !== currentMatch) {
 			currentMatch = selected;
@@ -1734,13 +1793,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			s.partnerCharSprite,
 		].some((o) => o?.visible && o.alpha > 0);
 		const speaking = mode === 0 && m.nameBoxContainer?.visible;
-		if (!on || mode !== 0) dialogueUntil = 0;
+		if (!on || mode !== 0 || entryAt !== null) dialogueUntil = 0;
 		else if (speaking || portraitActive)
 			dialogueUntil = performance.now() + 180;
 		const dialogue =
 			mode === 0 &&
 			(speaking || portraitActive || performance.now() < dialogueUntil);
-		if (on && !u.overlayActive && h && m) {
+		if (on && h && m) {
 			if (![0, 1, 2, 3].includes(mode)) {
 				html = layered(s, u, h, m, mode);
 			} else if (mode === 1 && h.options?.length) {
@@ -1802,7 +1861,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				const field = s.getPlayerField(),
 					player = field[slot];
 				if (player) {
-					lift = field.filter(Boolean);
 					const moves = player.getMoveset();
 					html =
 						'<section class="shade" style="background:linear-gradient(transparent 68%,#101d31f5 75%,#101d31)">';
@@ -1893,7 +1951,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		}
 		if (
 			on &&
-			!u.overlayActive &&
 			s.currentBattle &&
 			(mode === 5 ||
 				(mode === 0 &&
@@ -1912,16 +1969,41 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				-1,
 			);
 		}
-		if (on && !u.overlayActive && h)
+		if (on && h)
 			html +=
 				triggerExtra(s, u, mode, h, m) + (dialogue ? "" : liveBars(s, mode, m));
-		if (
-			![14, 15, 17, 43, 35, 36, 47].includes(mode) &&
-			!u.overlayActive &&
-			on
-		) {
+		// CommandPhase can briefly switch to MESSAGE before SelectTargetPhase.
+		const bridge =
+			on &&
+			mode === 0 &&
+			lastLift.length > 0 &&
+			!dialogue &&
+			!m.message?.text &&
+			prev;
+		if (!bridge && html && ![14, 15, 17, 43, 35, 36, 47].includes(mode) && on) {
 			basePage = html;
 			baseMode = mode;
+		}
+		// Keep the outgoing menu through a transient empty handler.
+		if (bridge || (on && !html && prev && (mode !== 0 || !m.message?.text))) {
+			blankSince ??= performance.now();
+			if (u.overlayActive || performance.now() - blankSince < 100) {
+				html = prev;
+				if (bridge) lift = lastLift;
+				masked.push(...lastMask.filter((o) => !masked.includes(o)));
+			}
+		} else blankSince = null;
+		// Phaser can leave the previous command window visible during a mode switch.
+		if (on && html && [2, 3, 4, 5, 8, 9, 14, 15, 16, 17].includes(mode)) {
+			[
+				m.bg,
+				m.message?.parentContainer,
+				m.commandWindow,
+				m.movesWindowContainer,
+				u.handlers[2]?.commandsContainer,
+				u.handlers[3]?.movesContainer,
+				u.handlers[3]?.moveInfoContainer,
+			].forEach(hide);
 		}
 		if (html !== prev) {
 			main.innerHTML = html;
@@ -1932,6 +2014,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		try {
 			tick();
 		} catch (err) {
+			slides = [];
 			window.removeSkin();
 			restore();
 			lift = [];
