@@ -50,7 +50,7 @@ export class IdolRecruitPhase extends BattlePhase {
   private beginRecruit(foe: Pokemon): void {
     const party = globalScene.getPlayerParty();
     if (party.length < PLAYER_PARTY_MAX_SIZE) {
-      this.addFoeToParty(foe);
+      void this.addFoeToParty(foe);
       return;
     }
 
@@ -102,10 +102,10 @@ export class IdolRecruitPhase extends BattlePhase {
       released.destroy();
       console.error("[idol-recruit] 已清理场上残留");
     }
-    this.addFoeToParty(foe);
+    void this.addFoeToParty(foe);
   }
 
-  private addFoeToParty(foe: Pokemon): void {
+  private async addFoeToParty(foe: Pokemon): Promise<void> {
     const ui = globalScene.ui;
     const pokeball = (foe as any).pokeballType ?? PokeballType.POKEBALL;
     try {
@@ -126,6 +126,13 @@ export class IdolRecruitPhase extends BattlePhase {
       const added = (foe as any).addToParty?.(pokeball);
       if (added) {
         globalScene.updateModifiers(true);
+        // 敌方只加载了正面图。新建的队员需要独立加载背面图并启动动画，
+        // 否则下一场双打可能仍显示初始化时的替身。
+        try {
+          await added.loadAssets();
+        } catch (error) {
+          console.warn("[idol-recruit] 队员已加入，加载战斗资源失败", error);
+        }
       }
     } catch (e) {
       console.warn("[idol-recruit] 入队失败", e);
