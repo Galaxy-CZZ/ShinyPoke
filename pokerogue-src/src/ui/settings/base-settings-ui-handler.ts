@@ -54,6 +54,17 @@ export class BaseSettingsUiHandler extends MessageUiHandler {
     super();
 
     this.category = category;
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1") {
+      const unused = new Set([
+        "eggSkipPreference",
+        "candyUpgradeNotificationMode",
+        "candyUpgradeDisplayMode",
+        "enableFusionPaletteSwaps",
+        "hideUsername",
+        "showMissingRibbons",
+      ]);
+      uiItems = uiItems.filter(item => !unused.has(item.key));
+    }
 
     if (hasTouchscreen()) {
       this.uiItems = uiItems;

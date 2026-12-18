@@ -24,7 +24,6 @@ SOFTWARE.
 (() => {
 	window.removeSkin?.();
 	let masked = [],
-		lift = [],
 		game;
 	// Render-only offsets. Restore before the next Phaser update.
 	let slides = [],
@@ -72,13 +71,11 @@ SOFTWARE.
 				hidden.push([o, o.alpha]);
 				o.alpha = 0;
 			}
-		for (const o of lift) o.y -= o === lift[0] ? 13 : 22;
 	}
 	function down() {
 		for (const [o, dx] of slides) o.x -= dx;
 		slides = [];
 		restore();
-		for (const o of lift) o.y += o === lift[0] ? 13 : 22;
 	}
 	let on = true,
 		prev = "",
@@ -265,6 +262,26 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 .saveRows .subline{display:block;color:#b7cce2;font-size:21px;margin-top:8px}
 .saveRows .icons{display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .saveRows strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:640px;font-size:26px}
+
+.dexTabs{display:flex;gap:15px;margin-top:14px;height:42px}
+.dexTabs span{padding:4px 20px;color:#b5cbe1;font-size:22px;border-bottom:2px solid #647b92}
+.dexTabs .current{color:#ffd5ae;border-color:#ffc389;background:#ffbf7922}
+.sheet .dexBody{position:relative;display:grid;grid-template-columns:365px 1fr;gap:54px;margin-top:16px;padding-right:26px}
+.sheet .dexBody.detail{grid-template-columns:435px 1fr;gap:90px;margin-top:30px}
+.dexBody:not(.detail) .grid .row{height:54px!important}
+.dexBody:not(.detail) .grid .mon{max-height:48px;background-size:contain}
+.sheet .dexProgress{position:absolute;right:0;top:0;width:8px;height:526px;background:#101d31;border-radius:4px}
+.sheet .dexProgress b{position:absolute;left:0;width:100%;min-height:12px;border-radius:4px;background:#a9c9e7}
+.sheet .dexCount{display:block;text-align:right;margin-top:8px;color:#c4daef}
+.sheet .dexFilter{position:absolute;left:30%;right:0;top:0;padding:22px 30px;background:#14263dfb;box-shadow:0 12px 40px #08152899}
+.dexFilter .row{height:53px;margin-bottom:5px;justify-content:flex-start}
+.dexFilter .row .dim{margin-left:auto}
+.levelPanel{z-index:1;pointer-events:none}
+.levelPanel aside{position:absolute;top:220px;right:90px;width:470px;background:#14253cfb;padding:26px 36px;border-top:3px solid #ffc692;box-shadow:0 16px 45px #0914259c}
+.levelPanel strong{display:block;color:#ffce9e;margin-bottom:20px}
+.levelPanel span{display:flex;justify-content:space-between;font-size:25px;padding:8px 0;border-top:1px solid #ffffff22}
+.levelPanel b{color:#9ce3c8;font-variant-numeric:tabular-nums}
+.levelPanel small{display:block;text-align:right;margin-top:14px}
 </style><main></main>`;
 	const main = dom.querySelector("main");
 	root.style.cssText = "position:fixed;z-index:9999;pointer-events:none";
@@ -301,6 +318,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		'" class="glyph ic' +
 		n +
 		'"></span>';
+	const typeNames =
+		"一般 格斗 飞行 毒 地面 岩石 虫 幽灵 钢 火 水 草 电 超能力 冰 龙 恶 妖精".split(
+			" ",
+		);
 	const badge = (t) =>
 		glyph(
 			t,
@@ -1037,39 +1058,84 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		return pendingArt.get(path) || tile(icon, 145);
 	}
 
+	function dexProgress(h) {
+		const total = h.filteredPokemonData?.length || 0,
+			top = (h.scrollCursor || 0) * 9;
+		const thumb = Math.min(1, 81 / Math.max(1, total));
+		return (
+			'<div class="dexProgress"><b style="height:' +
+			100 * thumb +
+			"%;top:" +
+			(100 * top) / Math.max(81, Math.ceil(total / 9) * 9) +
+			'%"></b></div><small class="dexCount">' +
+			(total
+				? Math.min(top + 1, total) +
+					"–" +
+					Math.min(top + 81, total) +
+					" / " +
+					total
+				: "0 张记录") +
+			"</small>"
+		);
+	}
+	function dexTabs(h) {
+		return (
+			'<div class="dexTabs">' +
+			h.filterBar.labels
+				.map((o, i) =>
+					i === 4
+						? ""
+						: '<span class="' +
+							(h.filterMode && h.filterBarCursor === i ? "current" : "") +
+							'">' +
+							textOf(o) +
+							"</span>",
+				)
+				.join("") +
+			"</div>"
+		);
+	}
 	function filters(h) {
 		const f = h.filterBar,
 			i = h.filterBarCursor,
 			d = f.dropDowns[i];
-		const tabs = f.labels
-			.map((o, j) => (j === i ? "<em>" + textOf(o) + "</em>" : textOf(o)))
-			.join("　　 ");
-		const first = Math.max(0, d.cursor - 5);
+		const first = Math.max(0, Math.min(d.cursor - 5, d.options.length - 8));
 		const list = d.options
 			.slice(first, first + 8)
 			.map((o, j) =>
 				listRow(
 					d.cursor === first + j,
-					(o.sprite ? tile(o.sprite, 43) : "") +
-						textOf(o.text) +
+					(i === 1 && Number.isInteger(o.val) ? badge(o.val - 1) : "") +
+						(textOf(o.text) ||
+							(i === 1
+								? typeNames[o.val - 1] || "全部"
+								: {
+										SHINY: "闪光",
+										SHINY2: "稀有闪光",
+										SHINY3: "最高稀有度闪光",
+									}[o.val] || "")) +
 						'<span class="dim">' +
-						(["选中", "关闭", "排除", "可解锁", "一", "二"][o.state] || "") +
+						(["选中", "", "排除", "可解锁", "第一属性", "第二属性"][o.state] ||
+							"") +
 						"</span>",
 					"setting",
 				),
 			)
 			.join("");
-		return shell(
-			"筛选",
-			"FILTER",
-			'<div class="copy">' +
-				tabs +
-				"</div>" +
-				(f.openDropDown ? list : '<div class="copy">选择筛选条件</div>'),
-			"← →　切换筛选　　 ↑ ↓　选择",
+		return dexPage(
+			h,
+			false,
+			f.openDropDown
+				? '<div class="dexFilter">' +
+						list +
+						"<small>" +
+						(d.cursor + 1) +
+						" / " +
+						d.options.length +
+						"</small></div>"
+				: "",
 		);
 	}
-
 	function liveBars(s, mode, m) {
 		if (
 			!s.currentBattle ||
@@ -1129,7 +1195,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		}
 		return html;
 	}
-	function dexPage(h, detail) {
+	function dexPage(h, detail, filter = "") {
 		if (h.isRibbonTrayOpen) {
 			const tray = h.ribbonContainer;
 			return shell(
@@ -1182,7 +1248,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				h.pokemonContainers
 					.map((c, i) =>
 						listRow(
-							i === h.cursor,
+							!h.filterMode && i === h.cursor,
 							c.visible && c.icon?.visible ? tile(c.icon, 62) : "",
 							'mini" style="height:62px;padding:0;opacity:' + (c.alpha || 0.5),
 						),
@@ -1213,7 +1279,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				h.optionSelectText.text
 					.split("\n")
 					.map((l, i) =>
-						listRow(i === h.cursor, strip(l), 'setting" style="height:54px'),
+						[3, 7].includes(i)
+							? ""
+							: listRow(
+									i === h.cursor,
+									strip(l),
+									'setting" style="height:54px',
+								),
 					)
 					.join("") +
 				'<div class="msg">' +
@@ -1223,12 +1295,44 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		return shell(
 			"宝可梦图鉴",
 			"POKÉDEX",
-			'<div style="display:grid;grid-template-columns:435px 1fr;gap:90px;margin-top:30px">' +
+			(detail ? "" : dexTabs(h)) +
+				'<div class="dexBody' +
+				(detail ? " detail" : "") +
+				'">' +
 				art +
 				"<div>" +
 				content +
-				"</div></div>",
-			detail ? "↑ ↓　选择项目" : "方向键　选择宝可梦",
+				(detail ? "" : dexProgress(h)) +
+				"</div>" +
+				filter +
+				"</div>",
+			detail
+				? "↑ ↓　选择项目"
+				: h.filterMode
+					? "← →　切换筛选　 Z　打开 / 确认　 X　返回"
+					: "方向键　浏览　 C　筛选　 Z　打开详情",
+		);
+	}
+	function levelPanel(m) {
+		const labels = ["HP", "攻击", "防御", "特攻", "特防", "速度"];
+		const increments = m.levelUpStatsIncrContent?.visible;
+		const values = String(m.levelUpStatsValuesContent.text).trim().split("\n");
+		return (
+			'<section class="levelPanel"><aside><strong>' +
+			(increments ? "能力提升" : "当前能力") +
+			"</strong>" +
+			labels
+				.map(
+					(label, i) =>
+						"<span>" +
+						label +
+						"<b>" +
+						(increments && Number(values[i]) >= 0 ? "+" : "") +
+						strip(values[i] || "—") +
+						"</b></span>",
+				)
+				.join("") +
+			"<small>Z　继续</small></aside></section>"
 		);
 	}
 	function plainMessage(m) {
@@ -1240,11 +1344,14 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			return "";
 		hide(m.bg || m.messageBg);
 		hide(m.message.parentContainer);
+		return battleMessage(m.message.text, m.prompt?.visible);
+	}
+	function battleMessage(text, prompt) {
 		return (
-			'<section class="shade" style="background:linear-gradient(transparent 62%,#111e34f7 77%,#101b30)"><div style="left:110px;top:703px;width:1370px;font:32px/1.55 Microsoft Yahei;white-space:pre-line">' +
-			esc(m.message.text) +
+			'<section class="shade battleMessage" style="background:linear-gradient(transparent 62%,#111e34f7 77%,#101b30)"><div style="left:110px;top:703px;width:1370px;font:32px/1.55 Microsoft Yahei;white-space:pre-line">' +
+			esc(text) +
 			"</div>" +
-			(m.prompt?.visible
+			(prompt
 				? '<i style="position:absolute;bottom:55px;right:88px;transform:rotate(90deg)"></i>'
 				: "") +
 			"</section>"
@@ -2082,12 +2189,42 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			});
 		return html;
 	}
-	let dialogueUntil = 0,
+	let messageUntil = 0,
+		messageBattle,
+		dialogueUntil = 0,
 		blankSince = null;
 	const veil = document.createElement("div");
 	veil.style.cssText =
 		"position:absolute;inset:0;background:black;pointer-events:none;opacity:0";
 	main.after(veil);
+	function updateScreen(html) {
+		const message = main.querySelector(":scope > .battleMessage");
+		if (!message) {
+			main.innerHTML = html;
+			return;
+		}
+		const next = document.createElement("template");
+		next.innerHTML = html;
+		const replacement = Array.from(next.content.children).find((child) =>
+			child.classList.contains("battleMessage"),
+		);
+		if (!replacement) {
+			main.replaceChildren(next.content);
+			return;
+		}
+		// Keep the dialogue backdrop mounted across typing and speaker changes.
+		message.style.cssText = replacement.style.cssText;
+		if (message.innerHTML !== replacement.innerHTML)
+			message.innerHTML = replacement.innerHTML;
+		for (const child of [...main.children])
+			if (child !== message) child.remove();
+		let beforeMessage = true;
+		for (const child of [...next.content.children]) {
+			if (child === replacement) beforeMessage = false;
+			else if (beforeMessage) message.before(child);
+			else main.append(child);
+		}
+	}
 	function tick() {
 		if (!game && !window.__scene?.ui?.getHandler) {
 			id = requestAnimationFrame(safeTick);
@@ -2101,9 +2238,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			game.events.on("prerender", up);
 			game.events.on("postrender", down);
 		}
-		const lastMask = masked,
-			lastLift = lift;
-		lift = [];
+		const lastMask = masked;
 		masked = [];
 		const h = u.getHandler(),
 			m = u.getMessageHandler(),
@@ -2118,8 +2253,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		veil.style.opacity =
 			on && u.overlay?.visible ? String(u.overlay.alpha) : "0";
 		stageTrainers(s);
-		if (on && [2, 3, 5].includes(mode))
-			lift = s.getPlayerField().filter(Boolean);
 		const selected = mode === 3 ? h.getCursor() : -1;
 		if (selected !== currentMatch) {
 			currentMatch = selected;
@@ -2176,7 +2309,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 					s.enemyModifierBar,
 				].forEach(hide);
 				html =
-					'<section class="shade"><div style="top:626px;left:150px;letter-spacing:6px;font-weight:bold;color:' +
+					'<section class="shade battleMessage"><div style="top:626px;left:150px;letter-spacing:6px;font-weight:bold;color:' +
 					(/^#[a-f0-9]{6}$/i.test(m.nameText.style.color)
 						? m.nameText.style.color
 						: "#ffc4d1") +
@@ -2190,7 +2323,14 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						: "") +
 					"</section>";
 			} else if (mode === 0 || mode === 11) {
-				html = plainMessage(m);
+				if (messageBattle !== s.currentBattle) {
+					messageBattle = s.currentBattle;
+					messageUntil = 0;
+				}
+				const shown = plainMessage(m);
+				if (shown) messageUntil = performance.now() + 160;
+				html =
+					shown || (performance.now() < messageUntil ? battleMessage("") : "");
 			} else if (
 				(mode === 2 && h.commandsContainer?.visible) ||
 				(mode === 3 && h.movesContainer?.visible)
@@ -2302,6 +2442,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				-1,
 			);
 		}
+		if (on && m?.levelUpStatsContainer?.visible) {
+			hide(m.levelUpStatsContainer);
+			html += levelPanel(m);
+		}
 		if (on && h)
 			html +=
 				triggerExtra(s, u, mode, h, m) + (dialogue ? "" : liveBars(s, mode, m));
@@ -2316,7 +2460,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		const bridge =
 			on &&
 			mode === 0 &&
-			lastLift.length > 0 &&
+			[2, 3, 5].includes(baseMode) &&
 			!dialogue &&
 			!m.message?.text &&
 			prev;
@@ -2329,7 +2473,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			blankSince ??= performance.now();
 			if (u.overlayActive || performance.now() - blankSince < 100) {
 				html = prev;
-				if (bridge) lift = lastLift;
 				masked.push(...lastMask.filter((o) => !masked.includes(o)));
 			}
 		} else blankSince = null;
@@ -2341,7 +2484,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		)
 			maskBattleWidgets(s, u, m);
 		if (html !== prev) {
-			main.innerHTML = html;
+			updateScreen(html);
 			const details = main.querySelector(".draft .details");
 			if (details && details.scrollHeight > 645) {
 				details.style.transformOrigin = "top left";
@@ -2357,7 +2500,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			slides = [];
 			window.removeSkin();
 			restore();
-			lift = [];
 			masked = [];
 			cancelAnimationFrame(id);
 			console.error("UI preview fallback", err);

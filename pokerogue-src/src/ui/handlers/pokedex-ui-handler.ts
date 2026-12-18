@@ -463,7 +463,15 @@ export class PokedexUiHandler extends MessageUiHandler {
     this.filterBar.addFilter(
       DropDownColumn.MISC,
       i18next.t("filterBar:miscFilter"),
-      new DropDown(0, 0, miscOptions, this.updateStarters, DropDownType.RADIAL),
+      new DropDown(
+        0,
+        0,
+        import.meta.env.VITE_STARTER_PREVIEW === "1"
+          ? miscOptions.filter(o => o.val !== "POKERUS" && o.val !== "WIN")
+          : miscOptions,
+        this.updateStarters,
+        DropDownType.RADIAL,
+      ),
     );
 
     // sort filter
@@ -481,7 +489,15 @@ export class PokedexUiHandler extends MessageUiHandler {
     this.filterBar.addFilter(
       DropDownColumn.SORT,
       i18next.t("filterBar:sortFilter"),
-      new DropDown(0, 0, sortOptions, this.updateStarters, DropDownType.SINGLE),
+      new DropDown(
+        0,
+        0,
+        import.meta.env.VITE_STARTER_PREVIEW === "1"
+          ? sortOptions.filter(o => o.val !== SortCriteria.HATCHED && o.val !== SortCriteria.COST)
+          : sortOptions,
+        this.updateStarters,
+        DropDownType.SINGLE,
+      ),
     );
     this.filterBarContainer.add(this.filterBar);
 
@@ -930,7 +946,7 @@ export class PokedexUiHandler extends MessageUiHandler {
     if (
       isPassiveAvailable(species.speciesId, this.gameData)
       || (settings.display.candyUpgradeNotificationMode === CandyUpgradeNotificationMode.ON
-        && (isValueReductionAvailable(species.speciesId, this.gameData)))
+        && isValueReductionAvailable(species.speciesId, this.gameData))
     ) {
       const chain = globalScene.tweens.chain(tweenChain);
       if (!startPaused) {
@@ -963,9 +979,7 @@ export class PokedexUiHandler extends MessageUiHandler {
       starter.candyUpgradeIcon.setVisible(slotVisible && passiveAvailable);
       starter.candyUpgradeOverlayIcon.setVisible(slotVisible && starter.candyUpgradeIcon.visible);
     } else if (settings.display.candyUpgradeNotificationMode === CandyUpgradeNotificationMode.ON) {
-      starter.candyUpgradeIcon.setVisible(
-        slotVisible && (passiveAvailable || valueReductionAvailable),
-      );
+      starter.candyUpgradeIcon.setVisible(slotVisible && (passiveAvailable || valueReductionAvailable));
       starter.candyUpgradeOverlayIcon.setVisible(slotVisible && starter.candyUpgradeIcon.visible);
     }
   }
@@ -1056,14 +1070,18 @@ export class PokedexUiHandler extends MessageUiHandler {
     } else if (this.filterMode) {
       switch (button) {
         case Button.LEFT:
-          if (this.filterBarCursor > 0) {
+          if (import.meta.env.VITE_STARTER_PREVIEW === "1" && this.filterBarCursor === DropDownColumn.MISC) {
+            success = this.setCursor(DropDownColumn.CAUGHT);
+          } else if (this.filterBarCursor > 0) {
             success = this.setCursor(this.filterBarCursor - 1);
           } else {
             success = this.setCursor(this.filterBar.numFilters - 1);
           }
           break;
         case Button.RIGHT:
-          if (this.filterBarCursor < this.filterBar.numFilters - 1) {
+          if (import.meta.env.VITE_STARTER_PREVIEW === "1" && this.filterBarCursor === DropDownColumn.CAUGHT) {
+            success = this.setCursor(DropDownColumn.MISC);
+          } else if (this.filterBarCursor < this.filterBar.numFilters - 1) {
             success = this.setCursor(this.filterBarCursor + 1);
           } else {
             success = this.setCursor(0);
@@ -1695,11 +1713,11 @@ export class PokedexUiHandler extends MessageUiHandler {
         && fitsCostReduction
         && fitsStarter
         && fitsFavorite
-        && fitsWin
+        && (import.meta.env.VITE_STARTER_PREVIEW === "1" || fitsWin)
         && fitsHA
         && fitsSeen
         && fitsEncountered
-        && fitsPokerus
+        && (import.meta.env.VITE_STARTER_PREVIEW === "1" || fitsPokerus)
       ) {
         this.filteredPokemonData.push(data);
       }
@@ -1891,6 +1909,8 @@ export class PokedexUiHandler extends MessageUiHandler {
     this.oldCursor = this.cursor;
 
     if (this.filterMode) {
+      if (import.meta.env.VITE_STARTER_PREVIEW === "1" && cursor === DropDownColumn.UNLOCKS)
+        cursor = DropDownColumn.CAUGHT;
       changed = this.filterBarCursor !== cursor;
       this.filterBarCursor = cursor;
       this.filterBar.setCursor(cursor);

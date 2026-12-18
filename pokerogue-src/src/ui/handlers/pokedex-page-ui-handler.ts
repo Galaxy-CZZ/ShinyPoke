@@ -6,11 +6,7 @@ import { speciesDataRegistry } from "#app/global-species-data-registry";
 import { activeOverrides } from "#app/overrides";
 import { speciesEggMoves } from "#balance/egg-moves";
 import { EvoCondKey, type SpeciesFormEvolution } from "#balance/pokemon-evolutions";
-import {
-  getPassiveCandyCount,
-  getStarterValueFriendshipCap,
-  getValueReductionCandyCounts,
-} from "#balance/starters";
+import { getPassiveCandyCount, getStarterValueFriendshipCap, getValueReductionCandyCounts } from "#balance/starters";
 import { getTmNumber, tmPoolTiers } from "#balance/tm-pool-tiers";
 import { allAbilities, allMoves, catchableSpecies } from "#data/data-lists";
 import { GrowthRate, getGrowthRateColor } from "#data/exp";
@@ -1245,6 +1241,11 @@ export class PokedexPageUiHandler extends MessageUiHandler {
       const starterPreferences = this.starterPreferences;
 
       if (button === Button.ACTION) {
+        if (
+          import.meta.env.VITE_STARTER_PREVIEW === "1"
+          && [MenuOptions.EGG_MOVES, MenuOptions.RIBBONS].includes(this.cursor)
+        )
+          return false;
         switch (this.cursor) {
           case MenuOptions.BASE_STATS:
             if (isSeen) {
@@ -2276,6 +2277,9 @@ export class PokedexPageUiHandler extends MessageUiHandler {
   }
 
   public override setCursor(cursor: number): boolean {
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1" && [MenuOptions.EGG_MOVES, MenuOptions.RIBBONS].includes(cursor)) {
+      cursor += cursor < this.cursor ? -1 : 1;
+    }
     const ret = super.setCursor(cursor);
 
     if (!this.cursorObj) {
@@ -2650,7 +2654,7 @@ export class PokedexPageUiHandler extends MessageUiHandler {
           species.speciesId === SpeciesId.PIKACHU ? 0 : globalScene.gameData.starterData[this.starterId].candyCount,
         );
         /* 本项目不展示糖果系统 */
-    this.pokemonCandyContainer.setVisible(false);
+        this.pokemonCandyContainer.setVisible(false);
 
         if (speciesDataRegistry.hasPrevolution(species.speciesId)) {
           this.pokemonHatchedIcon.setVisible(false);
