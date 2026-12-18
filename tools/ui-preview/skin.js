@@ -155,7 +155,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 .sheet .tabs{gap:68px;font-size:25px;letter-spacing:3px}
 .sheet .tabs em{border-bottom:4px solid;padding:21px 0}
 .sheet .bio{display:grid;grid-template-columns:500px 1fr;gap:95px;margin-top:52px}
-.sheet .art{height:383px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 84%,#0c172790 0 15%,transparent 16%),radial-gradient(circle,#9fbde035,transparent 70%)}
+.sheet .art{height:383px;display:grid;place-items:center;background:radial-gradient(circle,#9fbde035,transparent 70%)}
 .sheet .info{padding:12px 0}
 .sheet .line{min-height:64px;border-bottom:1px solid #a7c4eb32;gap:25px}
 .sheet .copy{line-height:1.7;font-size:25px;color:#dae3f1;overflow-wrap:anywhere;margin:16px 0 28px}
