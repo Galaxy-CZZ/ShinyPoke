@@ -1856,6 +1856,28 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			? '<section class="readout"><article>' + body + "</article></section>"
 			: "";
 	}
+	// The skin owns the native battle widgets for the whole mode, including
+	// empty message frames and intervals when only one side has been summoned.
+	// Cover party members too: a departing battler may have left getField().
+	function maskBattleWidgets(s, u, m) {
+		[
+			m.bg || m.messageBg,
+			m.message?.parentContainer,
+			m.commandWindow,
+			m.movesWindowContainer,
+			u.handlers[2]?.commandsContainer,
+			u.handlers[2]?.cursorObj,
+			u.handlers[3]?.movesContainer,
+			u.handlers[3]?.moveInfoContainer,
+			u.handlers[3]?.cursorObj,
+		].forEach(hide);
+		if (s.currentBattle) {
+			for (const team of [s.getPlayerParty(), s.getEnemyParty()]) {
+				for (const p of team || [])
+					if (p?.battleInfo?.visible) hide(p.battleInfo);
+			}
+		}
+	}
 	function hpPanel(s, mode, player, moves, selected) {
 		let html = "";
 		const field = s.getPlayerField();
@@ -1888,7 +1910,6 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						? matchup(player, p, moves[selected]?.getMove())
 						: "") +
 					"</div>";
-				hide(p.battleInfo);
 			});
 		return html;
 	}
@@ -2101,14 +2122,8 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		if (
 			on &&
 			s.currentBattle &&
-			(mode === 5 ||
-				(mode === 0 &&
-					!dialogue &&
-					!s.charSprite?.visible &&
-					!s.playerCharSprite?.visible &&
-					!s.partnerCharSprite?.visible)) &&
-			s.fieldUI?.visible &&
-			s.getPlayerField().some((p) => p?.battleInfo?.visible)
+			(mode === 5 || (mode === 0 && !dialogue)) &&
+			s.fieldUI?.visible
 		) {
 			html += hpPanel(
 				s,
@@ -2149,18 +2164,13 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				masked.push(...lastMask.filter((o) => !masked.includes(o)));
 			}
 		} else blankSince = null;
-		// Phaser can leave the previous command window visible during a mode switch.
-		if (on && html && [2, 3, 4, 5, 8, 9, 14, 15, 16, 17].includes(mode)) {
-			[
-				m.bg,
-				m.message?.parentContainer,
-				m.commandWindow,
-				m.movesWindowContainer,
-				u.handlers[2]?.commandsContainer,
-				u.handlers[3]?.movesContainer,
-				u.handlers[3]?.moveInfoContainer,
-			].forEach(hide);
-		}
+		if (
+			on &&
+			m &&
+			([0, 2, 3, 5].includes(mode) ||
+				(html && [4, 7, 8, 9, 14, 15, 16, 17].includes(mode)))
+		)
+			maskBattleWidgets(s, u, m);
 		if (html !== prev) {
 			main.innerHTML = html;
 			prev = html;
