@@ -27,6 +27,7 @@ SOFTWARE.
 		lift = [],
 		game;
 	function up() {
+		safeTick();
 		for (const o of masked)
 			if (o?.alpha) {
 				hidden.push([o, o.alpha]);
@@ -1157,7 +1158,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			')"></span>'
 		);
 	}
-	function optionsPage(h, base, prompt) {
+	function optionsPage(h, base, prompt, tip = "") {
 		const selected = h.cursor + (h.scrollCursor || 0),
 			all = h.options || [],
 			first = Math.max(0, Math.min(selected - 5, all.length - 9));
@@ -1168,7 +1169,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				(o, i) =>
 					'<span class="pick ' +
 					(selected === first + i ? "choose " : "") +
-					(o.selectable === false ? "disabled" : "") +
+					(o.disabled || o.selectable === false ? "disabled" : "") +
 					'">' +
 					(selected === first + i ? "▶　" : "　　") +
 					strip(o.label) +
@@ -1177,7 +1178,11 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			.join("");
 		return (
 			base +
-			'<section class="float"><aside>' +
+			'<section class="float">' +
+			tip +
+			'<aside style="' +
+			(tip ? "max-width:650px;box-sizing:border-box" : "") +
+			'">' +
 			(prompt ? "<strong>" + prompt + "</strong>" : "") +
 			text +
 			"</aside></section>"
@@ -1460,7 +1465,9 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 								o.visible && o.text
 									? listRow(
 											i === h.cursorIndex % 9,
-											tile(h.cellIcons[i], 65) +
+											(h.cellIcons[i]?.visible
+												? tile(h.cellIcons[i], 65)
+												: "") +
 												textOf(o) +
 												"<small>" +
 												textOf(h.cellCounts[i]) +
@@ -1600,26 +1607,49 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			const parent = u.modeChain?.at(-1);
 			const base = basePage || pageFor(parent, u.handlers[parent], s, u, m);
 			const prompt =
-				mode === 43
-					? ""
-					: textOf(h.promptText) ||
-						strip(h.config?.prompt) ||
-						(mode === 14 && ![0, 1, 9].includes(baseMode)
-							? textOf(u.handlers[baseMode]?.message)
-							: "") ||
-						([9, 48, 31, 16, 10].includes(baseMode) && mode !== 14
-							? ""
-							: textOf(m.message));
+				baseMode === 4 && mode === 15
+					? "对哪只宝可梦使用" + textOf(u.handlers[4].descTitle) + "？"
+					: mode === 43
+						? ""
+						: textOf(h.promptText) ||
+							strip(h.config?.prompt) ||
+							(mode === 14 && ![0, 1, 9].includes(baseMode)
+								? textOf(u.handlers[baseMode]?.message)
+								: "") ||
+							([9, 48, 31, 16, 10].includes(baseMode) && mode !== 14
+								? ""
+								: textOf(m.message));
 			hide(h.optionSelectContainer);
 			hide(h.promptText);
-			const tip =
-				parent === 31 && u.handlers[31]?.infoOverlay?.visible
-					? detailBox("说明", visibleText(u.handlers[31].infoOverlay))
+			const dex = baseMode === 31 ? u.handlers[31] : null;
+			const move = dex?.moveInfoOverlay,
+				info = dex?.infoOverlay;
+			const desc = move?.visible
+				? "威力 " +
+					textOf(move.pow) +
+					"　命中 " +
+					textOf(move.acc) +
+					"　PP " +
+					textOf(move.pp) +
+					"<br>" +
+					textOf(move.desc)
+				: info?.visible
+					? textOf(info.desc)
 					: "";
+			const tip = desc
+				? '<aside style="left:85px;right:auto;width:610px;box-sizing:border-box"><strong>' +
+					strip(
+						h.options?.[h.cursor + (h.scrollCursor || 0)]?.label || "说明",
+					) +
+					'</strong><span class="pick">' +
+					desc.replaceAll("\n", "") +
+					"</span></aside>"
+				: "";
 			return optionsPage(
 				h,
-				base + tip,
+				base,
 				base && prompt && base.includes(prompt.slice(0, -1)) ? "" : prompt,
+				tip,
 			);
 		}
 		return pageFor(mode, h, s, u, m);
@@ -1668,8 +1698,12 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			});
 		return html;
 	}
+	let dialogueUntil = 0;
 	function tick() {
-		id = requestAnimationFrame(safeTick);
+		if (!game && !window.__scene?.ui?.getHandler) {
+			id = requestAnimationFrame(safeTick);
+			return;
+		}
 		const s = window.__scene,
 			u = s?.ui;
 		if (!u?.getHandler) return;
@@ -1694,7 +1728,18 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			matchCache.clear();
 		}
 		let html = "";
-		restore();
+		const portraitActive = [
+			s.charSprite,
+			s.playerCharSprite,
+			s.partnerCharSprite,
+		].some((o) => o?.visible && o.alpha > 0);
+		const speaking = mode === 0 && m.nameBoxContainer?.visible;
+		if (!on || mode !== 0) dialogueUntil = 0;
+		else if (speaking || portraitActive)
+			dialogueUntil = performance.now() + 180;
+		const dialogue =
+			mode === 0 &&
+			(speaking || portraitActive || performance.now() < dialogueUntil);
 		if (on && !u.overlayActive && h && m) {
 			if (![0, 1, 2, 3].includes(mode)) {
 				html = layered(s, u, h, m, mode);
@@ -1721,7 +1766,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						)
 						.join("") +
 					'</nav><div style="left:134px;bottom:70px;font-size:20px;letter-spacing:4px">Z　确认　　 X　返回</div></section>';
-			} else if (mode === 0 && m.nameBoxContainer?.visible && m.message?.text) {
+			} else if (dialogue) {
 				[
 					m.bg,
 					m.message.parentContainer,
@@ -1738,7 +1783,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						? m.nameText.style.color
 						: "#ffc4d1") +
 					'">' +
-					esc(m.nameText.text) +
+					(speaking ? esc(m.nameText.text) : "") +
 					'</div><div class="bar" style="top:681px;left:150px;width:1350px"></div><div style="left:150px;top:710px;width:1300px;font:32px/1.5 Microsoft Yahei;white-space:pre-wrap">' +
 					esc(m.message.text) +
 					"</div>" +
@@ -1757,10 +1802,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				const field = s.getPlayerField(),
 					player = field[slot];
 				if (player) {
-					lift = [
-						...field.filter(Boolean),
-						s.field.list.find((o) => o.name === "arena-player"),
-					].filter(Boolean);
+					lift = field.filter(Boolean);
 					const moves = player.getMoveset();
 					html =
 						'<section class="shade" style="background:linear-gradient(transparent 68%,#101d31f5 75%,#101d31)">';
@@ -1855,7 +1897,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			s.currentBattle &&
 			(mode === 5 ||
 				(mode === 0 &&
-					!m.nameBoxContainer?.visible &&
+					!dialogue &&
 					!s.charSprite?.visible &&
 					!s.playerCharSprite?.visible &&
 					!s.partnerCharSprite?.visible)) &&
@@ -1871,7 +1913,8 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			);
 		}
 		if (on && !u.overlayActive && h)
-			html += triggerExtra(s, u, mode, h, m) + liveBars(s, mode, m);
+			html +=
+				triggerExtra(s, u, mode, h, m) + (dialogue ? "" : liveBars(s, mode, m));
 		if (
 			![14, 15, 17, 43, 35, 36, 47].includes(mode) &&
 			!u.overlayActive &&
@@ -1889,7 +1932,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		try {
 			tick();
 		} catch (err) {
-			root.remove();
+			window.removeSkin();
 			restore();
 			lift = [];
 			masked = [];
