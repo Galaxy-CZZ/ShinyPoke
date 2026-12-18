@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>shinypoke 测试指南</title>
+  <style>
+    :root {
+      --pink: #ff69af;
+      --dark: #1a1520;
+      --panel: #241d2e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 24px 64px;
+      background: var(--dark);
+      color: #e8e2f0;
+      font: 15px/1.75 "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: var(--pink);
+    }
+
+    h2 {
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #3a3148;
+      font-size: 19px;
+      color: var(--pink);
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 15px;
+      color: #ffb3d4;
+    }
+
+    .sub {
+      margin: 0 0 24px;
+      color: #9b8fae;
+      font-size: 13px;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #332a42;
+      color: #ffd6e8;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+    }
+
+    pre {
+      margin: 10px 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      border: 1px solid #3a3148;
+      border-radius: 6px;
+      background: var(--panel);
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    table {
+      width: 100%;
+      margin: 12px 0;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border: 1px solid #3a3148;
+      text-align: left;
+    }
+
+    th {
+      background: var(--panel);
+      color: #ffb3d4;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #1f1929;
+    }
+
+    a {
+      color: var(--pink);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--pink);
+      border-radius: 0 4px 4px 0;
+      background: #2b2338;
+      font-size: 14px;
+    }
+
+    .warn {
+      border-left-color: #ffb454;
+    }
+
+    .link-btn {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 7px 14px;
+      border-radius: 4px;
+      background: var(--pink);
+      color: #1a1520;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .link-btn:hover {
+      background: #ff8fc3;
+      text-decoration: none;
+    }
+
+    .muted {
+      color: #8a7f9c;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>shinypoke 测试指南</h1>
+  <p class="sub">URL 参数跳波 · 测试存档 · 偶像战波次一览</p>
+
+  <h2>1. 跳波参数</h2>
+
+  <p>在地址栏的 <code>http://localhost:8000/</code> 后面加 <code>?wave=N</code>，新开一局时会直接从第 N 波开始。</p>
+
+  <pre>http://localhost:8000/?wave=5      ← 从第 5 波开始（第一场偶像战）
+http://localhost:8000/?wave=8      ← 从第 8 波开始（第二场偶像战）
+http://localhost:8000/?wave=50     ← 从第 50 波开始（太晶珠解锁）</pre>
+
+  <div class="note">
+    <strong>只对新开一局生效。</strong>
+    读档时用的是存档里记录的波次，URL 参数会被忽略。<br />
+    所以要测试时，先清档再点链接；或者开局时带参数直接进。
+  </div>
+
+  <h2>2. 常用跳转</h2>
+
+  <h3>偶像战</h3>
+  <a class="link-btn" href="http://localhost:8000/?wave=5">第 5 波 · 偶像战 1</a>
+  <a class="link-btn" href="http://localhost:8000/?wave=8">第 8 波 · 偶像战 2</a>
+
+  <h3>解锁节点</h3>
+  <a class="link-btn" href="http://localhost:8000/?wave=50">第 50 波 · 太晶珠</a>
+  <a class="link-btn" href="http://localhost:8000/?wave=100">第 100 波 · 超进化 / 极巨腕带</a>
+  <a class="link-btn" href="http://localhost:8000/?wave=145">第 145 波 · 终盘</a>
+
+  <h3>其他</h3>
+  <a class="link-btn" href="http://localhost:8000/?wave=1">第 1 波 · 从头开始</a>
+  <a class="link-btn" href="http://localhost:8000/reset-save.html">清空存档</a>
+  <a class="link-btn" href="http://localhost:8000/clear-cache.html" style="background:#ffb454">清缓存（换图标后用）</a>
+
+  <h2>3. 清档</h2>
+
+  <p>跳波参数只在新开一局时生效，所以测试前通常要先清档：</p>
+
+  <pre>http://localhost:8000/reset-save.html</pre>
+
+  <p>或者手动清：按 <code>F12</code> 打开控制台，执行：</p>
+
+  <pre>localStorage.clear();
+indexedDB.databases().then(dbs => dbs.forEach(db => indexedDB.deleteDatabase(db.name)));
+location.reload();</pre>
+
+  <div class="note warn">
+    <strong>注意 origin 不同存档不通用。</strong>
+    <code>localhost:8000</code> 和 <code>127.0.0.1:8000</code> 是两个不同的 origin，各有各的存档。
+    用哪个地址进的游戏，存档就在哪个 origin 下。
+  </div>
+
+  <h2>4. 偶像战波次</h2>
+
+  <p>偶像战由 <code>battle/scripts/偶像战编排表.xlsx</code> 决定，改完跑 <code>_gen_lineup.py</code> 重新生成。</p>
+
+  <table>
+    <tr>
+      <th>波次</th>
+      <th>偶像</th>
+      <th>王牌</th>
+      <th>状态</th>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>—</td>
+      <td>豆豆鸽（起风 / 叫声 / 瞪眼）</td>
+      <td>已有配置</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>—</td>
+      <td>不良蛙、勾魂眼</td>
+      <td>已有配置</td>
+    </tr>
+    <tr>
+      <td>10 起</td>
+      <td>—</td>
+      <td>—</td>
+      <td class="muted">编排表为空，走原版训练家</td>
+    </tr>
+  </table>
+
+  <div class="note warn">
+    编排表 40 行里目前只有第 5、8 两轮填了数据。
+    其余波次不会触发偶像战，会按原版流程生成普通训练家或野生宝可梦。
+  </div>
+
+  <h2>5. 控制台报错说明</h2>
+
+  <table>
+    <tr>
+      <th>报错</th>
+      <th>影响</th>
+    </tr>
+    <tr>
+      <td><code>manifest.json 404</code></td>
+      <td>无。文件实际叫 <code>manifest.webmanifest</code>，只是引用路径写错了</td>
+    </tr>
+    <tr>
+      <td><code>images/events/halloween_rival_*.png 404</code></td>
+      <td>无。万圣节活动的训练家图被清理掉了，加载失败不影响游戏</td>
+    </tr>
+    <tr>
+      <td><code>BattlerTag IGNORE_GHOST is missing a score!</code></td>
+      <td>无。原版遗留</td>
+    </tr>
+    <tr>
+      <td><code>Texture "pb" has no frame "undefined_open"</code></td>
+      <td>无。宝可梦盒子贴图帧名问题，原版遗留</td>
+    </tr>
+  </table>
+
+  <h2>6. 修改后重新构建</h2>
+
+  <pre>cd C:\Users\ASUS\Documents\deepseek-harness\default-workspace\pokerogue-src
+
+# 只改了 TS 源码
+pnpm build
+python scripts\pack-release.py --no-zip
+
+# 改了编排表 / 剧本 txt
+python ..\battle\scripts\_gen_lineup.py
+python ..\battle\scripts\_gen_scripts.py
+pnpm build
+python scripts\pack-release.py --no-zip</pre>
+
+  <p class="muted">构建完刷新浏览器即可，不用重启服务器。只有改了配置或依赖才需要停服重开。</p>
+
+</body>
+
+</html>

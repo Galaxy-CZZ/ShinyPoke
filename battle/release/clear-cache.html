@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shinypoke 清缓存</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: radial-gradient(circle at 50% 20%, #2d2338 0%, #14101a 70%);
+      color: #e8e2f0;
+      font: 15px/1.7 "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 620px;
+      padding: 28px 30px 32px;
+      border: 2px solid #c0504d;
+      border-radius: 8px;
+      background: #241d2e;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .55);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #ffd6e8;
+    }
+
+    .sub {
+      margin: 0 0 22px;
+      color: #9b8fae;
+      font-size: 13px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #1a1520;
+      background: #ff69af;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    button:hover { background: #ff8fc3; }
+
+    button.secondary {
+      color: #e8e2f0;
+      background: #3a3148;
+    }
+
+    button.secondary:hover { background: #4a3f5c; }
+
+    button.danger {
+      color: #e8e2f0;
+      background: #8a3b3b;
+    }
+
+    button.danger:hover { background: #a54a4a; }
+
+    #log {
+      margin-top: 18px;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: 5px;
+      background: #1a1520;
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #9fe8b0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 10px 14px;
+      border-left: 3px solid #ffb454;
+      border-radius: 0 4px 4px 0;
+      background: #2b2338;
+      font-size: 13px;
+      color: #c9bfd8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>清缓存</h1>
+    <p class="sub" id="origin"></p>
+
+    <p style="font-size:13.5px;color:#c9bfd8;margin:0 0 18px">
+      换了道具图标但游戏里没变，是因为浏览器缓存了 <code>items.png</code> 这张图集。
+      文件名没变，浏览器就用旧的。
+    </p>
+
+    <button id="hard">第一步：清掉所有缓存和 Service Worker</button>
+    <button id="reload" class="secondary">第二步：强制重新加载游戏</button>
+    <button id="purge" class="danger">彻底重置：清缓存 + 清存档</button>
+
+    <div id="log">等待操作…</div>
+
+    <div class="note">
+      <b>存档不受「清缓存」影响。</b>
+      只有点「彻底重置」才会连存档一起删。<br>
+      如果只是想看新图标，点前两个按钮就够了。
+    </div>
+  </div>
+
+  <script>
+    const originEl = document.getElementById("origin");
+    const logEl = document.getElementById("log");
+
+    originEl.textContent = "当前地址：" + location.origin;
+
+    function log(msg) {
+      const t = new Date().toLocaleTimeString();
+      logEl.textContent += `\n[${t}] ${msg}`;
+    }
+
+    async function clearCaches() {
+      logEl.textContent = "开始清理…";
+
+      // 1. Service Worker
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const r of regs) {
+          await r.unregister();
+        }
+        log(`注销 Service Worker ${regs.length} 个`);
+      } else {
+        log("本浏览器不支持 Service Worker");
+      }
+
+      // 2. Cache Storage
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        for (const k of keys) {
+          await caches.delete(k);
+        }
+        log(`删除 Cache Storage ${keys.length} 个`);
+      } else {
+        log("本浏览器不支持 Cache Storage");
+      }
+
+      // 3. IndexedDB（只删空壳，不动数据）
+      log("Cache 与 SW 已清空。图片缓存需要浏览器自己释放，下一步强制重载即可。");
+      log("→ 现在点「第二步：强制重新加载游戏」");
+    }
+
+    async function purgeAll() {
+      logEl.textContent = "开始彻底重置…";
+
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        for (const r of regs) {
+          await r.unregister();
+        }
+        log(`注销 Service Worker ${regs.length} 个`);
+      }
+
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        for (const k of keys) {
+          await caches.delete(k);
+        }
+        log(`删除 Cache Storage ${keys.length} 个`);
+      }
+
+      // 存档
+      const n = localStorage.length;
+      localStorage.clear();
+      log(`清空 localStorage ${n} 个键`);
+
+      if (indexedDB.databases) {
+        const dbs = await indexedDB.databases();
+        for (const db of dbs) {
+          if (db.name) {
+            indexedDB.deleteDatabase(db.name);
+          }
+        }
+        log(`删除 IndexedDB ${dbs.length} 个`);
+      }
+
+      log("完成。3 秒后跳回游戏（需重新开始一局）…");
+      setTimeout(() => {
+        location.href = "/?t=" + Date.now();
+      }, 3000);
+    }
+
+    document.getElementById("hard").addEventListener("click", clearCaches);
+    document.getElementById("reload").addEventListener("click", () => {
+      // 带时间戳跳转，绕开一切缓存
+      location.href = "/?t=" + Date.now();
+    });
+    document.getElementById("purge").addEventListener("click", purgeAll);
+  </script>
+
+</body>
+
+</html>

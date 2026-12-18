@@ -1,0 +1,529 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="gqalqaRAzTcPtitd5MOF">
+    <mxGraphModel dx="1664" dy="999" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-194" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="240" width="305.5" x="1094.5" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-193" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="160" width="565" x="835" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-158" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=0;fillColor=#B9E0A5;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="160" width="990" x="370" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-153" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=0;fillColor=#B9E0A5;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="80" width="370" x="800" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-151" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;strokeColor=none;fillColor=#CCCCCC;fontColor=#333333;" value="" vertex="1">
+          <mxGeometry height="660" width="350" x="170" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-138" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="120" width="171" x="1250" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-140" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="520" width="270" x="1400" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-137" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;fillColor=#CCCCCC;fontColor=#333333;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="240" width="330" x="510" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-3" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FF99FF;" value="新游戏：三选一精灵，可调整特性，性格，招式等。" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-5" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-23" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE599;" value="5层：真乃战，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-7" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="8层：甘奈&amp;amp;甜花，双打教学" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-9" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="15层：冬优子，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-11" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="20层：叶月&amp;amp;日花，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-13" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-27" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-80" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-79">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE599;" value="25层：灯织，单打。战后有选项”听她的“和”反问“" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-15" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="30层：阳希，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="390" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-19" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-20" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-21" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#97D077;" value="35层：朝日，单打。根据玩家队伍构成有不同剧情、配置" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-33" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="40层：结华，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="210" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-17" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="有虫系：普通配置" vertex="1">
+          <mxGeometry height="60" width="60" x="180" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="无虫系：高难配置" vertex="1">
+          <mxGeometry height="60" width="60" x="300" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-48" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-46">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-49" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-45">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-22" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=light-dark(#F19C99,#F19C99);" value="获得豆豆鸽" vertex="1">
+          <mxGeometry height="80" width="80" x="560" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3ABD0;" value="获得太晶珠，解锁太晶化" vertex="1">
+          <mxGeometry height="60" width="120" x="530" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-35" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="43层：雾子，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="360" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-36" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="47层：咲耶，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="510" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-50" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-192" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-68">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="50层：摩美美，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="660" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-56" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-57" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-136" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#97D077;" value="54层：路加，单打。根据玩家队伍构成有不同剧情" vertex="1">
+          <mxGeometry height="60" width="120" x="660" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-53" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-180" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-130">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="380" />
+              <mxPoint x="1005" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-181" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;shadow=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-154">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="380" />
+              <mxPoint x="1135" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-45" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="无豆豆鸽" vertex="1">
+          <mxGeometry height="60" width="60" x="690" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-54" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-177" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-165">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="745" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-178" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-93">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="615" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-179" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;fillColor=#F8CECC;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-163">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="1265" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-184" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;fillColor=#F8CECC;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-162">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="280" />
+              <mxPoint x="875" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-46" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="有豆豆鸽" vertex="1">
+          <mxGeometry height="60" width="60" x="690" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-51" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="特殊剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="610" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-52" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="普通剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="770" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-63" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-58" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="60层：夏叶，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1120" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-64" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="62层：凛世，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="1120" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-65" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-62">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-61" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="65层：树里，单打" vertex="1">
+          <mxGeometry height="60" width="120" x="1270" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-67" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-66">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-71" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-70">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="68层：智代子，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1270" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-66" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3ABD0;" value="获得极巨腕带，解锁超级巨化" vertex="1">
+          <mxGeometry height="60" width="120" x="1410" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-68" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C3ABD0;" value="获得MEGA手环，解锁MEGA进化" vertex="1">
+          <mxGeometry height="60" width="120" x="870" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-74" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-72">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-70" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="70层：果穗，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1270" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-76" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-75">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-86" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-85">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-72" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE599;" value="75层：巡，双打。战前有选项”再留一会儿“和”想回去“" vertex="1">
+          <mxGeometry height="60" width="120" x="1270" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-78" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-77">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-75" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="82，84，86，88层：小糸，円香，透，雏菜，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1421" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-105" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-104">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-77" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="93层：恋钟，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1421" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-82" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-79" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-81">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-94" connectable="0" parent="ZUi3HZw8vp45Ikllhzds-82" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="正确" vertex="1">
+          <mxGeometry relative="1" x="0.063" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-84" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-79" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-83">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-95" connectable="0" parent="ZUi3HZw8vp45Ikllhzds-84" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="错误" vertex="1">
+          <mxGeometry relative="1" x="-0.0111" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-79" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=light-dark(#F19C99,#F19C99);" value="灯织处的选择" vertex="1">
+          <mxGeometry height="80" width="80" x="630" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-113" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-112">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-124" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;jumpStyle=none;startArrow=none;startFill=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-118">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-81" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="听她的" vertex="1">
+          <mxGeometry height="60" width="60" x="730" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-122" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-116">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-127" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.375;entryY=1;entryDx=0;entryDy=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-120">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-83" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="反问" vertex="1">
+          <mxGeometry height="60" width="60" x="730" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-89" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-88">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-96" connectable="0" parent="ZUi3HZw8vp45Ikllhzds-89" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="正确" vertex="1">
+          <mxGeometry relative="1" x="-0.0611" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-91" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-90">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-97" connectable="0" parent="ZUi3HZw8vp45Ikllhzds-91" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="错误" vertex="1">
+          <mxGeometry relative="1" x="-0.1306" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-85" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fillColor=light-dark(#F19C99,#F19C99);" value="巡处的选择" vertex="1">
+          <mxGeometry height="80" width="80" x="1290" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-114" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-88" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-112">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-128" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-88" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;strokeColor=#FF3333;" target="ZUi3HZw8vp45Ikllhzds-120">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-88" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="想回去" vertex="1">
+          <mxGeometry height="60" width="60" x="1170" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-125" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-118">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-126" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;strokeColor=#0000FF;" target="ZUi3HZw8vp45Ikllhzds-116">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-90" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#F8CECC;" value="再留一会" vertex="1">
+          <mxGeometry height="60" width="60" x="1170" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-92" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="真结局" vertex="1">
+          <mxGeometry height="60" width="100" x="580" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-103" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-92">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-93" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="有豆豆鸽，灯织、巡选项正确" vertex="1">
+          <mxGeometry height="50" width="120" x="570" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-107" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-104" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-106">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-104" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="98层：巡，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1421" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-146" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-145">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="370" />
+              <mxPoint x="1560" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-147" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-144">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-148" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-142">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-149" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-143">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="430" />
+              <mxPoint x="1560" y="505" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-157" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-156">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-190" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-163">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1481" y="350" />
+              <mxPoint x="1280.03" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-191" connectable="0" parent="ZUi3HZw8vp45Ikllhzds-190" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="满足假结局4条件时" vertex="1">
+          <mxGeometry relative="1" x="-0.2629" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-106" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#97D077;" value="99层：灯织，单打。根据玩家选择有不同剧情" vertex="1">
+          <mxGeometry height="60" width="120" x="1421" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-129" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;" target="ZUi3HZw8vp45Ikllhzds-93">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-187" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;" target="ZUi3HZw8vp45Ikllhzds-130">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-112" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="灯织、巡选项正确" vertex="1">
+          <mxGeometry height="50" width="80" x="810" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-182" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" target="ZUi3HZw8vp45Ikllhzds-154">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="300" />
+              <mxPoint x="1165" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-186" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;" target="ZUi3HZw8vp45Ikllhzds-165">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="300" />
+              <mxPoint x="775" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-116" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="灯织、巡选项错误" vertex="1">
+          <mxGeometry height="50" width="80" x="900" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-183" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=1 4;" target="ZUi3HZw8vp45Ikllhzds-162">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="320" />
+              <mxPoint x="905" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-118" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="灯织正确巡错误" vertex="1">
+          <mxGeometry height="50" width="80" x="990" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-185" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-120" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=8 4 1 4;" target="ZUi3HZw8vp45Ikllhzds-163">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="400" />
+              <mxPoint x="1295" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-120" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="灯织错误巡正确" vertex="1">
+          <mxGeometry height="50" width="80" x="1080" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-173" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-130" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="ZUi3HZw8vp45Ikllhzds-168">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-130" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="无豆豆鸽，灯织、巡选项正确" vertex="1">
+          <mxGeometry height="50" width="120" x="960" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-142" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="灯织选项错剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="1594" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-143" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="巡选项错剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="1594" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-144" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="选项全错剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="1594" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-145" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#7EA6E0;" value="选项全对剧情" vertex="1">
+          <mxGeometry height="60" width="60" x="1594" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-176" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-152" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-152" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFB570;" value="中途团灭，失败结局" vertex="1">
+          <mxGeometry height="60" width="150" x="400" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-174" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-154" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-169">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-154" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="无豆豆鸽，灯织或巡选项错误" vertex="1">
+          <mxGeometry height="50" width="120" x="1090" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-156" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="100层：真乃，双打" vertex="1">
+          <mxGeometry height="60" width="120" x="1421" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-172" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-162" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-167">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-162" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="有豆豆鸽，灯织正确、巡错误" vertex="1">
+          <mxGeometry height="50" width="120" x="830" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-175" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-163" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-170">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-163" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="有豆豆鸽，灯织错误、巡正确" vertex="1">
+          <mxGeometry height="50" width="120" x="1220" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-164" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-156" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.481;entryDx=0;entryDy=0;entryPerimeter=0;" target="ZUi3HZw8vp45Ikllhzds-158">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-171" edge="1" parent="1" source="ZUi3HZw8vp45Ikllhzds-165" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="ZUi3HZw8vp45Ikllhzds-166">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-165" parent="1" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;fillColor=#FFCE9F;" value="有豆豆鸽，灯织、巡选项错误" vertex="1">
+          <mxGeometry height="50" width="120" x="700" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-166" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="假结局5：冠军结局" vertex="1">
+          <mxGeometry height="50" width="100" x="710" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-167" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="假结局3：登基结局" vertex="1">
+          <mxGeometry height="50" width="100" x="840" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-168" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="假结局1：囚禁结局" vertex="1">
+          <mxGeometry height="50" width="100" x="970" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-169" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="假结局2：鸽化结局" vertex="1">
+          <mxGeometry height="50" width="100" x="1100" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ZUi3HZw8vp45Ikllhzds-170" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fillColor=#FFB570;" value="假结局4：流浪结局" vertex="1">
+          <mxGeometry height="50" width="100" x="1230" y="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

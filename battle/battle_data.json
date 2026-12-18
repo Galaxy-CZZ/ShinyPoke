@@ -1,0 +1,97 @@
+{
+ "player": {
+  "name": "皮卡丘",
+  "name_en": "Pikachu",
+  "level": 50,
+  "types": [
+   "electric"
+  ],
+  "base": {
+   "hp": 35,
+   "attack": 55,
+   "defense": 40,
+   "special-attack": 50,
+   "special-defense": 50,
+   "speed": 90
+  },
+  "stats": {
+   "hp": 110,
+   "attack": 75,
+   "defense": 59,
+   "special-attack": 69,
+   "special-defense": 70,
+   "speed": 108
+  },
+  "hp": 110
+ },
+ "enemy": {
+  "name": "烈咬陆鲨",
+  "name_en": "Garchomp",
+  "level": 78,
+  "types": [
+   "dragon",
+   "ground"
+  ],
+  "base": {
+   "hp": 108,
+   "attack": 130,
+   "defense": 95,
+   "special-attack": 80,
+   "special-defense": 85,
+   "speed": 102
+  },
+  "stats": {
+   "hp": 280,
+   "attack": 231,
+   "defense": 175,
+   "special-attack": 151,
+   "special-defense": 161,
+   "speed": 185
+  },
+  "hp": 280,
+  "trainer": "竹兰",
+  "trainer_en": "Cynthia"
+ },
+ "moves": [
+  {
+   "slug": "play-rough",
+   "zh": "嬉闹",
+   "type": "fairy",
+   "class": "physical",
+   "power": 90,
+   "acc": 90,
+   "pp": 10,
+   "text": "与对手嬉闹并攻击。有时会降低对手的攻击。"
+  },
+  {
+   "slug": "charge",
+   "zh": "充电",
+   "type": "electric",
+   "class": "status",
+   "power": null,
+   "acc": null,
+   "pp": 20,
+   "text": "提高下一回合使出的电属性的招式威力。自己的特防也会提高。"
+  },
+  {
+   "slug": "quick-attack",
+   "zh": "电光一闪",
+   "type": "normal",
+   "class": "physical",
+   "power": 40,
+   "acc": 100,
+   "pp": 30,
+   "text": "以迅雷不及掩耳之势扑向对手。必定能够先制攻击。"
+  },
+  {
+   "slug": "electroweb",
+   "zh": "电网",
+   "type": "electric",
+   "class": "special",
+   "power": 55,
+   "acc": 95,
+   "pp": 15,
+   "text": "用电网捉住对手进行攻击。降低对手的速度。"
+  }
+ ]
+}

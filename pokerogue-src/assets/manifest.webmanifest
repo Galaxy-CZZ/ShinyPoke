@@ -1,0 +1,22 @@
+{
+  "name": "shinypoke",
+  "short_name": "shinypoke",
+  "description": "A roguelite trainer battle game featuring idols from The Idolmaster Shiny Colors, built on the PokeRogue engine.",
+  "scope": "/",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#2a1a26",
+  "theme_color": "#ff69af",
+  "icons": [
+    {
+      "src": "logo128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "logo512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

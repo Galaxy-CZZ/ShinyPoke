@@ -1,0 +1,173 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>shinypoke 清档</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #241a22;
+    color: #ffd6ea;
+    font: 15px/1.7 "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .box {
+    width: 620px;
+    padding: 28px 32px;
+    background: #2e2130;
+    border: 2px solid #ff69af;
+    border-radius: 8px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: #ff69af;
+  }
+  .origin {
+    margin: 0 0 14px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #9d7f93;
+  }
+  p {
+    margin: 10px 0;
+    color: #d9bfd0;
+  }
+  ul {
+    margin: 8px 0 16px;
+    padding-left: 20px;
+    color: #b99aae;
+    font-size: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  li {
+    font-family: Consolas, monospace;
+    white-space: nowrap;
+  }
+  li b {
+    color: #ffb3d6;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #2e2130;
+    background: #ff69af;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #ff8ac4;
+  }
+  button.danger {
+    background: #ff5a5a;
+  }
+  button.danger:hover {
+    background: #ff7a7a;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  #log {
+    margin-top: 16px;
+    padding: 12px;
+    min-height: 40px;
+    background: #1b1319;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #9fe8b0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+</style>
+
+<div class="box">
+  <h1>清空存档</h1>
+  <p class="origin" id="origin"></p>
+  <p>会删掉本站点里的全部游戏数据：主存档、各存档槽、教程完成标记、设置、语言选择、历史记录。</p>
+  <ul id="keys"></ul>
+  <button id="clear">清空并重新开始</button>
+  <button id="back" class="danger">回到游戏</button>
+  <div id="log"></div>
+</div>
+
+<script>
+  const originEl = document.getElementById("origin");
+  const listEl = document.getElementById("keys");
+  const logEl = document.getElementById("log");
+
+  originEl.textContent = "当前地址：" + location.origin;
+
+  function snapshot() {
+    const rows = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      const raw = localStorage.getItem(k) || "";
+      rows.push({ k, size: raw.length });
+    }
+    rows.sort((a, b) => a.k.localeCompare(b.k));
+    return rows;
+  }
+
+  function render() {
+    const rows = snapshot();
+    if (rows.length === 0) {
+      listEl.innerHTML = "<li>（localStorage 是空的）</li>";
+      return;
+    }
+    listEl.innerHTML = rows
+      .map(r => `<li><b>${r.k}</b> <span style="color:#6b5566">${r.size} 字节</span></li>`)
+      .join("");
+  }
+
+  render();
+
+  function log(msg) {
+    logEl.textContent += msg + "\n";
+  }
+
+  document.getElementById("clear").addEventListener("click", () => {
+    const btn = document.getElementById("clear");
+    btn.disabled = true;
+    btn.textContent = "正在清空…";
+
+    const n = localStorage.length;
+    // 全量清空：教程标记、存档槽、设置、语言都在里面
+    localStorage.clear();
+    sessionStorage.clear();
+    log(`localStorage: 删除 ${n} 个键`);
+    render();
+
+    if (window.indexedDB && indexedDB.databases) {
+      indexedDB.databases().then(dbs => {
+        dbs.forEach(db => {
+          if (db.name) indexedDB.deleteDatabase(db.name);
+        });
+        log(`IndexedDB: 清理 ${dbs.length} 个库`);
+      }).catch(() => {});
+    }
+
+    if (window.caches) {
+      caches.keys().then(keys => {
+        keys.forEach(k => caches.delete(k));
+        log(`Cache Storage: 清理 ${keys.length} 个`);
+      }).catch(() => {});
+    }
+
+    setTimeout(() => {
+      btn.textContent = "清空完成";
+      log("\n完成。点「回到游戏」重新开始，界面会是中文，教程会重新播放。");
+    }, 500);
+  });
+
+  document.getElementById("back").addEventListener("click", () => {
+    location.href = "./";
+  });
+</script>

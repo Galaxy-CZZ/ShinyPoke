@@ -1,0 +1,49 @@
+{
+  "changed": [
+    "asset-manifest.json"
+  ],
+  "added": [
+    "assets/FadeOut-CXQfpPIO.js",
+    "assets/audio-manager-1QZqcNKA.js",
+    "assets/battle-scene-bZb4bHX1.js",
+    "assets/common-DP_Cycri.js",
+    "assets/data-Bw2JR64-.js",
+    "assets/data-DyNeiyLa.js",
+    "assets/egg-DfLdXdF3.js",
+    "assets/game-speed-CVN5rkta.js",
+    "assets/global-audio-manager-Bc5ZzrP1.js",
+    "assets/global-audio-manager-DA3gDTJR.js",
+    "assets/global-settings-manager-B0dglWas.js",
+    "assets/global-settings-manager-DTpm3pPQ.js",
+    "assets/index-BkmvV3yv.js",
+    "assets/loading-scene-B8FGSEV_.js",
+    "assets/loading-scene-D09DXKmJ.js",
+    "assets/roundrectangle-DsNVFeMV.js",
+    "assets/settings-manager-BWOGrQhe.js",
+    "assets/touch-controls-2DnUXycG.js",
+    "assets/version-converter-CiKa_p7C.js",
+    "assets/volume-setting-CSC1SCZ5.js"
+  ],
+  "removed": [
+    "assets/FadeOut-Su1v6zr3.js",
+    "assets/audio-manager-CuKR3ZJF.js",
+    "assets/battle-scene-CbZofN68.js",
+    "assets/common-BXhYv1S0.js",
+    "assets/data-Dv9noNMk.js",
+    "assets/data-P3iOPurz.js",
+    "assets/egg-C0roUGdj.js",
+    "assets/game-speed-DxdKimDV.js",
+    "assets/global-audio-manager-DGVrKrZn.js",
+    "assets/global-audio-manager-Dv7600Dm.js",
+    "assets/global-settings-manager-BfvlvCSH.js",
+    "assets/global-settings-manager-JEkU4ECo.js",
+    "assets/index-Cuk6OBZT.js",
+    "assets/loading-scene-BA1DozSd.js",
+    "assets/loading-scene-Cg1PYhOA.js",
+    "assets/roundrectangle-yV_EkiBo.js",
+    "assets/settings-manager-BWH8vwSK.js",
+    "assets/touch-controls-C3pB9eqg.js",
+    "assets/version-converter-B5WQkL6e.js",
+    "assets/volume-setting-DZ9UTr40.js"
+  ]
+}

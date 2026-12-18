@@ -1,0 +1,8 @@
+{
+  "fight": "战斗",
+  "ball": "道具",
+  "pokemon": "宝可梦",
+  "run": "逃走",
+  "actionMessage": "{{pokemonName}}\n该怎么办？",
+  "ballCancel": "取消"
+}

@@ -1,0 +1,592 @@
+{
+ "thunder-punch": {
+  "slug": "thunder-punch",
+  "zh": "雷电拳",
+  "type": "electric",
+  "class": "physical",
+  "power": 75,
+  "acc": 100,
+  "pp": 15,
+  "text": "用充满电流的拳头攻击对手。有时会让对手陷入麻痹状态。"
+ },
+ "body-slam": {
+  "slug": "body-slam",
+  "zh": "泰山压顶",
+  "type": "normal",
+  "class": "physical",
+  "power": 85,
+  "acc": 100,
+  "pp": 15,
+  "text": "用整个身体压住对手进行攻击。有时会让对手陷入麻痹状态。"
+ },
+ "take-down": {
+  "slug": "take-down",
+  "zh": "猛撞",
+  "type": "normal",
+  "class": "physical",
+  "power": 90,
+  "acc": 85,
+  "pp": 20,
+  "text": "以惊人的气势撞向对手进行攻击。自己也会受到少许伤害。"
+ },
+ "tail-whip": {
+  "slug": "tail-whip",
+  "zh": "摇尾巴",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 30,
+  "text": "可爱地左右摇晃尾巴，诱使对手疏忽大意。会降低对手的防御。"
+ },
+ "growl": {
+  "slug": "growl",
+  "zh": "叫声",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 40,
+  "text": "让对手听可爱的叫声，引开注意力使其疏忽，从而降低对手的攻击。"
+ },
+ "surf": {
+  "slug": "surf",
+  "zh": "冲浪",
+  "type": "water",
+  "class": "special",
+  "power": 90,
+  "acc": 100,
+  "pp": 15,
+  "text": "利用大浪攻击自己周围所有的宝可梦。"
+ },
+ "thunder-shock": {
+  "slug": "thunder-shock",
+  "zh": "电击",
+  "type": "electric",
+  "class": "special",
+  "power": 40,
+  "acc": 100,
+  "pp": 30,
+  "text": "发出电流刺激对手进行攻击。有时会让对手陷入麻痹状态。"
+ },
+ "thunderbolt": {
+  "slug": "thunderbolt",
+  "zh": "十万伏特",
+  "type": "electric",
+  "class": "special",
+  "power": 90,
+  "acc": 100,
+  "pp": 15,
+  "text": "向对手发出强力电击进行攻击。有时会让对手陷入麻痹状态。"
+ },
+ "thunder-wave": {
+  "slug": "thunder-wave",
+  "zh": "电磁波",
+  "type": "electric",
+  "class": "status",
+  "power": null,
+  "acc": 90,
+  "pp": 20,
+  "text": "向对手发出微弱的电击，从而让对手陷入麻痹状态。"
+ },
+ "thunder": {
+  "slug": "thunder",
+  "zh": "打雷",
+  "type": "electric",
+  "class": "special",
+  "power": 110,
+  "acc": 70,
+  "pp": 10,
+  "text": "向对手劈下暴雷进行攻击。有时会让对手陷入麻痹状态。"
+ },
+ "dig": {
+  "slug": "dig",
+  "zh": "挖洞",
+  "type": "ground",
+  "class": "physical",
+  "power": 80,
+  "acc": 100,
+  "pp": 10,
+  "text": "第１回合钻入，第２回合攻击对手。"
+ },
+ "agility": {
+  "slug": "agility",
+  "zh": "高速移动",
+  "type": "psychic",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 30,
+  "text": "让身体放松变得轻盈，以便高速移动。大幅提高自己的速度。"
+ },
+ "quick-attack": {
+  "slug": "quick-attack",
+  "zh": "电光一闪",
+  "type": "normal",
+  "class": "physical",
+  "power": 40,
+  "acc": 100,
+  "pp": 30,
+  "text": "以迅雷不及掩耳之势扑向对手。必定能够先制攻击。"
+ },
+ "double-team": {
+  "slug": "double-team",
+  "zh": "影子分身",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 15,
+  "text": "通过快速移动来制造分身，扰乱对手，从而提高闪避率。"
+ },
+ "light-screen": {
+  "slug": "light-screen",
+  "zh": "光墙",
+  "type": "psychic",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 30,
+  "text": "在５回合内使用神奇的墙，减弱从对手那受到的特殊攻击的伤害。"
+ },
+ "reflect": {
+  "slug": "reflect",
+  "zh": "反射壁",
+  "type": "psychic",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 20,
+  "text": "在５回合内使用神奇的墙，减弱从对手那受到的物理攻击的伤害。"
+ },
+ "swift": {
+  "slug": "swift",
+  "zh": "高速星星",
+  "type": "normal",
+  "class": "special",
+  "power": 60,
+  "acc": null,
+  "pp": 20,
+  "text": "发射星形的光攻击对手。攻击必定会命中。"
+ },
+ "rest": {
+  "slug": "rest",
+  "zh": "睡觉",
+  "type": "psychic",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 5,
+  "text": "连续睡上２回合。回复自己的全部ＨＰ以及治愈所有异常状态。"
+ },
+ "substitute": {
+  "slug": "substitute",
+  "zh": "替身",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 10,
+  "text": "削减少许自己的ＨＰ，制造分身。分身将成为自己的替身。"
+ },
+ "thief": {
+  "slug": "thief",
+  "zh": "小偷",
+  "type": "dark",
+  "class": "physical",
+  "power": 60,
+  "acc": 100,
+  "pp": 25,
+  "text": "攻击的同时盗取道具。当自己携带道具时，不会去盗取。"
+ },
+ "reversal": {
+  "slug": "reversal",
+  "zh": "绝处逢生",
+  "type": "fighting",
+  "class": "physical",
+  "power": null,
+  "acc": 100,
+  "pp": 15,
+  "text": "竭尽全力进行攻击。自己的ＨＰ越少，招式的威力越大。"
+ },
+ "protect": {
+  "slug": "protect",
+  "zh": "守住",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 10,
+  "text": "完全抵挡对手的攻击。连续使出则容易失败。"
+ },
+ "sweet-kiss": {
+  "slug": "sweet-kiss",
+  "zh": "天使之吻",
+  "type": "fairy",
+  "class": "status",
+  "power": null,
+  "acc": 75,
+  "pp": 10,
+  "text": "像天使般可爱地亲吻对手，从而使对手混乱。"
+ },
+ "endure": {
+  "slug": "endure",
+  "zh": "挺住",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 10,
+  "text": "即使受到攻击，也至少会留下１ＨＰ。连续使出则容易失败。"
+ },
+ "charm": {
+  "slug": "charm",
+  "zh": "撒娇",
+  "type": "fairy",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 20,
+  "text": "可爱地凝视，诱使对手疏忽大意，从而大幅降低对手的攻击。"
+ },
+ "spark": {
+  "slug": "spark",
+  "zh": "电光",
+  "type": "electric",
+  "class": "physical",
+  "power": 65,
+  "acc": 100,
+  "pp": 20,
+  "text": "让电流覆盖全身，猛撞向对手进行攻击。有时会让对手陷入麻痹状态。"
+ },
+ "sleep-talk": {
+  "slug": "sleep-talk",
+  "zh": "梦话",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 10,
+  "text": "从自己已学会的招式中任意使出１个。只能在自己睡觉时使用。"
+ },
+ "encore": {
+  "slug": "encore",
+  "zh": "再来一次",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 5,
+  "text": "让对手接受再来一次，连续３次使出最后使用的招式。"
+ },
+ "iron-tail": {
+  "slug": "iron-tail",
+  "zh": "铁尾",
+  "type": "steel",
+  "class": "physical",
+  "power": 100,
+  "acc": 75,
+  "pp": 15,
+  "text": "使用坚硬的尾巴摔打对手进行攻击。有时会降低对手的防御。"
+ },
+ "rain-dance": {
+  "slug": "rain-dance",
+  "zh": "求雨",
+  "type": "water",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 5,
+  "text": "在５回合内一直降雨，从而提高水属性的招式威力。火属性的招式威力则降低。"
+ },
+ "facade": {
+  "slug": "facade",
+  "zh": "硬撑",
+  "type": "normal",
+  "class": "physical",
+  "power": 70,
+  "acc": 100,
+  "pp": 20,
+  "text": "当自己处于中毒、麻痹、灼伤状态时，向对手使出此招式的话，威力会变成２倍。"
+ },
+ "focus-punch": {
+  "slug": "focus-punch",
+  "zh": "真气拳",
+  "type": "fighting",
+  "class": "physical",
+  "power": 150,
+  "acc": 100,
+  "pp": 20,
+  "text": "集中精神出拳。在招式使出前若受到攻击则会失败。"
+ },
+ "charge": {
+  "slug": "charge",
+  "zh": "充电",
+  "type": "electric",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 20,
+  "text": "提高下一回合使出的电属性的招式威力。自己的特防也会提高。"
+ },
+ "helping-hand": {
+  "slug": "helping-hand",
+  "zh": "帮助",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 20,
+  "text": "帮助伙伴。被帮助的宝可梦，其招式威力变得比平时大。"
+ },
+ "brick-break": {
+  "slug": "brick-break",
+  "zh": "劈瓦",
+  "type": "fighting",
+  "class": "physical",
+  "power": 75,
+  "acc": 100,
+  "pp": 15,
+  "text": "将手刀猛烈地挥下攻击对手。还可以破坏光墙和反射壁等。"
+ },
+ "knock-off": {
+  "slug": "knock-off",
+  "zh": "拍落",
+  "type": "dark",
+  "class": "physical",
+  "power": 65,
+  "acc": 100,
+  "pp": 20,
+  "text": "拍落对手的持有物，直到战斗结束都不能使用。对手携带道具时会增加伤害。"
+ },
+ "endeavor": {
+  "slug": "endeavor",
+  "zh": "蛮干",
+  "type": "normal",
+  "class": "physical",
+  "power": null,
+  "acc": 100,
+  "pp": 5,
+  "text": "给予伤害，使对手的ＨＰ变得和自己的ＨＰ一样。"
+ },
+ "fake-tears": {
+  "slug": "fake-tears",
+  "zh": "假哭",
+  "type": "dark",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 20,
+  "text": "装哭流泪。使对手不知所措，从而大幅降低对手的特防。"
+ },
+ "feint": {
+  "slug": "feint",
+  "zh": "佯攻",
+  "type": "normal",
+  "class": "physical",
+  "power": 30,
+  "acc": 100,
+  "pp": 10,
+  "text": "能够攻击正在使用守住或看穿等招式的对手。解除其守护效果。"
+ },
+ "fling": {
+  "slug": "fling",
+  "zh": "投掷",
+  "type": "dark",
+  "class": "physical",
+  "power": null,
+  "acc": 100,
+  "pp": 10,
+  "text": "快速投掷携带的道具进行攻击。根据道具不同，威力和效果会改变。"
+ },
+ "nasty-plot": {
+  "slug": "nasty-plot",
+  "zh": "诡计",
+  "type": "dark",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 20,
+  "text": "谋划诡计，激活头脑。大幅提高自己的特攻。"
+ },
+ "discharge": {
+  "slug": "discharge",
+  "zh": "放电",
+  "type": "electric",
+  "class": "special",
+  "power": 80,
+  "acc": 100,
+  "pp": 15,
+  "text": "用耀眼的电击攻击自己周围所有的宝可梦。有时会陷入麻痹状态。"
+ },
+ "grass-knot": {
+  "slug": "grass-knot",
+  "zh": "打草结",
+  "type": "grass",
+  "class": "special",
+  "power": null,
+  "acc": 100,
+  "pp": 20,
+  "text": "用草缠住并绊倒对手。对手越重，威力越大。"
+ },
+ "charge-beam": {
+  "slug": "charge-beam",
+  "zh": "充电光束",
+  "type": "electric",
+  "class": "special",
+  "power": 50,
+  "acc": 90,
+  "pp": 10,
+  "text": "向对手发射电击光束。由于蓄满电流，有时会提高自己的特攻。"
+ },
+ "electro-ball": {
+  "slug": "electro-ball",
+  "zh": "电球",
+  "type": "electric",
+  "class": "special",
+  "power": null,
+  "acc": 100,
+  "pp": 10,
+  "text": "用电气团撞向对手。自己比对手速度越快，威力越大。"
+ },
+ "volt-switch": {
+  "slug": "volt-switch",
+  "zh": "伏特替换",
+  "type": "electric",
+  "class": "special",
+  "power": 70,
+  "acc": 100,
+  "pp": 20,
+  "text": "在攻击之后急速返回，和后备宝可梦进行替换。"
+ },
+ "electroweb": {
+  "slug": "electroweb",
+  "zh": "电网",
+  "type": "electric",
+  "class": "special",
+  "power": 55,
+  "acc": 95,
+  "pp": 15,
+  "text": "用电网捉住对手进行攻击。降低对手的速度。"
+ },
+ "wild-charge": {
+  "slug": "wild-charge",
+  "zh": "疯狂伏特",
+  "type": "electric",
+  "class": "physical",
+  "power": 90,
+  "acc": 100,
+  "pp": 15,
+  "text": "让电流覆盖全身撞向对手进行攻击。自己也会受到少许伤害。"
+ },
+ "disarming-voice": {
+  "slug": "disarming-voice",
+  "zh": "魅惑之声",
+  "type": "fairy",
+  "class": "special",
+  "power": 40,
+  "acc": null,
+  "pp": 15,
+  "text": "发出魅惑的叫声，给予对手精神上的伤害。攻击必定会命中。"
+ },
+ "draining-kiss": {
+  "slug": "draining-kiss",
+  "zh": "吸取之吻",
+  "type": "fairy",
+  "class": "special",
+  "power": 50,
+  "acc": 100,
+  "pp": 10,
+  "text": "用一个吻吸取对手的ＨＰ。回复给予对手伤害的一半以上的ＨＰ。"
+ },
+ "play-rough": {
+  "slug": "play-rough",
+  "zh": "嬉闹",
+  "type": "fairy",
+  "class": "physical",
+  "power": 90,
+  "acc": 90,
+  "pp": 10,
+  "text": "与对手嬉闹并攻击。有时会降低对手的攻击。"
+ },
+ "play-nice": {
+  "slug": "play-nice",
+  "zh": "和睦相处",
+  "type": "normal",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 20,
+  "text": "和对手和睦相处，使其失去战斗的气力，从而降低对手的攻击。"
+ },
+ "eerie-impulse": {
+  "slug": "eerie-impulse",
+  "zh": "怪异电波",
+  "type": "electric",
+  "class": "status",
+  "power": null,
+  "acc": 100,
+  "pp": 15,
+  "text": "从身体放射出怪异电波，让对手沐浴其中，从而大幅降低其特攻。"
+ },
+ "electric-terrain": {
+  "slug": "electric-terrain",
+  "zh": "电气场地",
+  "type": "electric",
+  "class": "status",
+  "power": null,
+  "acc": null,
+  "pp": 10,
+  "text": "在５回合内变成电气场地。地面上的宝可梦将无法入眠。电属性的招式威力还会提高。"
+ },
+ "nuzzle": {
+  "slug": "nuzzle",
+  "zh": "蹭蹭脸颊",
+  "type": "electric",
+  "class": "physical",
+  "power": 20,
+  "acc": 100,
+  "pp": 20,
+  "text": "将带电的脸颊蹭蹭对手进行攻击。让对手陷入麻痹状态。"
+ },
+ "tera-blast": {
+  "slug": "tera-blast",
+  "zh": "太晶爆发",
+  "type": "normal",
+  "class": "special",
+  "power": 80,
+  "acc": 100,
+  "pp": 10,
+  "text": "用攻击和特攻数值较高的一项给予伤害。对正处于太晶化的对手效果绝佳。自己的攻击和特攻会降低。"
+ },
+ "trailblaze": {
+  "slug": "trailblaze",
+  "zh": "起草",
+  "type": "grass",
+  "class": "physical",
+  "power": 50,
+  "acc": 100,
+  "pp": 20,
+  "text": "跳出草丛进行攻击。通过轻快的步伐会提高自己的速度。"
+ },
+ "alluring-voice": {
+  "slug": "alluring-voice",
+  "zh": "魅诱之声",
+  "type": "fairy",
+  "class": "special",
+  "power": 80,
+  "acc": 100,
+  "pp": 10,
+  "text": "用天使般的歌声攻击对手。会让此回合内能力有提高的宝可梦陷入混乱状态。"
+ },
+ "upper-hand": {
+  "slug": "upper-hand",
+  "zh": "快手还击",
+  "type": "fighting",
+  "class": "physical",
+  "power": 65,
+  "acc": 100,
+  "pp": 15,
+  "text": "察觉到对手的动作后用掌根攻击，让对手畏缩。如果对手使出的招式不是先制攻击，则会失败。"
+ }
+}
