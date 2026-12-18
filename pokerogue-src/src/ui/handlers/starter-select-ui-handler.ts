@@ -269,6 +269,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
 
     // Create and initialise filter bar
     this.filterBar = this.setupFilterBar();
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1") this.filterBar.setVisible(false);
 
     this.iconAnimHandler = new PokemonIconAnimHelper();
 
@@ -2002,6 +2003,22 @@ export class StarterSelectUiHandler extends MessageUiHandler {
   public override processInput(button: Button): boolean {
     if (this.blockInput) {
       return false;
+    }
+
+    // The preview displays one vertical list, with no filter or side columns.
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1") {
+      if (button === Button.STATS || button === Button.LEFT || button === Button.RIGHT) return false;
+      if (button === Button.UP || button === Button.DOWN) {
+        const count = this.filteredStarterIds.length;
+        if (!count) return false;
+        const step = button === Button.UP ? -1 : 1;
+        this.startCursorObj.setVisible(false);
+        this.partyCursorObj.setVisible(false);
+        this.randomCursorObj.setVisible(false);
+        this.cursorObj.setVisible(true);
+        if (this.setCursor((this.cursor + step + count) % count)) this.getUi().playSelect();
+        return true;
+      }
     }
 
     const ui = this.getUi();

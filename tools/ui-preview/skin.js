@@ -1769,7 +1769,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 						? "已选队伍　" + (h.partyIconsCursorIndex + 1)
 						: h.partyStarterIds.length
 							? "Enter　开始冒险"
-							: "← →　切换伙伴";
+							: "↑ ↓　切换伙伴";
 		return shell(
 			"选择最初的伙伴",
 			"STARTER",
@@ -1785,7 +1785,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 	}
 	function pageFor(mode, h, s, u, m) {
 		if (!h) return "";
-		if (h.filterMode && h.filterBar) return filters(h);
+		if (mode === 29 && h.filterMode && h.filterBar) return filters(h);
 		switch (mode) {
 			case 35:
 			case 36:
@@ -2276,7 +2276,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				html = layered(s, u, h, m, mode);
 			} else if (mode === 1 && h.options?.length) {
 				html =
-					'<section class="title"><img src="images/logo.png"><nav>' +
+					'<section class="title"><img src="images/logo.png?v=aligned2"><nav>' +
 					h.options
 						.map(
 							(o, i) =>
