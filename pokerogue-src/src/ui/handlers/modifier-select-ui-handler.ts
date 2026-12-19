@@ -11,10 +11,7 @@ import { ShopCursorTarget } from "#enums/shop-cursor-target";
 import { TextStyle } from "#enums/text-style";
 import { HealShopCostModifier, LockModifierTiersModifier, PokemonHeldItemModifier } from "#modifiers/modifier";
 import type { ModifierTypeOption } from "#modifiers/modifier-type";
-import {
-  getPlayerShopModifierTypeOptionsForWave,
-  TmModifierType,
-} from "#modifiers/modifier-type";
+import { getPlayerShopModifierTypeOptionsForWave, TmModifierType } from "#modifiers/modifier-type";
 import type { ModifierSelectCallback } from "#phases/select-modifier-phase";
 import { AwaitableUiHandler } from "#ui/awaitable-ui-handler";
 import { MoveInfoOverlay } from "#ui/move-info-overlay";
@@ -264,6 +261,49 @@ export class ModifierSelectUiHandler extends AwaitableUiHandler {
     /* Force updateModifiers without pokemonSpecificModifiers */
     globalScene.getModifierBar().updateModifiers(globalScene.modifiers, true);
 
+    const enableSelection = () => {
+      const updateCursorTarget = () => {
+        if (settings.display.shopCursorTarget === ShopCursorTarget.CHECK_TEAM) {
+          this.setRowCursor(0);
+          this.setCursor(2);
+        } else if (
+          settings.display.shopCursorTarget === ShopCursorTarget.SHOP
+          && (!hasShop || this.shopOptionsRows.length === 0)
+        ) {
+          // No shop row exists to point at (e.g. the mode has no shop, or this is a
+          // boss/Gym wave where no shop items are offered). Fall back to the rewards row
+          // instead of leaving the cursor on a nonexistent shop row, which would crash.
+          this.setRowCursor(ShopCursorTarget.REWARDS);
+          this.setCursor(0);
+        } else {
+          this.setRowCursor(settings.display.shopCursorTarget);
+          this.setCursor(0);
+        }
+      };
+
+      updateCursorTarget();
+
+      handleTutorial(Tutorial.SELECT_ITEM).then(res => {
+        if (res) {
+          updateCursorTarget();
+        }
+        this.awaitingActionInput = true;
+        this.onActionInput = args[2];
+      });
+    };
+
+    if ((globalThis as typeof globalThis & { shinyUiActive?: boolean }).shinyUiActive) {
+      this.awaitingActionInput = false;
+      for (const option of this.options.concat(this.shopOptionsRows.flat())) option.showInstant();
+      this.transferButtonContainer.setVisible(partyHasHeldItem).setAlpha(1);
+      this.rerollButtonContainer.setVisible(true).setAlpha(this.rerollCost < 0 ? 0.5 : 1);
+      this.checkButtonContainer.setVisible(true).setAlpha(1);
+      this.continueButtonContainer.setVisible(this.rerollCost < 0).setAlpha(1);
+      this.lockRarityButtonContainer.setVisible(canLockRarities).setAlpha(1);
+      enableSelection();
+      return true;
+    }
+
     globalScene.showShopOverlay(fixedInt(750));
     globalScene.updateAndShowText(750);
     globalScene.updateBiomeWaveText();
@@ -366,34 +406,7 @@ export class ModifierSelectUiHandler extends AwaitableUiHandler {
         // have completed, (which, among other things, would allow the GameObjects to be destroyed
         // before the animations have completed, causing errors).
         Promise.allSettled([...shopAnimPromises, ...rewardAnimAllSettledPromises]).then(() => {
-          const updateCursorTarget = () => {
-            if (settings.display.shopCursorTarget === ShopCursorTarget.CHECK_TEAM) {
-              this.setRowCursor(0);
-              this.setCursor(2);
-            } else if (
-              settings.display.shopCursorTarget === ShopCursorTarget.SHOP
-              && (!hasShop || this.shopOptionsRows.length === 0)
-            ) {
-              // No shop row exists to point at (e.g. the mode has no shop, or this is a
-              // boss/Gym wave where no shop items are offered). Fall back to the rewards row
-              // instead of leaving the cursor on a nonexistent shop row, which would crash.
-              this.setRowCursor(ShopCursorTarget.REWARDS);
-              this.setCursor(0);
-            } else {
-              this.setRowCursor(settings.display.shopCursorTarget);
-              this.setCursor(0);
-            }
-          };
-
-          updateCursorTarget();
-
-          handleTutorial(Tutorial.SELECT_ITEM).then(res => {
-            if (res) {
-              updateCursorTarget();
-            }
-            this.awaitingActionInput = true;
-            this.onActionInput = args[2];
-          });
+          enableSelection();
         });
       });
     });
@@ -434,9 +447,12 @@ export class ModifierSelectUiHandler extends AwaitableUiHandler {
          必须在这里早退：下面的分支会先把 this.onActionInput 置空再调用
          回调，原流程靠确认框的「否」分支把它恢复。如果让回调自己拒绝，
          onActionInput 就永久变成 null，之后所有按键都没反应，界面卡死。 */
-      if (this.player && (globalScene.currentBattle.waveIndex === 25
-        || globalScene.currentBattle.waveIndex === 50
-        || globalScene.currentBattle.waveIndex === 68)) {
+      if (
+        this.player
+        && (globalScene.currentBattle.waveIndex === 25
+          || globalScene.currentBattle.waveIndex === 50
+          || globalScene.currentBattle.waveIndex === 68)
+      ) {
         ui.playError();
         return false;
       }
@@ -894,6 +910,14 @@ class ModifierOption extends Phaser.GameObjects.Container {
    *   that will resolve once all animations have completed.
    *
    */
+  showInstant(): void {
+    this.pb?.setVisible(false);
+    this.itemTint?.setVisible(false);
+    this.itemContainer.setAlpha(1).setScale(2);
+    this.itemText.setAlpha(1);
+    this.itemCostText?.setAlpha(1);
+  }
+
   async show(
     remainingDuration: number,
     upgradeCountOffset: number,

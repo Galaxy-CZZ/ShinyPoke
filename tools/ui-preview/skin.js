@@ -23,6 +23,8 @@ SOFTWARE.
 */
 (() => {
 	window.removeSkin?.();
+	const titleArt = new Image();
+	titleArt.src = new URL("room.png", document.currentScript?.src || location.href).href;
 	let masked = [],
 		game;
 	// Render-only offsets. Restore before the next Phaser update.
@@ -86,8 +88,8 @@ SOFTWARE.
 	let dom = root.attachShadow({ mode: "open" });
 	dom.innerHTML = `<style>
 *{box-sizing:border-box}main{position:absolute;width:1600px;height:900px;overflow:hidden;transform-origin:0 0;font:30px "Microsoft Yahei";color:#fffaf1;text-align:left;letter-spacing:normal}
-section,div,img{position:absolute}section{inset:0}
-.title{background:linear-gradient(100deg,#fff9ec 4%,#fff9edf5 21%,#fff9ea00 51%),url(room.png) 28% 45%/118% auto;color:#384653}
+section,div,img{position:absolute}.encounter .mon{background:no-repeat center/contain;image-rendering:pixelated}section{inset:0}
+.title{background:linear-gradient(100deg,#fff9ec 4%,#fff9edf5 21%,#fff9ea00 51%),url(room.png) 28% 45%/118% auto #fff9ec;color:#384653}
 img{image-rendering:pixelated;width:540px;top:140px;left:70px}
 p{font:36px STSong;letter-spacing:9px;margin:0;padding:17px 0;width:340px;height:83px}
 nav{position:absolute;top:340px;left:135px}
@@ -112,10 +114,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 .ic2{background-color:#78a2ce;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjNzhhMmNlOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1MS43OCwxNDguNDNjLTE1LjcyLDE4LjY2LTM2LjcyLDE4LjU0LTU2LjgyLDIwLjQ5LS44OCwuMDktMS43MiwuNDYtMi4zNiwxLjA5LTEwLjI3LDEwLjA5LTE1Ljg0LDI0LjEzLTI4LDMzLjY0LS41NSwuNDMtMS4zOSwuMi0xLjYzLS40NS0yLjI1LTYuMDktMS41Ny0xMS40LS44MS0xNi4zOSw0LjI2LTI4LjAyLDExLjEzLTU1LjQsMjEuODgtODEuNjYsNS44My0xNC4yMywxNS4xMy0yNC41MSwzMS41OS0yNy4yLDI0LjM2LTMuOTgsNDcuMzMtMTMuMDMsNzAuNTgtMjAuOTcsMi45Ni0xLjAxLDYuMDUtMS45Niw5LjEzLS43NiwuOTcsLjM4LDEuNzQsMS4xOCwyLjAyLDIuMTgsLjkxLDMuMjUtLjkyLDUuODktMi41NCw4LjY4LTEzLjUsMjMuMzYtMzQuMjUsMzcuNTEtNTguOTIsNDYuODEtMy41NCwxLjMzLTcuOSwyLjgxLTEwLjkxLDUuNjEtLjMyLC4zLS4wOCwuODYsLjM1LC44OCwxNy40OCwuNzQsMzIuNzYtNS43LDQ4LjgyLTkuMjQsLjU1LS4xMiwxLjA0LC40NSwuODQsLjk4LTcuMDUsMTcuOTQtMjMuNzksMjYuOTktMzkuOSwzMi4xNS02LjMsMi4wMi05LjM1LDIuNDYtMjAuMzMsMy40Ni0uMzcsLjAzLS40MSwuNDktLjExLC41NywxNS44Nyw0LDIxLjc4LS41NSwzNi4zNC0xLjU1LC44My0uMDYsMS4zLDEuMDIsLjc3LDEuNjZaIi8+DQo8L3N2Zz4=)}
 .ic3{background-color:#9952b3;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjOTk1MmIzOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxjaXJjbGUgY2xhc3M9ImNscy0xIiBjeD0iMTU5LjM3IiBjeT0iMTIzLjIiIHI9IjE2LjgiLz4NCiAgPGNpcmNsZSBjbGFzcz0iY2xzLTEiIGN4PSIxMDIuNDUiIGN5PSI4Ni42IiByPSIyOC4yIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5Ny40NSwxOTEuNTVjMi4zNi0xLjUsMy4xMi0zLjA4LDMuMjgtNC45MSwuMDUtLjM4LC4wOC0uNzcsLjA4LTEuMTgsMC0uMjctLjAzLS41Mi0uMDYtLjc2LS4xNi0yLjctMS4yNi00LjU0LTguMjMtNi44MS0xLjIxLS4zOS0yLjU0LS43OC0zLjk3LTEuMTctNy45LTIuMzctMTUuNTYtMy43OC0yNC4yNC00LjUzLTMuNDMtLjQ0LTYuOTktLjg0LTEwLjYzLTEuMTgtMS43MS0uNTItMi4zMS0xLjI4LTIuNzItMi40NC0uNTUtMi45NS0xLjY1LTUuNy0zLjE5LTguMTUtMy43OS02LjQ5LTkuODQtMTAuMjUtMTcuODItMTAuODItLjQ5LS4wNC0uOTgtLjA3LTEuNDgtLjA4LS4wNCwwLS4wOCwwLS4xMiwwLS4wMywwLS4wNSwwLS4wOCwwLS4wOSwwLS4xOCwwLS4yNywwLS4yNywwLS41MywuMDEtLjgsLjAyLTkuMjQsLjE3LTE2LjE4LDQuNjQtMTkuOTksMTIuNy0uNjIsMS4yMi0xLjE1LDIuNDktMS41NSwzLjgyLS45MywyLjQ3LTEuNTksMy45Ny0zLjYzLDQuODYtNC45MiwuNDItOS42NSwuOTUtMTQuMSwxLjU3LTQuMjgsLjQ2LTguNTEsMS4yMS0xMi43LDIuMTctNS41LDEuMTQtMTAuMTcsMi40My0xMy43MywzLjgtLjUzLC4xOS0xLjA0LC40LTEuNTQsLjYzLTQuMjYsMS45LTQuNjMsMy42Ny00LjY2LDUuODgtLjAyLC4yNi0uMDUsLjUyLS4wNCwuOCwwLC4xNiwuMDMsLjMxLC4wNCwuNDcsLjA2LDIuNTMsLjcyLDQuNTYsNS43MSw2LjY0LC45NCwuNDEsMS45MywuNzYsMi45NCwxLjA4LDEuNjUsLjU1LDMuNDgsMS4wOCw1LjQ4LDEuNTksOC40NiwyLjI5LDE3LjAyLDMuNTcsMjUuNjIsNC4zNywxMC4yMiwxLjEzLDIxLjUyLDEuNzksMzIuODcsMS44LDAsMCwwLDAsLjAxLDAsMCwwLDAsMCwwLDAsLjAzLDAsLjA2LDAsLjA5LDAsMTAuNDcsMCwyMC45OS0uNTksMzAuNjUtMS41OSwxMC4xNS0uODQsMjAuMi0yLjMsMzAuMDgtNS4xOCwuNDYtLjEzLC45MS0uMjYsMS4zNS0uMzksLjA5LS4wMywuMTctLjA1LC4yNi0uMDgsMi4yOS0uNzEsNC43OS0xLjQ5LDYuNzYtMi43MywuMDgtLjA1LC4xNi0uMSwuMjUtLjE1LC4wMi0uMDIsLjA1LS4wMywuMDctLjA1WiIvPg0KPC9zdmc+)}
 .ic4{background-color:#b47a46;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjYjQ3YTQ2Ow0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyNi4yMywxODQuODRjLTIuNTItLjc3LTYuNC0xLjY2LTEwLjA2LTMuMTItMTYuOTMtNi43Ny0zMy44LTEzLjY4LTUwLjY4LTIwLjU5LTEuNTItLjYyLTIuOTQtMS41NC00LjM3LTIuMzctNy40Mi00LjMtNy43LTkuMjEtLjItMTIuODYsMjAuNTgtMTAuMDEsNDEuOTQtMTguMTIsNjMuNjEtMjUuNDMsMi42Ni0uOSw1LjE1LS42LDcuNzcsLjI5LDIxLjAzLDcuMTQsNDEuNzMsMTUuMDgsNjEuNzgsMjQuNjUsLjksLjQzLDEuOTEsLjY4LDIuNzEsMS4yMyw0LjgxLDMuMzUsNC45OCw4LjEyLS4wOCwxMS4xMi00LjU0LDIuNjktOS41Miw0LjY2LTE0LjQsNi43My0xNi4xNiw2Ljg2LTMyLjM0LDEzLjctNDksMTkuMy0xLjkxLC42NC0zLjcyLDEuMzctNy4wOSwxLjA0WiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjcuNTYsMjA5LjkzYy00LjIsMC0xNi4xMi00LjE2LTIzLjgzLTcuMDEtMTQuNjItNS40MS0yOS4wMy0xMS40OC00My4yMy0xNy45Ni0uNjctLjMtMy41Ni0xLjk5LTUuMTktMi45NC01LjA0LTIuOS01LjQxLTMuNzQtMi41Ny05LjI1LDEuOS0zLjY4LDIuNy0zLjMxLDcuNzUtLjk5LDE2LjAxLDcuMzIsMzIuMzgsMTMuNjcsNDguNzEsMjAuMTVzMjEuMDksNi44NywzNy41MiwuMDRjMTUuOTEtNi42MSwzMS42OC0xMy41NCw0Ny44LTE5LjczLDQuODctMS44Nyw2Ljg4LTMuODYsOS4xNCwxLjMzLDEuODEsNC4xNSwzLjgzLDUuNTMtMy43Niw4Ljg0LTE2Ljc0LDcuMzEtMzMuMDcsMTUuNDUtNTAuMzYsMjEuMzYtNy4yLDIuNDYtMTcuMjMsNi4xNS0yMS45OCw2LjE1WiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05My41OSw3MS4xOXEwLDE0LjI0LTE0LjEsMTQuMjNjLTEuMzMsMC0yLjY1LC4wMi0zLjk4LS4wMi04Ljc4LS4yOC05LjI2LS43OC05LjUyLTkuOTdxLS41MS0xOC4wNCwxNy42OC0xNy42M2M5LjQ0LC4yMiw5Ljc2LC41NCw5LjkyLDEwLjQsLjAyLC45OSwwLDEuOTksMCwyLjk4WiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xODUuMyw4Ny43MmMtLjE0LDEwLjE3LS4zNCwxMC4zNC0xMS45OSwxMC4yNS0xMC0uMDgtMTAuMjQtLjM3LTEwLjE0LTEyLjA2LC4wOS0xMC4xOCwuMzUtMTAuNDEsMTEuOTUtMTAuMjQsMTAuMTQsLjE1LDEwLjM0LC4zOCwxMC4xOCwxMi4wNVoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTE5LjM4LDk5LjU0Yy4wNCw4LjA5LTEuMDQsOS4xNy05LjEzLDkuMTgtOC4xOSwwLTkuNDYtMS4yMS05LjQyLTguOTksLjA0LTcuNiwuOTktOC40MSw5Ljc4LTguMzYsOC4xNiwuMDUsOC43NCwuNTksOC43OCw4LjE2WiIvPg0KPC9zdmc+)}
-.ic5{background-color:#a28c5e;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjYTI4YzVlOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTMgew0KICAgICAgICBmaWxsOiAjYTI4YzVlOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExNy4yNCw5My4yMmMyLjYsMTMuNDEsNC43OCwyNC42Niw3LjI2LDM3LjQzLTIyLjczLDYuNDktNDQuNjgsMTIuNzUtNjkuNjgsMTkuODgsOS44NC0zMC4zNSwxOC42Ni01Ny41MiwyNy41OS04NS4wNWg4OS40Yy45NSwyLjAxLDIuMTMsNC40OSwzLjg0LDguMDktMTkuNjQsNi42MS0zOC4yNywxMi44OC01OC40MSwxOS42NVoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjAwLjgsMTUwLjUzYy0xNC45MSwxMC43Ny0yOC40OSwyMC41OC00NC44LDMyLjM2LTcuNzUtMjcuNTItMTQuODItNTIuNjMtMjIuMzgtNzkuNSwxNi41LTUuMjYsMzAuNzgtOS44Miw0Ni44LTE0LjkzLDYuOTYsMjEuMjEsMTMuNSw0MS4xMiwyMC4zOCw2Mi4wN1oiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQzLjQ3LDE5MS41OWMtNS4yMiwzLjk4LTEwLjA2LDcuNjgtMTUuNzcsMTIuMDMtMTkuNzEtMTQuMzctMzguODQtMjguMzItNjEuMTktNDQuNjEsMjIuMTctNi40MSw0MC44OS0xMS44Miw2MS4xMi0xNy42Niw1LjQ2LDE3LjMyLDEwLjQ4LDMzLjIyLDE1Ljg1LDUwLjI0WiIvPg0KICA8Y2lyY2xlIGNsYXNzPSJjbHMtMiIgY3g9Ijk3LjA1IiBjeT0iODAuODEiIHI9IjcuNjQiLz4NCiAgPGNpcmNsZSBjbGFzcz0iY2xzLTIiIGN4PSIxNjEuNjciIGN5PSIxMTYuOTUiIHI9IjEwLjQxIi8+DQo8L3N2Zz4=)}
+.ic5{background-color:#a28c5e;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjYTI4YzVlOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5OS42Nyw5OC4yM2wtMTkuNjItMTkuNjIsMy41NSwyMy4zOGMuMDMsLjE5LS4yLC4zMS0uMzQsLjE3bC0yOS4xOC0yOS4xOGMtLjE0LS4xNC0uMDItLjM3LC4xNy0uMzRsMjMuMzgsMy41NS0xOS44Ny0xOS44N3MtLjA5LS4wNi0uMTQtLjA2aC01OS4yNmMtLjA1LDAtLjEsLjAyLS4xNCwuMDZsLTQxLjksNDEuOXMtLjA2LC4wOS0uMDYsLjE0djU5LjI2YzAsLjA1LC4wMiwuMSwuMDYsLjE0bDE5LjUzLDE5LjUzLTkuNzEtNDUuMDVjLS4wNC0uMTksLjItLjMyLC4zNC0uMThsNTcuNzcsNTcuNzdjLjE0LC4xNCwuMDEsLjM4LS4xOCwuMzRsLTQ1LjA1LTkuNzEsMTkuMjEsMTkuMjFzLjA5LC4wNiwuMTQsLjA2aDU5LjI2Yy4wNSwwLC4xLS4wMiwuMTQtLjA2bDE5LjI0LTE5LjI0LTQ1LjE0LDkuNzVjLS4xOSwuMDQtLjMyLS4yLS4xOC0uMzRsNTcuNzYtNTcuNzZjLjE0LS4xNCwuMzgtLjAxLC4zNCwuMThsLTkuNzUsNDUuMTQsMTkuNjQtMTkuNjRzLjA2LS4wOSwuMDYtLjE0di01OS4yNmMwLS4wNS0uMDItLjEtLjA2LS4xNFoiLz4NCjwvc3ZnPg==)}
 .ic6{background-color:#8eaa37;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjOGVhYTM3Ow0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTU3Ljg0LDE0NC43MWMtLjAxLTE3LjQsMS42LTI4Ljg1LDYuMzktMzkuNjgsMy44MS04LjYzLDguMTQtMTAuMTIsMTUuMTgtNC41NCw5LjU2LDcuNTcsMjAuMTMsMTIuNzEsMzIsMTUuMzUsNi40LDEuNDMsOC44NSw1LjE4LDYuNzMsMTEuNzQtNy4yMywyMi4zOS0xNC40OSw0NC43OC0yMS40LDY3LjI3LTIuMzgsNy43My01Ljk2LDcuNDctMTEuNDgsMy4yNy0xOS41Ni0xNC44OS0yNy4yNi0zNS4yMi0yNy40Mi01My40MVoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTk4LjE4LDE0MC4yOGMtLjIsMjIuNDMtNy43OSw0MS42Mi0yNS4yMSw1Ni4yNS04LjUxLDcuMTQtMTEuMTUsNi4zMy0xNC4zOS0zLjgtNi43NS0yMS4xNS0xMy4xNy00Mi40MS0yMC4xOC02My40OC0yLjYxLTcuODMtLjc5LTExLjkyLDcuMzgtMTMuNzEsMTEuMTctMi40NSwyMS4xOC03LjQ1LDMwLjIxLTE0LjU4LDcuNzEtNi4wOSwxMS44Ni00LjgyLDE1Ljg2LDQuMjksNC45MSwxMS4xNyw2LjMzLDIyLjk4LDYuMzMsMzUuMDJaIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyNy45MSwxMDUuMDNjLTE1LjQyLC40Mi0yOC43LTQuNzYtNDAuNTYtMTQuMS02LjE3LTQuODUtNy4wNy05LjM0LTEuMDctMTUuNTMsMjMuNzYtMjQuNTQsNTkuMDQtMjQuNjYsODMuMTMtLjM0LDYuNDUsNi41MSw1LjQyLDExLjE2LTEuMTUsMTYuMjItMTEuOTYsOS4yLTI1LjI3LDE0LjMxLTQwLjM0LDEzLjc1WiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjguNCwxNzkuMDhjNC4wMy0uMjIsNy42NS0uMzcsMTEuMjctLjY0LDQuNzUtLjM1LDYuMTgsMi42LDcuMDEsNi41NCwuODQsMy45Ny0uNTMsNi4yOS00LjM5LDcuNDMtOS40MSwyLjc4LTE4Ljc5LDIuNzItMjguMjIsLjEzLTQuNC0xLjIxLTUuNTktMy44NC00LjYzLTguMTcsLjk0LTQuMjMsMy4wNS02LjMyLDcuNTMtNS45MiwzLjk0LC4zNSw3Ljg5LC40NCwxMS40NCwuNjNaIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyNy44OSwxNzAuNzNjLTQuODYtLjktMTIuMDEsMS40NS0xMS42Ni03LC4zMS03LjQ1LDUuMjgtOS4yMywxMi40My05LjIxLDcuMjEsLjAyLDExLjA1LDMsMTEuMSw5LjUyLC4wNyw4LjM3LTcuMTYsNS43MS0xMS44Niw2LjY5WiIvPg0KPC9zdmc+)}
 .ic7{background-color:#735a98;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjNzM1YTk4Ow0KICAgICAgfQ0KDQogICAgICAuY2xzLTMgew0KICAgICAgICBmaWxsOiAjNzM1YTk4Ow0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4MS4zMiwxMjkuMThjMTcuNS0yLjI1LDI2Ljk0LDQuMzEsMjkuNjMsMTkuOTIsLjM1LDIuMDIsLjg5LDQuMDktLjk1LDUuNTEtMS44MiwxLjQtMy45NywuOS01LjQ5LS41My0zLjQzLTMuMjEtNi4xNS0yLjg1LTkuMjMsLjY1LTExLjQzLDEzLjAzLTExLjQ5LDEyLjk3LTI1LjYxLDMuNjctNy4yMyw5LjMtMTMuNCwxOS41My0yMi4xNiwyNy43Ni0xNS4yNCwxNC4zMi0yMy45MywxNC4zNi0zOS4xNC0uMTItOC41LTguMS0xNC44NS0xNy44MS0yMS44Ni0yNy42LTEuMzQsLjYxLTIuNjMsLjkyLTMuNTcsMS42Ny0xMS4wOCw4Ljk1LTEyLjUxLDguODYtMjAuNzMtMy4wMi0zLjAxLTQuMzQtNS42MS03LjctMTAuODktMi45LTEuNTUsMS40MS0zLjcsMS43OS01LjQ2LC4yNy0xLjc3LTEuNTMtMS4xMS0zLjU2LS43My01LjU2LDIuOTEtMTUuNTMsMTEuNi0yMS41NiwyOS44OC0xOS45NS0xLjU2LTIxLjYxLDMuNjUtNDAuNzksMjEuMDQtNTUuMTMsMTAuMi04LjQsMjEuODgtMTIuMzMsMzUuMDgtMTEuNjIsMzAuMDksMS42LDQ4Ljg0LDI2LjM2LDUwLjIsNjYuOThaIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTk3LjIsMTAwLjA1Yy0uMDUtMy43NiwuMS03LjcyLDQuMi05LjI1LDQuMS0xLjU0LDYuOTQsMS4zOSw5LjM2LDQuMTYsNS4wMyw1Ljc2LDcuNTMsMTIuNjEsNi41OSwyMC4yLS44NSw2Ljg2LTUuOTgsOC42MS0xMS4zMyw0LjE1LTUuOTctNC45OC04LjY2LTExLjU2LTguODItMTkuMjVaIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTE1OC43NywxMDAuNmMtLjI2LDcuMzEtMi45NiwxMy40Ny04LjQyLDE4LjQ2LTIuMSwxLjkyLTQuMzIsMy4zLTcuMTIsMi41LTMuMzMtLjk2LTQuNTMtMy44Ni00LjcxLTYuOTQtLjQyLTcuMjQsMS42OS0xMy44Miw2LjQzLTE5LjMzLDIuNTktMy4wMiw1LjYyLTYuMzcsMTAuMTQtNC4yNywzLjg5LDEuODEsMy44LDUuODYsMy42OSw5LjU5WiIvPg0KPC9zdmc+)}
-.ic8{background-color:#6896b2;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjNjg5NmIyOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5OS42Nyw5OC4yM2wtMTkuNjItMTkuNjIsMy41NSwyMy4zOGMuMDMsLjE5LS4yLC4zMS0uMzQsLjE3bC0yOS4xOC0yOS4xOGMtLjE0LS4xNC0uMDItLjM3LC4xNy0uMzRsMjMuMzgsMy41NS0xOS44Ny0xOS44N3MtLjA5LS4wNi0uMTQtLjA2aC01OS4yNmMtLjA1LDAtLjEsLjAyLS4xNCwuMDZsLTQxLjksNDEuOXMtLjA2LC4wOS0uMDYsLjE0djU5LjI2YzAsLjA1LC4wMiwuMSwuMDYsLjE0bDE5LjUzLDE5LjUzLTkuNzEtNDUuMDVjLS4wNC0uMTksLjItLjMyLC4zNC0uMThsNTcuNzcsNTcuNzdjLjE0LC4xNCwuMDEsLjM4LS4xOCwuMzRsLTQ1LjA1LTkuNzEsMTkuMjEsMTkuMjFzLjA5LC4wNiwuMTQsLjA2aDU5LjI2Yy4wNSwwLC4xLS4wMiwuMTQtLjA2bDE5LjI0LTE5LjI0LTQ1LjE0LDkuNzVjLS4xOSwuMDQtLjMyLS4yLS4xOC0uMzRsNTcuNzYtNTcuNzZjLjE0LS4xNCwuMzgtLjAxLC4zNCwuMThsLTkuNzUsNDUuMTQsMTkuNjQtMTkuNjRzLjA2LS4wOSwuMDYtLjE0di01OS4yNmMwLS4wNS0uMDItLjEtLjA2LS4xNFoiLz4NCjwvc3ZnPg==)}
+.ic8{background-color:#6896b2;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjNjg5NmIyOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTMgew0KICAgICAgICBmaWxsOiAjNjg5NmIyOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExNy4yNCw5My4yMmMyLjYsMTMuNDEsNC43OCwyNC42Niw3LjI2LDM3LjQzLTIyLjczLDYuNDktNDQuNjgsMTIuNzUtNjkuNjgsMTkuODgsOS44NC0zMC4zNSwxOC42Ni01Ny41MiwyNy41OS04NS4wNWg4OS40Yy45NSwyLjAxLDIuMTMsNC40OSwzLjg0LDguMDktMTkuNjQsNi42MS0zOC4yNywxMi44OC01OC40MSwxOS42NVoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjAwLjgsMTUwLjUzYy0xNC45MSwxMC43Ny0yOC40OSwyMC41OC00NC44LDMyLjM2LTcuNzUtMjcuNTItMTQuODItNTIuNjMtMjIuMzgtNzkuNSwxNi41LTUuMjYsMzAuNzgtOS44Miw0Ni44LTE0LjkzLDYuOTYsMjEuMjEsMTMuNSw0MS4xMiwyMC4zOCw2Mi4wN1oiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQzLjQ3LDE5MS41OWMtNS4yMiwzLjk4LTEwLjA2LDcuNjgtMTUuNzcsMTIuMDMtMTkuNzEtMTQuMzctMzguODQtMjguMzItNjEuMTktNDQuNjEsMjIuMTctNi40MSw0MC44OS0xMS44Miw2MS4xMi0xNy42Niw1LjQ2LDE3LjMyLDEwLjQ4LDMzLjIyLDE1Ljg1LDUwLjI0WiIvPg0KICA8Y2lyY2xlIGNsYXNzPSJjbHMtMiIgY3g9Ijk3LjA1IiBjeT0iODAuODEiIHI9IjcuNjQiLz4NCiAgPGNpcmNsZSBjbGFzcz0iY2xzLTIiIGN4PSIxNjEuNjciIGN5PSIxMTYuOTUiIHI9IjEwLjQxIi8+DQo8L3N2Zz4=)}
 .ic9{background-color:#df6037;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjZGY2MDM3Ow0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwMS4xNCwxOTYuNzFjLTE4LjA0LTQuOTctMzIuMTUtMzMuMjMtMjYuMTItNTYuNDQsMi40Ny05LjUsNi43My0xOC4wNCwxMy4xNS0yNS40Miw1LjY3LTYuNTIsMTEuNTYtMTIuODYsMTcuNDQtMTkuMTksMTYuNDUtMTcuNzIsMTYuODQtMjEuODQsMy42Ny00MC45MiwxNi42Ni02LjMzLDM1Ljc5LDYuODEsMzYuMjYsMjQuODcsLjIzLDguOTItMy4xMiwxNi44NC02LjU1LDI0Ljc4LTIuODYsNi42MS0zLjk0LDEzLjIyLDEuNDYsMjEuNDYsLjc4LTcuNzgsLjI1LTEzLjk4LDUuMTYtMTkuMTIsNS40NC01LjcsOS45OS03LjYxLDE4LjI2LTUuNzQtOCw2LjU4LTYuOTcsMTAuOSw2LjUyLDI5LjkyLDEyLjM0LDE3LjQxLDE1LjcsMzIuMzUsNi42LDQ4LjU0LTkuNzUsMTcuMzUtMzAuODYsMjcuODgtNTAuMzEsMjQuOTcsMS4zMi0yLjE1LDUtMy44OSw3LjctNS40OCwxMi45NS03LjYxLDE0LjkxLTE5LjU0LDQuOTQtMzAuNzEtMy4zMS0zLjcxLTcuMDYtNy4wNC0xMC42OC0xMC40Ny0xNC43MS0xMy45NS0xNi4zMy0xNi44My0yMC4xMi0zNi4yNS0yMC4wMSwxMC45Ni0yMy44Nyw0Ni43NS03LjM4LDc1LjIzWiIvPg0KPC9zdmc+)}
 .ic10{background-color:#368acc;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjMzY4YWNjOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTMgew0KICAgICAgICBmaWxsOiAjMzY4YWNjOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEyOC4zNSwyMDYuMjRjLTM0LjI0LC4xMy01Ni4xNC0zMi4zOS00My44LTY0Ljc4LDQuMTgtMTAuOTgsMTAuNzgtMjAuNiwxNi44LTMwLjQ5LDkuNDMtMTUuNSwxNS43MS0zMi4xMSwxOS45MS00OS42MywuNTQtMi4yNSwuOTQtNC41OCwxLjg4LTYuNjYsLjkzLTIuMDcsMi4xMy00LjI5LDUuMDItNC4xNywyLjgzLC4xMiwzLjg0LDIuNDEsNC44Nyw0LjQ0LC43NCwxLjQ1LDEuMDksMy4xMiwxLjQxLDQuNzMsNC40NiwyMi4xMiwxMy45MSw0Mi4wNiwyNi4wNCw2MC45Myw3Ljc3LDEyLjA4LDE0LjQ2LDI0LjU4LDE0LjEzLDM5Ljc1LS41NywyNi40OC0xOS44Miw0NS43OS00Ni4yNyw0NS44OVoiLz4NCiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTI5LjE2LDE5My41MWMtMTMuOC0xLjA1LTI1LjU3LTQuNTMtMzIuOTItMTYuNTMtMS4zNS0yLjItMy4xMy01LjAyLTEuNzEtNy40NCwxLjg4LTMuMjEsNC43My0uNzEsNy4wMywuMDgsMTcuODgsNi4xOSwzNS43LDYuMTcsNTMuNTItLjI3LDIuMDYtLjc1LDQuMzMtMi43Myw2LjM2LS40MywxLjkyLDIuMTgsLjA1LDQuNDEtLjkyLDYuMzktNi41MiwxMy4zOS0xOC44NiwxNi40OS0zMS4zNSwxOC4xOVoiLz4NCjwvc3ZnPg==)}
 .ic11{background-color:#529851;background-image:url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDE1IDIyNiAyMjYiPg0KICA8ZGVmcz4NCiAgICA8c3R5bGU+DQogICAgICAuY2xzLTEgew0KICAgICAgICBmaWxsOiAjZmZmOw0KICAgICAgfQ0KDQogICAgICAuY2xzLTIgew0KICAgICAgICBmaWxsOiAjNTI5ODUxOw0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCiAgDQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE5NC4zLDg2LjEyYzIuMi0yLjEzLDEuNzYsNC4yLDEuNTIsNi4xNS00LjA3LDMyLjYxLTguOTcsNjUuMDgtMTYuMTUsOTcuMTYtMS45Miw4LjYxLTMuMzMsOS43MS0xMi4xLDkuODQtOS42OCwuMTQtMTkuMzUsLjA2LTI4Ljk1LC4wNC0xLjcsMC0yLjg1LTEuNzMtMi4yLTMuMywxNS45NC0zOC4xMSwzNy4zNC05MC4wMyw1Ny44OC0xMDkuODlaIi8+DQogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyMS40NywxODAuNjRjLS44My0yMy43NCwyLjA1LTM3LjE2LDUuMDEtNjguNjYsLjEyLTEuMzIsLjU5LTIuNTcsMS4xNS0zLjc3LDMuNTMtNy40OCwxNy4zNC0zNi4yNCwyNS4zNi00Ni4xNywxLjY4LTIuMDgsNS4wMS0uOTUsNS4xOCwxLjcxLC4xMSwxLjc4LC4wNCwzLjQ0LS4wMyw1LjIyLS44OSwyMC4zMS0zLjI5LDQwLjQ5LTYuMTksNjAuNi0uNTYsMy44Ni0yLjIyLDcuNjgtMy45NywxMS4yMy01LjczLDExLjYyLDEuMDgtMi4yOC0xNy43NiwzNC41Ny0xLjE5LDIuMzQtMi4xMiw1LjMtNC4zMyw2Ljk4LTEuOCwxLjM3LTQuMzQsLjU1LTQuNDItMS43WiIvPg0KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTYuODIsODYuMTJjMi4yLTIuMTMsMS43Niw0LjIsMS41Miw2LjE1LTQuMDcsMzIuNjEtOC45Nyw2NS4wOC0xNi4xNSw5Ny4xNi0xLjkyLDguNjEtMy4zMyw5LjcxLTEyLjEsOS44NC05LjY4LC4xNC0xOS4zNSwuMDYtMjguOTUsLjA0LTEuNywwLTIuODUtMS43My0yLjItMy4zLDE1Ljk0LTM4LjExLDM3LjM0LTkwLjAzLDU3Ljg4LTEwOS44OVoiLz4NCjwvc3ZnPg==)}
@@ -285,9 +287,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 </style><main></main>`;
 	const main = dom.querySelector("main");
 	root.style.cssText = "position:fixed;z-index:9999;pointer-events:none";
+	window.shinyUiActive = on;
 	const key = (e) => {
 		if (e.code === "F8" && !e.repeat) {
-			on = !on;
+			on = !on; window.shinyUiActive = on;
 			if (!on) main.innerHTML = prev = "";
 		}
 	};
@@ -300,6 +303,9 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		masked.push(o);
 	}
 	window.removeSkin = () => {
+		window.removeEventListener("shinypoke:ui-ready", attachSkin);
+		cancelAnimationFrame(id);
+		window.shinyUiActive = false;
 		clearInputStyle();
 		game?.events.off("prerender", up);
 		game?.events.off("postrender", down);
@@ -516,8 +522,11 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		const party = h.partyOverride || s.getPlayerParty(),
 			lead = s.currentBattle?.getBattlerCount() || 1,
 			cols = ["出战", "候补"];
-		const options = visibleText(h.optionsContainer).reverse();
-		if (h.optionsMode && !options.length) return "";
+		const memory = h.partyUiMode === 7;
+    const options = memory && h.optionsMode
+      ? h.optionsContainer.list.filter(o => o.text && !h.optionPrefixes.includes(o)).reverse().map(o=>strip(o.text))
+      : visibleText(h.optionsContainer).reverse();
+		if (h.optionsMode && !options.length && !memory) return "";
 		const extra = h.partyDiscardModeButton?.visible
 			? '<span class="' +
 				(h.cursor === 7 ? "cancel" : "dim") +
@@ -585,7 +594,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			"Z　确认　　 X　取消</span></footer>" +
 			(h.optionsMode
 				? '<div class="popup" style="' +
-					(h.cursor >= lead ? "right:895px" : "") +
+					(memory ? "left:80px;right:auto;bottom:115px;font-size:24px" : h.cursor >= lead ? "right:895px" : "") +
 					'">' +
 					options
 						.map(
@@ -662,8 +671,8 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 							"</span></div>",
 					)
 					.join("") +
-				row("当前经验值", texts.at(-2) || "") +
-				row("距离下一等级", texts.at(-1) || "");
+				row("当前经验值", p.exp) +
+				row("距离下一等级", textOf(h.statsContainer?.list.find(o => o.text != null && o.x === 213 && o.y === 136)) || "—");
 			help += "　　 Z　查看" + (iv ? "能力值" : "个体值");
 		} else {
 			const selecting = !!h.moveSelect,
@@ -911,24 +920,26 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 	function movePanel(o) {
 		const labels = visibleText(o);
 		if (!labels.length) return "";
+		hide(o); // Only mask the Phaser copy when the HTML panel has content.
 		return detailBox(labels[0], [labels.slice(1).join("　")]);
 	}
 	function eventPage(h) {
-		if (!h.encounterOptions?.length) return "";
-		const labels = visibleText(h.optionsContainer),
-			lines = visibleText(h.descriptionContainer);
-		if (labels.length !== h.encounterOptions.length) return "";
-		return shell(
-			"旅途奇遇",
-			"EVENT",
-			'<div class="copy">' +
-				lines.join("<br>") +
-				"</div>" +
-				labels.map((label, i) => listRow(h.cursor === i, label)).join("") +
-				'<div class="desc">' +
-				visibleText(h.tooltipContainer).join("　") +
-				"</div>",
-		);
+		const labels = h.optionsContainer.list.map(textOf);
+		const count = h.encounterOptions.length;
+		const [title,desc,question] = h.descriptionContainer.list.slice(2).map(textOf);
+		const pick = (label,i) => {
+			const active = h.cursor === i;
+			const type = h.encounterOptions[i]?.optionMode;
+			const disabled = [1,3].includes(type) && !h.optionsMeetsReqs[i];
+			const special = [2,3].includes(type) && h.optionsMeetsReqs[i];
+			return '<span style="display:block;padding:14px 22px;border-left:4px solid '+(active?'#ffc48b;background:linear-gradient(90deg,#ffc48b38,transparent)':'transparent')+';color:'+(disabled?'#8996ac':special?'#8fe4ba':active?'#ffcc9e':'#fffaf1')+'">'+(active?'▶　':'　　')+label+'</span>';
+		};
+		const tip = visibleText(h.tooltipContainer).join(" ").split(/(?=\([+-]\))/).map(t=>'<span style="display:block;color:'+(t.startsWith("(+)")?'#90e4bc':t.startsWith("(-)")?'#9ecbff':'inherit')+'">'+t+'</span>').join("");
+		return '<section class="encounter" style="background:linear-gradient(0deg,#101c31 0%,#101c31f7 23%,transparent 44%)">'+
+			(h.descriptionContainer.visible ? '<div style="left:56px;top:136px;width:710px;padding:27px 36px;background:#101f35f5;border-top:3px solid #ffc48b;box-shadow:0 12px 35px #03112366"><header style="font-size:36px;color:#ffca96;border-bottom:1px solid #ffffff38;padding-bottom:16px">'+tile(h.rarityBall,36)+'　'+(title||'旅途奇遇')+'</header><article style="margin:20px 0;font-size:'+((desc||'').length>140?22:27)+'px;line-height:1.58">'+(desc||'')+'</article><strong style="font-size:26px;color:#ffcfaa">'+(question||'')+'</strong></div>':'')+
+			'<div style="right:55px;top:520px;background:#112038ee;font-size:26px">'+pick(labels[count]||'查看队伍',count)+'</div>'+
+			'<div style="left:60px;top:620px;width:1480px;border-top:2px solid #ffca96;padding-top:24px;display:grid;grid-template-columns:960px 1fr;gap:32px"><article style="display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:29px">'+labels.slice(0,count).map(pick).join("")+'</article><article style="border-left:1px solid #ffffff42;padding:8px 24px;font:25px/1.5 Microsoft Yahei">'+tip+(h.showDexProgress?'<small style="color:#ffcc9e">影响图鉴进度</small>':'')+'</article></div>'+
+			'<div style="left:86px;bottom:24px;font-size:21px;color:#bdcce1">方向键　选择　　 Z　确认</div></section>';
 	}
 	function binding(h) {
 		const body = [
@@ -1015,16 +1026,16 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 	}
 	function triggerExtra(s, u, mode, h, m) {
 		if (!on) return "";
-		if (h.tutorialActive) return guide(h);
+		if (h.tutorialActive && mode !== 0 && mode !== 6) return guide(h);
 		if (h.moveInfoOverlay?.visible && [3, 6, 8, 10].includes(mode))
 			return movePanel(h.moveInfoOverlay);
 		return "";
 	}
 
 	const pendingArt = new Map();
-	function initialSprite(s, sp, shiny, size, icon) {
-		const path = sp.getSpriteAtlasPath(false, 0, shiny, 0, false),
-			key = sp.getSpriteKey(false, 0, shiny, 0, false);
+	function initialSprite(s, sp, shiny, size, icon, female=false, form=0) {
+		const path = sp.getSpriteAtlasPath(female, form, shiny, 0, false),
+			key = sp.getSpriteKey(female, form, shiny, 0, false);
 		if (s.textures.exists(key))
 			return portrait(s, { getBattleSpriteKey: () => key }, size);
 		if (!pendingArt.has(path)) {
@@ -1139,7 +1150,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 	function liveBars(s, mode, m) {
 		if (
 			!s.currentBattle ||
-			![0, 2, 3, 5].includes(mode) ||
+			![0, 2, 3, 5, 45].includes(mode) ||
 			!s.fieldUI?.visible ||
 			s.charSprite?.visible ||
 			s.partnerCharSprite?.visible ||
@@ -1279,7 +1290,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				h.optionSelectText.text
 					.split("\n")
 					.map((l, i) =>
-						[3, 7].includes(i)
+						i === 7
 							? ""
 							: listRow(
 									i === h.cursor,
@@ -1677,19 +1688,19 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				const c = h.starterContainers[i],
 					sp = c?.species;
 				if (!sp) return "";
-				const shiny = h.randomStarters?.find((r) => r.id === id)?.shiny,
+				const pref=h.starterPreferences[id]||{}, shiny = pref.shiny ?? h.randomStarters?.find((r) => r.id === id)?.shiny,
 					pick = h.partyStarterIds.includes(id);
 				return listRow(
 					(h.cursorObj.visible && h.cursor === i) ||
 						(h.partyCursorObj?.visible &&
 							h.partyStarterIds[h.partyIconsCursorIndex] === id),
 					'<span class="face">' +
-						initialSprite(s, sp, shiny, test ? 88 : 178, c.icon) +
+						initialSprite(s, sp, shiny, test ? 88 : 178, c.icon, pref.female,pref.formIndex) +
 						'</span><span class="candidate"><small>No. ' +
 						String(id).padStart(4, "0") +
 						(pick ? "　✓ 已选" : "") +
 						"</small><strong>" +
-						starterName(h, id, sp) +
+						starterName(h, id, sp) + (sp.malePercent==null?"":pref.female?" ♀":" ♂") +
 						(shiny ? " ★" : "") +
 						"</strong><span>" +
 						badge(sp.type1) +
@@ -1741,9 +1752,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				);
 			})
 			.join("");
-		const details = preview
+		const shortcuts=[["ability","E 特性"],["nature","N 性格"],["shiny","R 闪光"],["gender","G 性别"],["form","F 形态"]].filter(([key])=>h.canCycle[key]).map(([,name])=>name).join("　");
+ const details = preview
 			? '<div class="ability"><div class="lineup"><b>特性　' +
-				esc(ability.name) +
+				esc(ability.name) + (preview.hidden?"（隐藏）":"") +
 				"</b><span>性格　" +
 				textOf(a.pokemonNatureText).replace(" (-)", "（无修正）") +
 				'</span></div><span style="font-size:' +
@@ -1752,7 +1764,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				strip(ability.description) +
 				'</span></div><div class="lineup label">个体值　/ 31</div><div class="traits">' +
 				traits +
-				'</div><div class="lineup label">初始招式</div>' +
+				'</div><div class="lineup label">初始招式　<span style="font-size:18px">蛋招式　'+(preview.eggs.length?(preview.unlocked?"已解锁 · Z 管理招式":"本系通关后解锁")+"　"+preview.eggs.map(esc).join(" / "):"无")+'</span></div>' +
 				moves
 			: '<div class="note">' +
 				(textOf(a.pokemonAbilityText) || "选择伙伴查看资料") +
@@ -1772,7 +1784,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 							: "↑ ↓　切换伙伴";
 		return shell(
 			"选择最初的伙伴",
-			"STARTER",
+			preview?.unlocked?"本系已通关":"本系未通关",
 			'<div class="draft ' +
 				(test ? "six" : "") +
 				'"><div class="candidates">' +
@@ -1780,10 +1792,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				'</div><div class="details">' +
 				details +
 				"</div></div>",
-			hint,
-		);
-	}
-	function pageFor(mode, h, s, u, m) {
+ hint+"　　"+shortcuts,
+ );
+ }
+ function pageFor(mode, h, s, u, m) {
 		if (!h) return "";
 		if (mode === 29 && h.filterMode && h.filterBar) return filters(h);
 		switch (mode) {
@@ -1975,6 +1987,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		}
 		return "";
 	}
+	let captureMenu = null;
 	let basePage = "",
 		baseMode = -1;
 	function layered(s, u, h, m, mode) {
@@ -2197,6 +2210,30 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 	veil.style.cssText =
 		"position:absolute;inset:0;background:black;pointer-events:none;opacity:0";
 	main.after(veil);
+	const hoverCard = document.createElement("article");
+	hoverCard.style.cssText = "position:absolute;transform-origin:0 0;width:max-content;max-width:530px;max-height:860px;overflow-wrap:anywhere;pointer-events:none;background:#101e34fc;color:#fffaf1;border-top:3px solid #ffc48b;box-shadow:0 10px 32px #07102366;padding:20px 28px;font:25px/1.55 Microsoft Yahei,sans-serif;text-align:left;letter-spacing:normal";
+	hoverCard.hidden = true;
+	veil.before(hoverCard);
+	function updateHover(s,u,mode) {
+		const tip = on && [0,2,3,5,11].includes(mode) && u.getTooltip?.();
+		if (!tip?.visible || (!tip.title && !tip.content)) {
+			hoverCard.hidden = true;
+			return;
+		}
+		const text = (tip.title ? '<header style="color:#ffca96;font-weight:bold;border-bottom:1px solid #ffffff30;padding-bottom:9px;margin-bottom:9px">' + strip(tip.title) + '</header>' : "") + strip(tip.content);
+		if (hoverCard.dataset.label !== text) {
+			hoverCard.dataset.label = text;
+			hoverCard.innerHTML = text;
+		}
+		hoverCard.hidden = false;
+		const pointer = s.game.input.activePointer, canvas = s.game.canvas;
+		const x = pointer.x * 1600 / canvas.width, y = pointer.y * 900 / canvas.height;
+		const w = hoverCard.offsetWidth, h = hoverCard.offsetHeight;
+		const left = x + w + 44 > 1600 ? x - w - 24 : x + 24;
+		const top = y + h + 48 > 900 ? y - h - 24 : Math.max(148,y + 28);
+		hoverCard.style.transform = main.style.transform + " translate(" + Math.max(20,left) + "px," + Math.max(20,Math.min(880-h,top)) + "px)";
+		hide(u.tooltipContainer);
+	}
 	function updateScreen(html) {
 		const message = main.querySelector(":scope > .battleMessage");
 		if (!message) {
@@ -2252,6 +2289,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 		root.style.height = rect.height + "px";
 		veil.style.opacity =
 			on && u.overlay?.visible ? String(u.overlay.alpha) : "0";
+		updateHover(s,u,mode);
 		stageTrainers(s);
 		const selected = mode === 3 ? h.getCursor() : -1;
 		if (selected !== currentMatch) {
@@ -2272,12 +2310,57 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			mode === 0 &&
 			(speaking || portraitActive || performance.now() < dialogueUntil);
 		if (on && h && m) {
-			if (![0, 1, 2, 3].includes(mode)) {
-				html = layered(s, u, h, m, mode);
-			} else if (mode === 1 && h.options?.length) {
+      const shop = u.handlers[6];
+      if (mode === 45) { hide(u); hide(s.fieldOverlay); maskBattleWidgets(s,u,m); }
+      const capture = s.phaseManager?.getCurrentPhase?.();
+      const info = s.pokemonInfoContainer;
+      const caught = info?.visible
+        ? (capture?.phaseName === "AttemptCapturePhase" ? capture.getPokemon?.() : info.data?.get("encounterCapture"))
+        : null;
+      if (captureMenu?.target !== caught || ![0,9,15,31].includes(mode)) captureMenu = null;
+      if (caught) hide(info);
+      if (caught && [0,9,15,31].includes(mode)) {
+        // Capture uses MESSAGE again between closing a detail page and reopening the full-party prompt.
+        hide(u);
+        hide(s.fieldUI);
+      }
+      hide(s.shopOverlay);
+      if (mode !== 6) {
+        hide(shop?.modifierContainer);
+        for (const key of ["transfer","reroll","check","continue","lockRarity"]) hide(shop?.[key+"ButtonContainer"]);
+      }
+      if ([0,9,14,15,17,31].includes(mode)) {
+        for (const id of [14,15,17]) hide(u.handlers[id]?.optionSelectContainer);
+        hide(u.handlers[9]?.summaryContainer);
+        hide(u.handlers[31]?.starterSelectContainer);
+        hide(u.handlers[31]?.menuContainer);
+        hide(u.handlers[31]?.starterSelectMessageBoxContainer);
+        if (mode === 0 && !dialogue) hide(m.nameBoxContainer);
+      }
+      if (caught && (mode === 0 || mode === 15)) {
+        const stats = ["HP","攻击","防御","特攻","特防","速度"].map((key,i)=>key+" "+caught.ivs[i]).join("　");
+        const card = '<section class="float"><aside style="left:85px;right:auto;bottom:285px;width:600px"><strong>'+
+          nameOf(caught)+"　Lv."+caught.level+
+          '</strong><span class="pick">'+textOf(info.pokemonFormText)+"　特性　"+textOf(info.pokemonAbilityText)+"　性格　"+textOf(info.pokemonNatureText)+
+          '</span><span class="pick">个体值　'+stats+'</span><span class="pick">'+caught.getMoveset().map(move=>esc(move.getName())).join("　")+"</span></aside></section>";
+        if (mode === 15 && h.options?.length) {
+          captureMenu = { target: caught, html: optionsPage(h,card,textOf(m.message)) };
+        }
+        html = captureMenu?.html || card + plainMessage(m);
+      } else if (mode === 0 && shop?.tutorialActive && shop.options?.length) {
+        hide(shop.tutorialOverlay);
+        hide(m.nameBoxContainer);
+        html = storePage(s,shop,{}) + detailBox("操作提示", [textOf(m.message)]);
+      } else if (![0, 1, 2, 3].includes(mode)) {
+				html = mode === 35 && capture?.phaseName === "LoginPhase" ? "" : layered(s, u, h, m, mode);
+			} else if (mode === 1) {
+				hide(u);
+				hide(h.titleContainer);
+				hide(h.optionSelectContainer);
+				hide(m.bg);
 				html =
 					'<section class="title"><img src="images/logo.png?v=aligned2"><nav>' +
-					h.options
+					(h.options || [])
 						.map(
 							(o, i) =>
 								'<p class="' +
@@ -2464,6 +2547,7 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			!dialogue &&
 			!m.message?.text &&
 			prev;
+		if (on && captureMenu && (mode === 0 || mode === 15)) html = captureMenu.html;
 		if (!bridge && html && ![14, 15, 17, 43, 35, 36, 47].includes(mode) && on) {
 			basePage = html;
 			baseMode = mode;
@@ -2483,7 +2567,11 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 				(html && [4, 7, 8, 9, 14, 15, 16, 17].includes(mode)))
 		)
 			maskBattleWidgets(s, u, m);
-		if (html !== prev) {
+		if (on && s.phaseManager?.getCurrentPhase()?.phaseName === "LoginPhase" && (mode === 35 || (mode === 0 && !m?.message?.text))) {
+      hide(u); hide(s.fieldUI); hide(u.handlers[35]?.modalContainer);
+      html = "";
+    }
+    if (html !== prev) {
 			updateScreen(html);
 			const details = main.querySelector(".draft .details");
 			if (details && details.scrollHeight > 645) {
@@ -2505,5 +2593,10 @@ i{display:inline-block;width:25px;height:25px;background:#ffba91;clip-path:polyg
 			console.error("UI preview fallback", err);
 		}
 	}
+	function attachSkin() {
+		cancelAnimationFrame(id);
+		safeTick();
+	}
+	window.addEventListener("shinypoke:ui-ready", attachSkin, {once:true});
 	safeTick();
 })();

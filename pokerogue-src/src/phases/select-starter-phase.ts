@@ -10,10 +10,10 @@ import { ChallengeType } from "#enums/challenge-type";
 import { SpeciesId } from "#enums/species-id";
 import { UiMode } from "#enums/ui-mode";
 import { overrideHeldItems, overrideModifiers } from "#modifiers/modifier";
+import { getStarterMoves } from "#ui/starter-select-ui-utils";
 import type { Starter } from "#types/save-data";
 import { SaveSlotUiMode } from "#ui/save-slot-select-ui-handler";
 import { applyChallenges } from "#utils/challenge-utils";
-import { isTestMode } from "#utils/pokemon-utils";
 
 export class SelectStarterPhase extends Phase {
   public readonly phaseName = "SelectStarterPhase";
@@ -78,9 +78,12 @@ export class SelectStarterPhase extends Phase {
         starter.nature,
       );
       if (starter.moveset) {
-        starterPokemon.tryPopulateMoveset(starter.moveset);
+        // Validate against the same family unlocks and form as the selection screen.
+        const pool = getStarterMoves(speciesDataRegistry.getStarter(starter.speciesId), starterFormIndex);
+        const valid = starter.moveset.every(move => pool.includes(move));
+        starterPokemon.tryPopulateMoveset(starter.moveset, valid && species.speciesId === starter.speciesId);
       }
-      if (isTestMode() && !starterPokemon.moveset.length) {
+      if (!starterPokemon.moveset.length) {
         starterPokemon.generateAndPopulateMoveset();
       }
       if (starter.passive) {

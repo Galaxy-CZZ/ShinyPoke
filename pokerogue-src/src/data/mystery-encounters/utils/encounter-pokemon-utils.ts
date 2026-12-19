@@ -659,6 +659,7 @@ export async function catchPokemon(
     globalScene.validateAchv(achvs.CATCH_MYTHICAL);
   }
 
+  pokemonInfoContainer.setData("encounterCapture", pokemon);
   pokemonInfoContainer.show(pokemon, true);
 
   gameData.updateSpeciesDexIvs(pokemon.species.getRootSpeciesId(true), pokemon.ivs);
@@ -674,7 +675,11 @@ export async function catchPokemon(
           globalScene.getEnemyParty().push(pokemon);
         }
         phaseManager.unshiftNew("VictoryPhase", pokemon.id, true);
-        pokemonInfoContainer.hide();
+        pokemonInfoContainer.hide().then(() => {
+          if (pokemonInfoContainer.getData("encounterCapture") === pokemon) {
+            pokemonInfoContainer.setData("encounterCapture", null);
+          }
+        });
         if (pokeball) {
           removePb(pokeball);
         }
@@ -747,7 +752,7 @@ export async function catchPokemon(
                     form: pokemon.formIndex,
                     female: pokemon.gender === Gender.FEMALE,
                   };
-                  ui.setOverlayMode(UiMode.POKEDEX_PAGE, pokemon.species, pokemon.formIndex, [attributes], null, () => {
+                  ui.setOverlayMode(UiMode.POKEDEX_PAGE, pokemon.species, attributes, null, null, () => {
                     ui.setMode(UiMode.MESSAGE).then(() => promptRelease());
                   });
                   return true;

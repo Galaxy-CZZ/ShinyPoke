@@ -2784,7 +2784,7 @@ export function getCustomRewardTypeOptions(
     "SACRED_ASH",        // 圣灰
     "PP_UP",             // ＰＰ提升剂
     "PP_MAX",            // ＰＰ极限提升剂
-    "MEMORY_MUSHROOM",   // 回忆蘑菇
+    ...(party.some(p => p.getLearnableLevelMoves().length > 0) ? ["MEMORY_MUSHROOM"] : []),
     "DIRE_HIT",          // 要害攻击
   ];
   const consumable = pickFromPool(consumablePool, "POTION");

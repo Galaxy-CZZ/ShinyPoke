@@ -48,7 +48,7 @@ import { MessageUiHandler } from "#ui/message-ui-handler";
 import { MoveInfoOverlay } from "#ui/move-info-overlay";
 import { PokedexInfoOverlay } from "#ui/pokedex-info-overlay";
 import { RibbonTray } from "#ui/ribbon-tray-container";
-import { isPassiveAvailable, isValueReductionAvailable } from "#ui/starter-select-ui-utils";
+import { hasStarterFamilyWin, isPassiveAvailable, isValueReductionAvailable } from "#ui/starter-select-ui-utils";
 import { StatsContainer } from "#ui/stats-container";
 import {
   addBBCodeTextObject,
@@ -883,7 +883,7 @@ export class PokedexPageUiHandler extends MessageUiHandler {
     this.eggMoves = speciesEggMoves[this.starterId] ?? [];
     this.hasEggMoves = Array.from(
       { length: 4 },
-      (_, em) => (globalScene.gameData.starterData[this.starterId].eggMoves & (1 << em)) !== 0,
+      () => hasStarterFamilyWin(this.starterId),
     );
 
     this.tmMoves = species.getTms(formKey).sort((a, b) => (allMoves[a].name > allMoves[b].name ? 1 : -1));
@@ -1243,7 +1243,7 @@ export class PokedexPageUiHandler extends MessageUiHandler {
       if (button === Button.ACTION) {
         if (
           import.meta.env.VITE_STARTER_PREVIEW === "1"
-          && [MenuOptions.EGG_MOVES, MenuOptions.RIBBONS].includes(this.cursor)
+          && this.cursor === MenuOptions.RIBBONS
         )
           return false;
         switch (this.cursor) {
@@ -1330,7 +1330,7 @@ export class PokedexPageUiHandler extends MessageUiHandler {
           }
 
           case MenuOptions.EGG_MOVES: {
-            if (!isSeen) {
+            if (!isSeen && !hasStarterFamilyWin(this.starterId)) {
               error = true;
               break;
             }
@@ -2277,7 +2277,7 @@ export class PokedexPageUiHandler extends MessageUiHandler {
   }
 
   public override setCursor(cursor: number): boolean {
-    if (import.meta.env.VITE_STARTER_PREVIEW === "1" && [MenuOptions.EGG_MOVES, MenuOptions.RIBBONS].includes(cursor)) {
+    if (import.meta.env.VITE_STARTER_PREVIEW === "1" && cursor === MenuOptions.RIBBONS) {
       cursor += cursor < this.cursor ? -1 : 1;
     }
     const ret = super.setCursor(cursor);

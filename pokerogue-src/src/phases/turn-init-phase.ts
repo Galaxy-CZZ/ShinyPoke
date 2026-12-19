@@ -1,4 +1,5 @@
 import { globalScene } from "#app/global-scene";
+import { SwitchType } from "#enums/switch-type";
 import { BattlerIndex } from "#enums/battler-index";
 import { TurnInitEvent } from "#events/battle-scene";
 import type { PlayerPokemon } from "#field/pokemon";
@@ -13,6 +14,20 @@ export class TurnInitPhase extends FieldPhase {
   public readonly phaseName = "TurnInitPhase";
   start() {
     super.start();
+
+    // Revival restores HP, not field membership. Resolve one vacancy at a time
+    // before turn events or commands. The empty phase queue restarts TurnInit.
+    if (globalScene.currentBattle.double) {
+      const field = globalScene.getPlayerField();
+      const active = field.filter(p => p.isActive(true));
+      const available = globalScene.getPokemonAllowedInBattle();
+      const vacancy = field.findIndex(p => !p.isOnField());
+      if (vacancy >= 0 && active.length < Math.min(2, available.length)) {
+        globalScene.phaseManager.unshiftNew("SwitchPhase", SwitchType.SWITCH, vacancy, true, false, true);
+        this.end();
+        return;
+      }
+    }
 
     globalScene.getPlayerField().forEach(p => {
       // If this pokemon is in play and evolved into something illegal under the current challenge, force a switch
@@ -57,7 +72,7 @@ export class TurnInitPhase extends FieldPhase {
     }
 
     globalScene.getField().forEach((pokemon, i) => {
-      if (pokemon?.isActive()) {
+      if (pokemon?.isActive(pokemon.isPlayer() && globalScene.currentBattle.double)) {
         if (pokemon.isPlayer()) {
           globalScene.currentBattle.addParticipant(pokemon as PlayerPokemon);
         }

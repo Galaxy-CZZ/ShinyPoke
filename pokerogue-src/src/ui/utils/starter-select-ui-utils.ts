@@ -510,9 +510,18 @@ export function sortStarterSpecies(speciesIds: StarterSpeciesId[], sort: SortCri
  * @param formIndex - The form index of the starter to get moves for
  * @returns An array of move IDs
  */
+// A split evolution and a separately selectable baby share the same completion.
+export function hasStarterFamilyWin(id: StarterSpeciesId): boolean {
+  const data = globalScene.gameData.starterData;
+  const root = speciesDataRegistry.getSpecies(id).getRootSpeciesId();
+  if (data[root]?.classicWinCount > 0) return true;
+  return speciesDataRegistry.getAllStarters().some(other =>
+    data[other]?.classicWinCount > 0 && speciesDataRegistry.getSpecies(other).getRootSpeciesId() === root,
+  );
+}
+
 export function getStarterMoves(starterId: StarterSpeciesId, formIndex: number): MoveId[] {
   const starterMoves: MoveId[] = [];
-  const { starterDataEntry } = getStarterData(starterId);
   const limit = isTestMode() ? globalScene.gameMode.getStartingLevel() : 5;
 
   const levelMoves = speciesDataRegistry.getLevelMoves(starterId, formIndex);
@@ -523,11 +532,9 @@ export function getStarterMoves(starterId: StarterSpeciesId, formIndex: number):
     }
   }
 
-  if (Object.hasOwn(speciesEggMoves, starterId)) {
-    for (let em = 0; em < 4; em++) {
-      if (starterDataEntry.eggMoves & (1 << em)) {
-        starterMoves.push(speciesEggMoves[starterId][em]);
-      }
+  if (hasStarterFamilyWin(starterId)) {
+    for (const move of speciesEggMoves[starterId] ?? []) {
+      if (!starterMoves.includes(move)) starterMoves.push(move);
     }
   }
 

@@ -1037,6 +1037,11 @@ export class PartyUiHandler extends MessageUiHandler {
         this.transferQuantities = itemModifiers.map(item => item.getStackCount());
         this.transferQuantitiesMax = itemModifiers.map(item => item.getStackCount());
       }
+      if (this.partyUiMode === PartyUiMode.REMEMBER_MOVE_MODIFIER
+        && !globalScene.getPlayerParty()[this.cursor].getLearnableLevelMoves().length) {
+        this.showText("这只宝可梦目前没有可以回忆的招式。", undefined, () => this.showPartyText(), undefined, true);
+        return true;
+      }
       this.showOptions();
       ui.playSelect();
     }
@@ -1332,6 +1337,7 @@ export class PartyUiHandler extends MessageUiHandler {
     let optionsMessage = i18next.t("partyUiHandler:doWhatWithThisPokemon");
 
     switch (this.partyUiMode) {
+      case PartyUiMode.REMEMBER_MOVE_MODIFIER:
       case PartyUiMode.MOVE_MODIFIER:
         optionsMessage = i18next.t("partyUiHandler:selectAMove");
         break;
@@ -1503,7 +1509,10 @@ export class PartyUiHandler extends MessageUiHandler {
       case PartyUiMode.SWITCH:
       case PartyUiMode.FAINT_SWITCH:
       case PartyUiMode.POST_BATTLE_SWITCH:
-        if (this.cursor >= globalScene.currentBattle.getBattlerCount()) {
+        if (this.partyUiMode === PartyUiMode.FAINT_SWITCH && globalScene.currentBattle.double
+          && this.cursor < 2 && !pokemon.isOnField() && pokemon.isAllowedInBattle()) {
+          this.options.push(PartyOption.SEND_OUT);
+        } else if (this.cursor >= globalScene.currentBattle.getBattlerCount()) {
           const allowBatonModifierSwitch = this.allowBatonModifierSwitch();
           const isBatonPassMove = this.isBatonPassMove();
 

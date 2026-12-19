@@ -1,4 +1,5 @@
 import { globalScene } from "#app/global-scene";
+import { FieldPosition } from "#enums/field-position";
 import { PartyUiMode } from "#enums/party-ui-mode";
 import { SwitchType } from "#enums/switch-type";
 import { UiMode } from "#enums/ui-mode";
@@ -26,7 +27,7 @@ export class SwitchPhase extends BattlePhase {
    * recalled to ball or has already left the field. Passed to {@linkcode SwitchSummonPhase},
    * and is (ostensibly) only set to `false` from `FaintPhase`.
    */
-  constructor(switchType: SwitchType, fieldIndex: number, isModal: boolean, doReturn: boolean) {
+  constructor(switchType: SwitchType, fieldIndex: number, isModal: boolean, doReturn: boolean, private readonly fillVacancy = false) {
     super();
 
     this.switchType = switchType;
@@ -52,7 +53,7 @@ export class SwitchPhase extends BattlePhase {
      */
     // TODO: If a Phasing move kills its own user, when does said user appear on field?
     // Is it after the user faints
-    if (this.isModal && !this.doReturn && !globalScene.getPlayerParty()[this.fieldIndex].isFainted()) {
+    if (!this.fillVacancy && this.isModal && !this.doReturn && !globalScene.getPlayerParty()[this.fieldIndex].isFainted()) {
       return super.end();
     }
 
@@ -72,7 +73,20 @@ export class SwitchPhase extends BattlePhase {
       this.isModal ? PartyUiMode.FAINT_SWITCH : PartyUiMode.POST_BATTLE_SWITCH,
       fieldIndex,
       (slotIndex: number, option: PartyOption) => {
-        if (slotIndex >= globalScene.currentBattle.getBattlerCount() && slotIndex < 6) {
+        const party = globalScene.getPlayerParty();
+        const selected = party[slotIndex];
+        if (globalScene.currentBattle.double && this.isModal && !this.doReturn
+          && (this.fillVacancy || slotIndex < 2) && selected?.isAllowedInBattle() && !selected.isOnField()) {
+          // Both the revived reserve and the empty slot may be in the first two
+          // party positions. No outgoing Pokemon exists to trigger switch-out effects.
+          [party[fieldIndex], party[slotIndex]] = [selected, party[fieldIndex]];
+          const ally = party[1 - fieldIndex];
+          if (ally?.isActive(true)) {
+            void ally.setFieldPosition(fieldIndex === 1 ? FieldPosition.LEFT : FieldPosition.RIGHT, 250);
+          }
+          selected.resetSummonData();
+          globalScene.phaseManager.unshiftNew("SummonPhase", fieldIndex);
+        } else if (slotIndex >= globalScene.currentBattle.getBattlerCount() && slotIndex < 6) {
           const switchType = option === PartyOption.PASS_BATON ? SwitchType.BATON_PASS : this.switchType;
           globalScene.phaseManager.unshiftNew("SwitchSummonPhase", switchType, fieldIndex, slotIndex, this.doReturn);
         }

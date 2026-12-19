@@ -68,6 +68,7 @@ import {
   getPartyValue,
   getRunValueLimit,
   getStarterData,
+  hasStarterFamilyWin,
   getStarterDetailsFromPreferences,
   getStarterDexAttrPropsFromPreferences,
   getStarterMoves,
@@ -626,7 +627,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
       })();
     }
     // Returning from a submenu also calls show(), without a new run callback.
-    if (args[0] instanceof Function || import.meta.env.VITE_STARTER_PREVIEW !== "1") {
+    if (args[0] instanceof Function) {
       this.randomStarters = null;
       this.starterRolls.clear();
     }
@@ -1274,6 +1275,16 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     const lastStarter = speciesDataRegistry.getSpecies(this.lastStarterId);
     const { dexEntry } = getStarterData(this.lastStarterId);
 
+    const roll = this.starterRolls.get(this.lastStarterId);
+    if (roll && button === Button.CYCLE_ABILITY) {
+      const slots = this.abilitySlots(this.lastStarterId,props.formIndex);
+      if (slots.length < 2 && slots.includes(roll.abilityIndex)) return false;
+      roll.abilityIndex = slots[(slots.indexOf(roll.abilityIndex) + 1) % slots.length];
+      this.setNewAbilityIndex(this.lastStarterId,roll.abilityIndex);
+      this.setStarterDetails(this.lastStarterId);
+      return true;
+    }
+    if (roll && !roll.unlocked) return false;
     switch (button) {
       case Button.CYCLE_SHINY: {
         if (!this.canCycle.shiny) {
@@ -1785,7 +1796,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
               options: moveset
                 .map((m: MoveId, i: number) => {
                   const option: OptionSelectItem = {
-                    label: allMoves[m].name,
+                    label: (speciesEggMoves[this.lastStarterId]?.includes(m) ? "蛋招式　" : "") + allMoves[m].name,
                     handler: () => {
                       this.blockInput = true;
                       ui.setMode(UiMode.STARTER_SELECT).then(() => {
@@ -1801,7 +1812,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
                                 .map(sm => {
                                   // make an option for each available starter move
                                   return {
-                                    label: allMoves[sm].name,
+                                    label: (speciesEggMoves[this.lastStarterId]?.includes(sm) ? "蛋招式　" : "") + allMoves[sm].name,
                                     handler: () => {
                                       this.switchMoveHandler(i, sm, m);
                                       showSwapOptions(this.starterMoveset!); // TODO: is this bang correct?
@@ -2117,7 +2128,16 @@ export class StarterSelectUiHandler extends MessageUiHandler {
   }
 
   // Keep a candidate's preview stable until the next draft, even after removing it.
-  private readonly starterRolls = new Map<StarterSpeciesId, { ivs: number[]; abilityIndex: number }>();
+  private readonly starterRolls = new Map<StarterSpeciesId, { ivs: number[]; abilityIndex: number; unlocked: boolean }>();
+
+  private abilitySlots(id: StarterSpeciesId, index: number): number[] {
+    const form = speciesDataRegistry.getPokemonSpeciesForm(id,index);
+    const slots = [0];
+    if (form.ability2 !== AbilityId.NONE && form.ability2 !== form.ability1) slots.push(1);
+    if (this.starterRolls.get(id)?.unlocked && form.abilityHidden !== AbilityId.NONE &&
+      !slots.some(slot=>form.getAbility(slot)===form.abilityHidden)) slots.push(2);
+    return slots;
+  }
 
   private getStarterRoll(starterId: StarterSpeciesId) {
     const cached = this.starterRolls.get(starterId);
@@ -2126,7 +2146,25 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     const rolledIvs = [0, 0, 0, 0, 0, 0].map(() => Math.floor(Math.random() * 32));
 
     /* 特性随机：第一 / 第二特性都可选，隐藏特性 10% 概率直接给 */
-    const speciesForAbility = speciesDataRegistry.getSpecies(starterId);
+    const unlocked = hasStarterFamilyWin(starterId);
+    const species = speciesDataRegistry.getSpecies(starterId);
+    const prefs = this.starterPreferences[starterId] ??= {};
+    const forms = species.forms.map((form,i)=>form.isStarterSelectable ? i : -1).filter(i=>i>=0);
+    const dex = globalScene.gameData.dexData[starterId];
+    if (unlocked) {
+      dex.natureAttr |= (1 << 26)-2;
+      dex.caughtAttr |= DexAttr.NON_SHINY | DexAttr.SHINY | DexAttr.DEFAULT_VARIANT;
+      for (const i of forms) dex.caughtAttr |= globalScene.gameData.getFormAttr(i);
+      prefs.shiny ??= false;
+    } else {
+      prefs.shiny = this.randomStarters?.find(r=>r.id===starterId)?.shiny ?? false;
+      prefs.nature = Math.floor(Math.random()*25) as Nature;
+      prefs.female = species.malePercent !== null && Math.random()*100 >= species.malePercent;
+      prefs.formIndex = forms.length ? forms[Math.floor(Math.random()*forms.length)] : 0;
+      if (species.forms.some(f=>f.formKey==="female")) prefs.formIndex=prefs.female?1:0;
+    }
+    prefs.variant = 0;
+    const speciesForAbility = speciesDataRegistry.getPokemonSpeciesForm(starterId,prefs.formIndex ?? 0);
     const hasSecondAbility = speciesForAbility.ability2 !== speciesForAbility.ability1;
     const hasHiddenAbility =
       speciesForAbility.abilityHidden !== speciesForAbility.ability1
@@ -2139,8 +2177,10 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     }
 
 
-    const result = { ivs: rolledIvs, abilityIndex: rolledAbilityIndex };
-    if (import.meta.env.VITE_STARTER_PREVIEW === "1") this.starterRolls.set(starterId, result);
+    const result = { ivs: rolledIvs, abilityIndex: unlocked ? (prefs.abilityIndex ?? 0) : rolledAbilityIndex, unlocked };
+    this.starterRolls.set(starterId, result);
+    if (unlocked && !this.abilitySlots(starterId,prefs.formIndex??0).includes(result.abilityIndex)) result.abilityIndex=0;
+    prefs.abilityIndex=result.abilityIndex;
     return result;
   }
 
@@ -2152,6 +2192,9 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     const { formIndex } = getStarterDetailsFromPreferences(id, this.starterPreferences[id]);
     const form = speciesDataRegistry.getPokemonSpeciesForm(id, formIndex);
     return {
+      unlocked: roll.unlocked,
+      eggs: (speciesEggMoves[id] ?? []).map(move=>allMoves[move]?.name).filter(Boolean),
+      hidden: roll.abilityIndex===2,
       ivs: roll.ivs,
       ability: allAbilities[form.getAbility(roll.abilityIndex)],
       moves: (this.starterMoveset ?? []).map(id => allMoves[id]),
@@ -2189,7 +2232,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
 
     /* 闪光只看本次抽签结果 */
     const candidate = this.randomStarters?.find(r => r.id === starterId);
-    const isShiny = candidate ? candidate.shiny : props.shiny;
+    const isShiny = this.starterRolls.get(starterId)?.unlocked ? props.shiny : candidate?.shiny ?? props.shiny;
 
     const starter = {
       speciesId: starterId,
@@ -2336,9 +2379,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
         picked.push({ id, shiny });
       }
       this.randomStarters = picked;
-      if (import.meta.env.VITE_STARTER_PREVIEW === "1") {
-        for (const { id } of picked) this.getStarterRoll(id);
-      }
+      for (const { id } of picked) this.getStarterRoll(id);
     }
     this.filteredStarterIds = this.randomStarters.map(r => r.id);
   }
@@ -2617,7 +2658,11 @@ export class StarterSelectUiHandler extends MessageUiHandler {
   private setStarterDetails(starterId: StarterSpeciesId, save = true): void {
     const starterDetails = getStarterDetailsFromPreferences(starterId, this.starterPreferences[starterId]);
     const roll = this.starterRolls.get(starterId);
-    if (roll) starterDetails.abilityIndex = roll.abilityIndex;
+    if (roll) {
+      const form = speciesDataRegistry.getPokemonSpeciesForm(starterId,starterDetails.formIndex);
+      if (form.getAbility(roll.abilityIndex) === AbilityId.NONE) roll.abilityIndex=0;
+      starterDetails.abilityIndex = roll.abilityIndex;
+    }
     const { shiny, variant, female, formIndex, abilityIndex, natureIndex, teraType } = starterDetails;
 
     this.starterSummary.setStarterDetails(starterId, starterDetails);
@@ -2652,6 +2697,14 @@ export class StarterSelectUiHandler extends MessageUiHandler {
     }
 
     this.updateCanCycle(starterId, formIndex);
+    if (roll) {
+      this.canCycle.ability = this.abilitySlots(starterId,formIndex).length>1 || roll.abilityIndex===2;
+      this.canCycle.nature = roll.unlocked;
+      this.canCycle.shiny = roll.unlocked;
+      this.canCycle.gender = roll.unlocked && !!speciesDataRegistry.getSpecies(starterId).malePercent && speciesDataRegistry.getSpecies(starterId).malePercent !== 100;
+      this.canCycle.form &&= roll.unlocked;
+      this.canCycle.tera &&= roll.unlocked;
+    }
 
     this.populateStarterMoveset(starterId, formIndex);
 
@@ -2743,11 +2796,7 @@ export class StarterSelectUiHandler extends MessageUiHandler {
         ? speciesMoveData
         : speciesMoveData[formIndex]
       : null;
-    const availableStarterMoves = starterMoves.concat(
-      Object.hasOwn(speciesEggMoves, starterId)
-        ? speciesEggMoves[starterId].filter((_: any, em: number) => starterDataEntry.eggMoves & (1 << em))
-        : [],
-    );
+    const availableStarterMoves = starterMoves;
     this.starterMoveset = (moveData || (starterMoves.slice(0, 4) as StarterMoveset)).filter(m =>
       availableStarterMoves.find(sm => sm === m),
     ) as StarterMoveset;
