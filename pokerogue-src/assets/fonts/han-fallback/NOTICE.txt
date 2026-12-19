@@ -1,0 +1,4 @@
+ShinyPoke Han Fallback
+Adapted from Pokémon Emerald Pro, Copyright crystalwalrein 2013.
+Chinese glyph subset from pokemon-emerald-pro.ttf. Adjusted baseline, em size and advances for 12px dialogue.
+Original and derivative font licensed under CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/

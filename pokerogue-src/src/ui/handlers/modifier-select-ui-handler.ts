@@ -292,7 +292,12 @@ export class ModifierSelectUiHandler extends AwaitableUiHandler {
       });
     };
 
-    if ((globalThis as typeof globalThis & { shinyUiActive?: boolean }).shinyUiActive) {
+    // Reward-only rounds can be selected immediately without waiting for the shop animation.
+    if (!hasShop) {
+      void globalScene.showShopOverlay(0);
+      globalScene.updateAndShowText(0);
+      globalScene.updateBiomeWaveText();
+      globalScene.updateMoneyText();
       this.awaitingActionInput = false;
       for (const option of this.options.concat(this.shopOptionsRows.flat())) option.showInstant();
       this.transferButtonContainer.setVisible(partyHasHeldItem).setAlpha(1);
@@ -914,7 +919,7 @@ class ModifierOption extends Phaser.GameObjects.Container {
     this.pb?.setVisible(false);
     this.itemTint?.setVisible(false);
     this.itemContainer.setAlpha(1).setScale(2);
-    this.itemText.setAlpha(1);
+    this.itemText.setY(25).setAlpha(1);
     this.itemCostText?.setAlpha(1);
   }
 

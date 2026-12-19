@@ -690,8 +690,6 @@ export class BattleScene extends SceneBase {
     this.ui = new UI();
     this.uiContainer.add(this.ui);
     this.ui.setup();
-    // Attach the optional skin before Phaser renders the first battle-scene frame.
-    if (typeof window !== "undefined") window.dispatchEvent(new Event("shinypoke:ui-ready"));
 
     this.phaseManager.toTitleScreen(true);
     this.phaseManager.shiftPhase();

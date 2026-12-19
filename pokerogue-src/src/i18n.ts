@@ -34,6 +34,15 @@ const rangesByLanguage = {
 };
 
 const fonts: LoadingFontFaceProperty[] = [
+  {
+    face: new FontFace("Ark Pixel", `url(${getCachedUrl("./fonts/ark-pixel/ark-pixel-12px-proportional-zh_hans.ttf.woff2")})`),
+    only: ["zh-Hans"],
+  },
+  {
+    // Missing Han glyphs on the same 12-pixel grid as Ark Pixel.
+    face: new FontFace("Ark Han", `url(${getCachedUrl("./fonts/han-fallback/han.ttf")})`),
+    only: ["zh-Hans"],
+  },
   // unicode (special characters)
   {
     face: new FontFace("pkmnems", `url(${getCachedUrl("./fonts/pokemon-emerald-pro.ttf")})`, {

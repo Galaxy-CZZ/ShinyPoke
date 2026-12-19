@@ -222,6 +222,10 @@ export class MockText implements MockGameObject {
     return this;
   }
 
+  setFontFamily(_family: string): this {
+    return this;
+  }
+
   setFontSize(_fontSize): this {
     // Sets the font size of this Game Object.
     // return this.phaserText.setFontSize(fontSize);

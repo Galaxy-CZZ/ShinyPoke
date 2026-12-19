@@ -8,6 +8,7 @@ import { AwaitableUiHandler } from "#ui/awaitable-ui-handler";
 import { addTextObject } from "#ui/text";
 import { hasSpecialWrapSpace, wrapTextAtSpaces } from "#ui/utils/text-wrap";
 import { getFrameMs } from "#utils/common";
+import i18next from "i18next";
 import type BBCodeText from "phaser4-rex-plugins/plugins/bbcodetext";
 
 /** 含中日韩字符的文本需要按字符断行 */
@@ -64,6 +65,12 @@ export abstract class MessageUiHandler extends AwaitableUiHandler {
        stroke 属性就把 strokeThickness 归零，描边怎么设都看不出来。
        换成普通 Text 之后 stroke 直接写在样式里就能生效。 */
     this.nameText = addTextObject(8, 1, "Rival", TextStyle.MESSAGE, { maxLines: 1 });
+    if (i18next.language.startsWith("zh-Hans")) {
+      const family = '"Ark Pixel", "Ark Han", "Microsoft YaHei", sans-serif';
+      for (const label of [this.message, this.nameText]) {
+        label.setFontFamily(family).setFontSize(72);
+      }
+    }
 
     this.nameBoxContainer.add(this.nameBox);
     this.nameBoxContainer.add(this.nameIcon);
@@ -427,7 +434,10 @@ export abstract class MessageUiHandler extends AwaitableUiHandler {
     const textLinesCount = wrappedTextLines.length;
     const lastTextLine = wrappedTextLines.at(-1) ?? "";
     const lastLineTest = globalScene.add.text(0, 0, lastTextLine, {
-      font: "96px emerald",
+      fontFamily: this.message.style.fontFamily,
+      fontSize: this.message.style.fontSize,
+      fontStyle: this.message.style.fontStyle,
+      strokeThickness: this.message.style.strokeThickness,
     });
     lastLineTest.setScale(this.message.scale);
     const lastLineWidth = lastLineTest.displayWidth;
