@@ -24,8 +24,8 @@ it("selects the wave 100 script by species, including fusion and mixed parties",
     expect(intro(mon(SpeciesId.PIDOVE))).toContain("P酱从口袋里探出头来");
     expect(intro(mon(SpeciesId.PIKACHU, SpeciesId.PIDOVE))).toContain("P酱从口袋里探出头来");
     for (const evolved of [SpeciesId.TRANQUILL, SpeciesId.UNFEZANT]) {
-      expect(intro(mon(evolved))).toContain("她刚进化的时候");
-      expect(intro(mon(SpeciesId.PIDOVE), mon(SpeciesId.PIKACHU, evolved))).toContain("她刚进化的时候");
+      expect(intro(mon(evolved))).toContain("它刚进化的时候");
+      expect(intro(mon(SpeciesId.PIDOVE), mon(SpeciesId.PIKACHU, evolved))).toContain("它刚进化的时候");
     }
   } finally {
     initGlobalScene(previous);
