@@ -20,7 +20,7 @@ it("selects the wave 100 script by species, including fusion and mixed parties",
     return getActiveIntro(100)?.map(([, line]) => line).join("\n");
   };
   try {
-    expect(intro(mon(SpeciesId.PIKACHU))).toContain("我在途中把她放走了");
+    expect(intro(mon(SpeciesId.PIKACHU))).toContain("我在途中把它放走了");
     expect(intro(mon(SpeciesId.PIDOVE))).toContain("P酱从口袋里探出头来");
     expect(intro(mon(SpeciesId.PIKACHU, SpeciesId.PIDOVE))).toContain("P酱从口袋里探出头来");
     for (const evolved of [SpeciesId.TRANQUILL, SpeciesId.UNFEZANT]) {
