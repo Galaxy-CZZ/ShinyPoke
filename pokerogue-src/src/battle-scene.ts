@@ -2190,6 +2190,11 @@ export class BattleScene extends SceneBase {
 
   public async showShopOverlay(duration: number): Promise<void> {
     this.shopOverlayShown = true;
+    this.tweens.killTweensOf(this.shopOverlay);
+    if (duration <= 0) {
+      this.shopOverlay.setAlpha(settings.display.shopOverlayOpacity);
+      return;
+    }
 
     await playTween({
       targets: this.shopOverlay,
@@ -2201,6 +2206,11 @@ export class BattleScene extends SceneBase {
 
   public async hideShopOverlay(duration: number): Promise<void> {
     this.shopOverlayShown = false;
+    this.tweens.killTweensOf(this.shopOverlay);
+    if (duration <= 0) {
+      this.shopOverlay.setAlpha(0);
+      return;
+    }
 
     await playTween({ targets: this.shopOverlay, alpha: 0, duration, ease: "Cubic.easeIn" });
   }

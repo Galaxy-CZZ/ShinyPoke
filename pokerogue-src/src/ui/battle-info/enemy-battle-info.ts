@@ -191,6 +191,8 @@ export class EnemyBattleInfo extends BattleInfo {
 
     if (boss !== this.boss) {
       this.boss = boss;
+      // Keep the expanded boss panel within the viewport.
+      this.x += boss ? 48 : -48;
 
       [
         this.nameText,
