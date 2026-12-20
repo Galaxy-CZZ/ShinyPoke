@@ -165,3 +165,119 @@ output 目录通常不被 Git 跟踪，交接给其他机器时需附带文件�
 5. 构建同 commit 的网页、正式 EXE 和测试 EXE，验证 ASAR、存读档及 ZIP，再更新 GitHub Release。
 
 后续日志按日期追加验证结论。未经验证的项目不得从风险表移除。
+
+---
+
+## 9. 2026-12-20 补充复测与全流程测试结论（Antigravity）
+
+- **测试基线**：Git HEAD `d67ac85d`；网页运行目录 `battle/release`（`asset-manifest.json` 指向 `./assets/index-CBxSLiJA.js`）；本次**未修改任何游戏源码、剧情原稿/修订稿或发布产物**，仅运行只读校验、Vitest 专项与 Playwright 实机测试，并追加本节日志。
+- **未修改范围**：`pokerogue-src/`、`battle/` 下全部代码、资源、EXE 均保持原状。
+
+### 9.1 自动化与资源一致性复核
+
+| 项目 | 结果 | 说明 |
+|---|---|---|
+| 偶像专项单测（5 文件） | **43/43 通过** | `coordinate-doubles`、`idol-run-flags`、`recruit-assets`、`story-routing`、`idol-routing` |
+| 偶像 BGM 完整性 | **26/26 齐全** | `classicFixedBattles` 与 `IDOL_BGM_BY_WAVE` 波次完全一致，`assets/` 与 `battle/release/` 均无缺失 |
+| `idol-scripts.json` 同步 | 一致 | `public/data/idol-scripts.json` 与 `battle/release/data/idol-scripts.json` 完全一致（75,703 B）；注：`dist/data/` 不存在（因生产模式 `publicDir: false`） |
+| `asset-manifest.json` 同步 | 一致 | `dist/` 与 `battle/release/` 均指向 `./assets/index-CBxSLiJA.js` |
+| `battle/release/assets/` 冗余 | **112 个旧 chunk** | 增量打包遗留，运行时不受影响，但下次打包前建议全量清理避免增大 ASAR 体积 |
+| ASAR Windows ZIP 校验 | **通过** | `Windows-20261220074747` 下正式版（522,612,364 B / 73 文件）与测试版（522,613,082 B / 73 文件）CRC 校验均为 `bad: None` |
+
+### 9.2 历史 211 项失败归因摘要（基于 `output/arkQA/failures.csv`）
+
+按目录分布：`mystery-encounter` 64、`moves` 38、`abilities` 25、`battle` 22、`challenges` 12、`items` 10、`phases` 10、`ui` 10、`pokemon` 6、`game-modes` 5、`system` 5、`arena` 4。
+- **可标注为原版/改版预期差异（不影响当前游玩）**：
+  - `a-trainers-test-encounter.test.ts`（6）、`the-expert-breeder-encounter.test.ts`（6）：本作已移除蛋系统并禁用对应送蛋事件。
+  - `field-trip-encounter.test.ts`（6）及 `mystery-encounter-biomes.ts` 中标注禁用的其他遭遇（如 `AN_OFFER_YOU_CANT_REFUSE`、世界观/奖励超范围遭遇）。
+  - `ui/pokedex.test.ts`（7）：本作已移除图鉴买蛋入口与相关筛选提示。
+  - `battle/catching.test.ts`（19）：多为 `battle:noPoke...` 断言（13 处），受自定义捕捉/道具逻辑与原版用例假设差异影响。
+- **需保留观察**：`Error: STACK_TRACE_ERROR`（102 处，含超时/原版战斗细节）与 `FightUiHandler.clearMoves` 的 56 次未处理异常（见 9.3）。
+
+### 9.3 P1 与全流程实机测试结论
+
+| 项目 | 结论 | 证据与说明 |
+|---|---|---|
+| **圣灰 + 双打依次补位（原始完整路径）** | **通过** | 第 8 层双打构造“1 只 1 HP 在场 + 2 只 0 HP 离场”→ 通过真实 `UiMode.BALL` 使用 `SACRED_ASH` 复活全队 → 同回合在场皮卡丘被击倒 → 自动依次触发两次 `SwitchPhase`（`mode: 8`）→ 分别选入小火龙、杰尼龟 → 顺利进入 `CommandPhase`，双方在场、可见、`battleInfo` 正常；往返 `FIGHT`/`CANCEL` 5 次零报错 |
+| **Boss 面板与 `battleInfoHomeX` 冲突** | **实机复现（真实缺陷）** | 第 10 层初始 `biX=188`、`homeX=188`、`boxWorldLeft=10`（正常）；重复 `hideInfo(true)`/`showInfo()` 正常；但首次缓存 `homeX` 后执行 `updateBossSegments` 切为非 Boss（`biX=140`），再 `hideInfo(true)`/`showInfo()` 会被旧 `homeX=188` 覆盖，导致 `boxWorldLeft` 右偏 48（变为 `58`）；再次切回 Boss 则变为 `biX=236`（`188+48`）。反向（先普通后 Boss）同样会左偏越界 |
+| **奖励遮罩竞态 `showShopOverlay`/`hideShopOverlay`** | **视觉修复有效，留有未结算 Promise** | 触发 `hideShopOverlay(750)` 后立刻 `showShopOverlay(0)`：最终 `alpha=0.8`、`shown=true`、`tweens=0`（画面正确）；但因 `src/utils/anim-utils.ts` 的 `playTween` 仅监听 `onComplete`，被 `killTweensOf` 中止的 `hide` Promise 始终未结算（`pHideSettled=false`）。目前调用方均未 `await`，不影响游玩，但存在潜在悬空 Promise 风险 |
+| **奖励页刷新/存档恢复** | **未进入奖励态（符合原版存档点）** | 在 `SelectModifierPhase` 手动调用 `gameData.saveAll(true, false)` 后刷新并点继续，回到第 1 层 `CommandPhase`（`overlayAlpha=0`），说明会话存档点仍在回合/波次开头；该次刷新测试未直接验证“奖励页原地恢复” |
+| **`FightUiHandler.clearMoves` 异常** | **实机未复现（仅单测触发）** | `src/ui/handlers/fight-ui-handler.ts:427` 强转 `currentPhase as CommandPhase` 属原版遗留写法；实机往返 `FIGHT`/`CANCEL` 5 次及双打补位后均未报错；`retry.log` 堆栈来自 `hardcore.test.ts` 中 `UI.setModeInternal` 阶段切换时调用 `clear()` |
+| **标题画面垂直黑条排查** | **非真实缺陷** | 仅在测试脚本强设 `timeScale=10` 时出现；正常 `timeScale=1` 下 1280×720 标题画面背景渲染完全正常 |
+| **原生 UI C/V 面板** | **通过** | 第 1 层普通战与第 10 层 Boss 战按住 `C`（能力等级）与 `V`（当前战斗效果/天气/敌方情报）均正常显示与收起，无越界 |
+| **关键层固定道具与防跳过** | **通过** | 25 层 `TERA_ORB`、50 层 `MEGA_BRACELET`、68 层 `DYNAMAX_BAND` 均为单项固定奖励；25 层按 `CANCEL` 被拦截且 `onActionInput` 仍保持有效函数，确认后正常进入 26 层 `CheckSwitchPhase` |
+| **剧情分支、结局 6 与战败** | **通过（发现 2 处代词遗漏）** | 第 25/75 层选项正常弹出；第 100 层顺利到达 `结局6：真结局`（82 行）；第 5 层顺利进入 `PlayerDefeatPhase`；第 99 层（结局 4）因 6 只满编 Boss 动画在脚本 90s 内停在 `CommonAnimPhase`，零 `pageError` |
+| **P 酱代词全量扫描（运行时文本）** | **发现 2 处遗漏** | `idol-scripts.json` 中 3 处含“她”的命中均指人物（真乃/路加），无误；但 `src/data/idol-endings.ts` 仍有 2 处以“她”指代 P 酱：`L93`（结局 6：`我又伸手摸了摸P酱的脑袋。她眯起眼睛，轻轻蹭了蹭我的手心`）与 `L473`（结局 5：`P酱说她也想去挑战冠军呢`） |
+
+### 9.4 错误分级汇总（供后续协作决定是否处理）
+
+1. **真实缺陷（建议优先最小化修复）**
+   - `EnemyBattleInfo.updateBossSegments` 与 `Pokemon.battleInfoHomeX` 缓存冲突（切换 Boss 状态后偏移 ±48）。
+   - `src/data/idol-endings.ts` 第 93、473 行 P 酱代词仍为“她”（应改为“它”）。
+2. **轻微视觉/体验问题（不阻断游玩）**
+   - **UI-12 复现**：25/75 层剧情选项界面顶部仍显示层数、金币与道具栏；25 层战后选项背景保留皮卡丘血条框被灯织立绘部分遮挡；战败界面右上角仍显示层数与金币。
+   - 奖励界面右下角“管理道具 / 查看队伍”与按键提示数字间距偏紧（原生中文文案宽度）。
+   - `battle/release/assets/` 残留 112 个旧 chunk（下次打包前建议清理）。
+3. **可忽略且不影响游玩（原版遗留/预期行为）**
+   - `battle-anims/tera-blast.json`、`battle-anims/snowscape.json` 404（原版缺失文件，已有默认动画回退）。
+   - `audio/bgm/battle_trainer.mp3` 缺失（26 场偶像战均命中 `IDOL_BGM_BY_WAVE`，不影响主线播放）。
+   - `audio/bgm/victory_rogue.mp3` 缺失（`trainer-victory-phase.ts` 已拦截并改为 `fadeOutBgm(400)`）。
+   - `playTween` 被 `killTweensOf` 中止时 Promise 不结算（当前调用方均未 `await`，仅作记录）。
+   - `FightUiHandler.clearMoves` 原版强转写法（实机未复现；若后续重构 UI/单测可顺手加阶段判空）。
+   - `images/events/halloween_rival_*` 裁剪导致的旧说明噪音（本次全流程实测未出现相关 404）。
+
+### 9.5 本次仍未覆盖项（不得从风险表移除）
+
+- 26 层进入 `FIGHT` 后太晶按钮与已太晶状态栏的实机截图验收（本次 `qa_gaps.cjs` 60s 内仍停在 25 层灯织 5 只宝可梦战斗中）。
+- 1–100 层正常等级代表性完整通关与随机难度平衡。
+- 最新源码修复完成后尚未重新打包为 ASAR EXE 并更新 GitHub Release。
+
+### 9.6 补充验证（2026-12-20 晚，Antigravity）
+
+- **99 层（结局 4）端到端通过**：`?test=1&wave=99&techI=wrong&jun=correct&trinity=1` 完整通关至 `EndCardPhase`，显示 `结局4：千万可能`（67 行剧情），随后成功返回 `TitlePhase`；`pChanSheHits` 为空、零 `pageError`、零 `httpError`。
+- **野生 Boss 刷新层数核实（只读排查）**：`game-mode.ts:324` 与 `battle-scene.ts:2006` 按 `waveIndex % 10 === 0` 触发野生 Boss；对照 `classicFixedBattles` 的 26 个固定偶像战波次，实际会刷出野生 Boss 的层数是 **10、80、90**（而非仅 10 层；其余 10 的倍数均已被偶像战覆盖）。若后续决定在经典模式移除野生 Boss，可在 `getEncounterBossSegments` 返回 `0`（避免影响 `waveIndex % 10 === 0` 的生态切换与间章逻辑）。
+- **未修改范围**：本轮仍未修改任何游戏源码、剧情文件或发布包。
+
+---
+
+## 10. 2026-12-20 修改与验证记录（Antigravity）
+
+- **基线提交**：`d67ac85d`（未 `git commit` / `push`）
+- **网页构建入口**：`battle/release/asset-manifest.json` 已更新为 `./assets/index-BaNj06Hs.js`（`public/data/idol-scripts.json`、`index.html`、`asset-manifest.json` 均已同步）。
+- **未更新项**：Windows ASAR EXE 与 GitHub Release 仍停留在旧版本，未重新打包。
+
+### 10.1 修改文件清单
+
+| 文件 | 改动 | 原因 |
+|---|---|---|
+| `pokerogue-src/src/battle-scene.ts` | `getEncounterBossSegments()` 在 `activeOverrides` 之后新增 `if (this.gameMode.isClassic) { return 0; }`（+5 行） | 移除经典模式野生 Boss（10/80/90 层及野生多血条），避免无意义的野生 Boss 与 `EnemyBattleInfo.updateBossSegments` ±48 偏移冲突；不影响 `waveIndex % 10 === 0` 的生态切换、间章逻辑及 26 场偶像战 |
+| `pokerogue-src/src/data/idol-endings.ts` | 第 93 行（结局 6）`她眯起眼睛` → `它眯起眼睛`；第 473 行（结局 5）`P酱说她也想去` → `P酱说它也想去`（±2 行） | 统一 P 酱指代为“它” |
+
+### 10.2 验证结果
+
+| 验证项 | 命令 / 场景 | 结果 |
+|---|---|---|
+| 类型检查 | `node node_modules\typescript\bin\tsc --noEmit -p tsconfig.json` | **退出码 0（零错误）** |
+| 偶像专项单测 | `vitest run test/tests/idol test/tests/trainers/idol-routing.test.ts` | **5 文件，43/43 通过** |
+| 生产构建与同步 | `node node_modules\vite\bin\vite.js build` + `pack-release.py --incremental --no-zip` | **成功**（新入口 `index-BaNj06Hs.js`） |
+| 10/80/90 层实机检查 | Playwright 加载 `index-BaNj06Hs.js` | **通过**：10 层 `扒手猫`、80 层 `大狼犬`、90 层 `皮可西` 均为 `isBoss: false`、`biBoss: false`、`biX: 140`、`boxWorldLeft: 10`，零 `pageError` |
+| 结局 6 代词实机检查 | Playwright `?test=1&wave=100&techI=correct&jun=correct&trinity=1` | **通过**：`EndCardPhase` 完成，`fixedLineSeen: true`、`oldLineSeen: false` |
+
+### 10.3 仍未覆盖 / 后续待办
+
+- 26 层进入 `FIGHT` 后太晶按钮与已太晶状态栏截图验收；1–100 层正常等级完整通关。
+- 决定是否需要处理 UI-12（选项/战败界面隐藏顶部栏）以及是否推送更新 GitHub Release。
+
+---
+
+## 11. 2026-12-20 剧情原文同步、打包与提交（Antigravity）
+
+- **同步剧情原文与修订稿 TXT（4 个文件）**：
+  - `battle/scripts/真结局.txt`（第 43 行）、`battle/scripts/真结局_修订稿.txt`（第 46 行）：`她眯起眼睛，轻轻蹭了蹭我的手心` → `它眯起眼睛，轻轻蹭了蹭我的手心`
+  - `battle/scripts/结局5-旅行冠军.txt`（第 39 行）、`battle/scripts/结局5-旅行冠军_修订稿.txt`（第 39 行）：`P酱说她也想去挑战冠军呢` → `P酱说它也想去挑战冠军呢`
+- **清理过期构建缓存**：移除 `battle/release/assets/` 中 114 个过期 hashed chunk，核对 `dist/assets` 与 `battle/release/assets` 完全一致。
+- **Windows ASAR 正式版与测试版打包**（`node scripts/build-windows-pair.cjs`，`package.json` 已由脚本自动恢复）：
+  - 输出目录：`battle/Windows-20261220155054/`
+  - `ShinyPoke-Windows-x64.zip`：**73 个文件，499,362,764 字节**（较旧 ASAR 包 522,612,364 B 减少约 23.2 MB）
+  - `ShinyPoke-Test-Windows-x64.zip`：**73 个文件，499,363,494 字节**（较旧 ASAR 包 522,613,082 B 减少约 23.2 MB）
+  - 注：本次未更新远端 GitHub Release，也未做 `git push`；此前沙盒内中断产生的 `battle/Windows-20261220154930/` 属未完成临时目录。

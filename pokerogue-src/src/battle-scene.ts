@@ -2012,6 +2012,11 @@ export class BattleScene extends SceneBase {
       return 0;
     }
 
+    if (this.gameMode.isClassic) {
+      // 本作经典模式取消野生 Boss（10/80/90 等），仅保留波次切换与偶像固定战
+      return 0;
+    }
+
     if (this.gameMode.isDaily && this.gameMode.isWaveFinal(waveIndex)) {
       if (this.gameMode.dailyConfig?.boss?.segments != null) {
         return this.gameMode.dailyConfig.boss.segments;
