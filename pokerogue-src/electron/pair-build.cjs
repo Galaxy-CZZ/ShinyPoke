@@ -3,11 +3,5 @@ const base = test ? require("./test-build.cjs") : require("../package.json").bui
 module.exports = {
   ...base,
   directories: { ...base.directories, output: process.env.SHINY_OUTPUT },
-  extraResources: [
-    {
-      from: "../battle/release", to: "release",
-      filter: ["**/*", "!assets/**/*", "!**/*.map", "!*.lnk", "!*.vbs", "!*.ps1", "!server.js"],
-    },
-    { from: "dist/assets", to: "release/assets", filter: ["**/*", "!**/*.map"] },
-  ],
+  extraResources: [],
 };

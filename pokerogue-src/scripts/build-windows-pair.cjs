@@ -25,3 +25,6 @@ try {
 } finally {
   fs.writeFileSync("package.json", original);
 }
+
+const zipped = spawnSync("python", ["scripts/zip-windows.py", target], { stdio: "inherit" });
+if (zipped.status !== 0) throw new Error("ZIP packaging failed");

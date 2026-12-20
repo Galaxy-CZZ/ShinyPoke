@@ -117,7 +117,19 @@
       "electron/**/*",
       "package.json",
       "!node_modules/**/*",
-      "!**/*.map"
+      "!**/*.map",
+      {
+        "from": "../battle/release",
+        "to": "game",
+        "filter": [
+          "**/*",
+          "!**/*.map",
+          "!*.lnk",
+          "!*.vbs",
+          "!*.ps1",
+          "!server.js"
+        ]
+      }
     ],
     "win": {
       "target": [
@@ -128,16 +140,7 @@
       "artifactName": "${productName}-${version}.${ext}"
     },
     "compression": "store",
-    "extraResources": [
-      {
-        "from": "../battle/release",
-        "to": "release",
-        "filter": [
-          "**/*",
-          "!**/*.map"
-        ]
-      }
-    ],
+    "extraResources": [],
     "asar": true,
     "buildVersion": "1.12.2"
   }

@@ -40,13 +40,13 @@ if (testEdition) {
 /**
  * 构建产物目录。
  * - 开发时：<workspace>/battle/release（pack-release.py 的输出）
- * - 打包后：<安装目录>/resources/release（electron-builder 的 extraResources）
+ * - 打包后：<安装目录>/resources/app.asar/game（electron-builder 的 files）
  * 可用环境变量 POKEROGUE_ROOT 覆盖。
  */
 const GAME_ROOT = process.env.POKEROGUE_ROOT
   ? path.resolve(process.env.POKEROGUE_ROOT)
   : app.isPackaged
-    ? path.join(process.resourcesPath, "release")
+    ? path.join(app.getAppPath(), "game")
     : path.join(__dirname, "..", "..", "battle", "release");
 
 /** 存档目录 */
