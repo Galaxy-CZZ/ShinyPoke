@@ -94,7 +94,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
         ability: AbilityId.HUNGER_SWITCH,
       },
       {
-        species: SpeciesId.ZOROARK,
+        species: SpeciesId.ZORUA,
         ability: AbilityId.ILLUSION,
       },
     ],
@@ -102,21 +102,22 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
 
   /* ── 第 20 波 ── */
   20: {
-    /* 叶月 + 日花双打：狼系归叶月，伊布与梦幻是日花的宝可梦 */
+    /* 叶月 + 日花双打：犬系归叶月，伊布与梦幻是日花的宝可梦 */
     ace1: {
-      species: SpeciesId.LYCANROC,
-      ability: AbilityId.SAND_RUSH,
+      species: SpeciesId.ROCKRUFF,
+      ability: AbilityId.VITAL_SPIRIT,
       owner: "trainer",
     },
     ace2: {
       species: SpeciesId.MEW,
+      moves: [MoveId.HELPING_HAND, MoveId.REFLECT, MoveId.LIGHT_SCREEN, MoveId.SAFEGUARD],
       ability: AbilityId.SYNCHRONIZE,
       owner: "partner",
     },
     extra: [
       {
-        species: SpeciesId.MIGHTYENA,
-        ability: AbilityId.INTIMIDATE,
+        species: SpeciesId.POOCHYENA,
+        ability: AbilityId.RUN_AWAY,
         owner: "trainer",
       },
       {
@@ -177,11 +178,11 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     extra: [
       {
         species: SpeciesId.NINJASK,
-        ability: AbilityId.WONDER_GUARD,
+        ability: AbilityId.SPEED_BOOST,
       },
       {
         species: SpeciesId.SHEDINJA,
-        ability: AbilityId.SPEED_BOOST,
+        ability: AbilityId.WONDER_GUARD,
       },
     ],
   },
@@ -428,6 +429,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     teraType: PokemonType.ELECTRIC,
     ace1: {
       species: SpeciesId.EELEKTROSS,
+      heldItem: "LEFTOVERS",
       ability: AbilityId.LEVITATE,
     },
     extra: [
@@ -461,12 +463,14 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     fillerTypes: [PokemonType.STEEL, PokemonType.WATER],
     ace1: {
       species: SpeciesId.TINKATON,
+      heldItem: "LEFTOVERS",
       ability: AbilityId.MOLD_BREAKER,
     },
     extra: [
       {
         species: SpeciesId.MELMETAL,
         formKey: "gigantamax",
+        heldItem: "SHELL_BELL",
         ability: AbilityId.IRON_FIST,
       },
       {
@@ -488,11 +492,13 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.SALAMENCE,
       formKey: "mega",
+      heldItem: "SHELL_BELL",
       ability: AbilityId.AERILATE,
     },
     extra: [
       {
         species: SpeciesId.DRAGAPULT,
+        heldItem: "SCOPE_LENS",
         ability: AbilityId.CURSED_BODY,
       },
       {
@@ -518,6 +524,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.VENUSAUR,
       formKey: "mega",
+      heldItem: "LEFTOVERS",
       ability: AbilityId.THICK_FAT,
     },
     extra: [
@@ -544,6 +551,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.COALOSSAL,
       formKey: "gigantamax",
+      heldItem: "LEFTOVERS",
       ability: AbilityId.STEAM_ENGINE,
     },
     extra: [
@@ -558,6 +566,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       {
         species: SpeciesId.OGERPON,
         formKey: "cornerstone-mask",
+        heldItem: "FOCUS_BAND",
         ability: AbilityId.STURDY,
       },
       {
@@ -574,6 +583,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.CINDERACE,
       formKey: "gigantamax",
+      heldItem: "SCOPE_LENS",
       ability: AbilityId.LIBERO,
     },
     extra: [
@@ -584,6 +594,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       },
       {
         species: SpeciesId.CRESSELIA,
+        heldItem: "LEFTOVERS",
         ability: AbilityId.LEVITATE,
       },
       {
@@ -608,6 +619,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.DURALUDON,
       formKey: "gigantamax",
+      heldItem: "LEFTOVERS",
       ability: AbilityId.HEAVY_METAL,
     },
     extra: [
@@ -617,6 +629,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       },
       {
         species: SpeciesId.KINGAMBIT,
+        heldItem: "SHELL_BELL",
         ability: AbilityId.SUPREME_OVERLORD,
       },
       {
@@ -630,6 +643,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       {
         species: SpeciesId.TYRANITAR,
         formKey: "mega",
+        heldItem: "FOCUS_BAND",
         ability: AbilityId.SAND_STREAM,
       },
     ],
@@ -642,6 +656,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.ABSOL,
       formKey: "mega",
+      heldItem: "SCOPE_LENS",
       ability: AbilityId.MAGIC_BOUNCE,
     },
     extra: [
@@ -657,6 +672,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       {
         species: SpeciesId.CALYREX,
         formKey: "shadow",
+        heldItem: "FOCUS_BAND",
         ability: AbilityId.AS_ONE_SPECTRIER,
       },
       {
@@ -678,6 +694,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
     ace1: {
       species: SpeciesId.RAYQUAZA,
       formKey: "mega",
+      heldItem: "LEFTOVERS",
       ability: AbilityId.DELTA_STREAM,
     },
     extra: [
@@ -692,6 +709,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       },
       {
         species: SpeciesId.TALONFLAME,
+        heldItem: "FOCUS_BAND",
         ability: AbilityId.GALE_WINGS,
       },
       {
@@ -700,6 +718,7 @@ export const IDOL_BATTLE_LINEUPS: Readonly<Record<number, IdolBattleLineup>> = {
       },
       {
         species: SpeciesId.URSALUNA,
+        heldItem: "SHELL_BELL",
         ability: AbilityId.BULLETPROOF,
       },
     ],

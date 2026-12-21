@@ -15,10 +15,17 @@ it("cannot switch both slots to the same reserve", () => {
   expect(availableReserves([[4, 8]], { command: Command.FIGHT, cursor: 4 })).toEqual([[4, 8]]);
 });
 
-it("defaults to disabled and only profiles the final Mano battle", () => {
+it("defaults to disabled and profiles late-game idol double battles (waves 82-100)", () => {
   expect(defaultSettings.general.hardBattles).toBe(false);
+  expect(profileFor(82, TrainerType.IDOL_KOITO)).toBeDefined();
+  expect(profileFor(84, TrainerType.IDOL_MADOKA)).toBeDefined();
+  expect(profileFor(86, TrainerType.IDOL_TORU)).toBeDefined();
+  expect(profileFor(88, TrainerType.IDOL_HINANA)).toBeDefined();
+  expect(profileFor(93, TrainerType.IDOL_KOGANE)).toBeDefined();
+  expect(profileFor(98, TrainerType.IDOL_MEGURU)).toBeDefined();
   expect(profileFor(100, TrainerType.IDOL_MANO)).toBeDefined();
   expect(profileFor(5, TrainerType.IDOL_MANO)).toBeUndefined();
+  expect(profileFor(75, TrainerType.IDOL_MEGURU)).toBeUndefined();
   expect(profileFor(100, TrainerType.IDOL_HIORI)).toBeUndefined();
   expect(profileFor(100, undefined)).toBeUndefined();
 });

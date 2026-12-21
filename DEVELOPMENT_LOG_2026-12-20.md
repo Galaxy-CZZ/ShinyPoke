@@ -281,3 +281,96 @@ output 目录通常不被 Git 跟踪，交接给其他机器时需附带文件�
   - `ShinyPoke-Windows-x64.zip`：**73 个文件，499,362,764 字节**（较旧 ASAR 包 522,612,364 B 减少约 23.2 MB）
   - `ShinyPoke-Test-Windows-x64.zip`：**73 个文件，499,363,494 字节**（较旧 ASAR 包 522,613,082 B 减少约 23.2 MB）
   - 注：本次未更新远端 GitHub Release，也未做 `git push`；此前沙盒内中断产生的 `battle/Windows-20261220154930/` 属未完成临时目录。
+
+---
+
+## 12. 2026-12-21 难度平衡调整、特性修复与高难 AI 扩围（Antigravity）
+
+- **基线提交**：`6535a8eb`（未 `git commit` / `push`，Windows ASAR EXE 尚未重打）
+- **网页构建入口**：`battle/release/asset-manifest.json` 已更新为 `./assets/index-Ska3aOe0.js`（已清理 4 个过期 chunk，`dist/assets` 与 `battle/release/assets` 一致，`battle/release` 体积降至 473.8 MB）。
+
+### 12.1 核查结论（未改动项）
+
+- **第 5 层真乃豆豆鸽 `起风`**：查 `generation-05.ts:2267-2270`，`PIDOVE` 的 `起风` 为 **1 级招式**（`[1, MoveId.GUST]`），5–8 级间升级只会学 `电光一闪`（8 级），**无法在 8 层前靠升级学回**。按用户要求保留原配招未改。
+- **第 15 层索罗亚 `幻觉`**：按用户要求保持原状未改。
+- **第 35 层配置表核实**：`battle/scripts/偶像战编排表.xlsx`（`sheet3 R8`）原始配置正确（`脱壳忍者：神奇守护，铁面忍者：加速`），错配原因系 `_gen_lineup.py` 剥离标签后按位置顺序对齐所致。
+
+### 12.2 修改文件清单
+
+| 文件 | 改动 |
+|---|---|
+| `battle/scripts/_gen_lineup.py` | 改为优先按「物种名：特性」标签匹配其他固定精灵特性，避免顺序不同时错配（如 35 层铁面忍者/脱壳忍者） |
+| `pokerogue-src/src/data/balance/species/generation-01.ts` | 超极巨巴大蝶（`G-Max`，L1183）`abilityHidden` 由 `COMPOUND_EYES` 修正为 `TINTED_LENS`，使第 100 层指定特性生效 |
+| `pokerogue-src/src/data/trainers/idol-battle-lineup.ts` | ① 15 层 `ZOROARK` → `ZORUA`；② 20 层 `MEW` 配 4 个纯变化技能（`HELPING_HAND` / `REFLECT` / `LIGHT_SCREEN` / `SAFEGUARD`）；③ 35 层修正 `NINJASK`=`SPEED_BOOST`、`SHEDINJA`=`WONDER_GUARD`；④ 75/82/84/86/88/93/98/99/100 层关键敌方精灵补配 `heldItem`（`LEFTOVERS` / `SHELL_BELL` / `SCOPE_LENS` / `FOCUS_BAND`） |
+| `pokerogue-src/src/ai/coordinate-doubles.ts` | 「开启高难对战」协同双打 AI 扩围覆盖 **82–100 层所有偶像双打**（82 小糸、84 圆香、86 透、88 雏菜、93 恋钟、98 巡、100 真乃；99 层为单打自动跳过） |
+| `pokerogue-src/test/tests/idol/coordinate-doubles.test.ts` | 同步更新 82–100 层 `profileFor` 断言 |
+
+### 12.3 验证结果
+
+| 验证项 | 结果 |
+|---|---|
+| `tsc --noEmit -p tsconfig.json` | 退出码 `0`（零错误） |
+| 偶像专项单测（5 文件） | **43/43 通过** |
+| Vite 构建与 `battle/release` 同步 | 成功（`index-Ska3aOe0.js`，`dist==release: True`） |
+| 实机检查 W15 / W20 / W35 / W100 | 全部通过，零 `pageError`：W15=`索罗亚`；W20=`梦幻` 招式为 `[帮助, 反射壁, 光墙, 神秘守护]`；W35=`铁面忍者(加速)` / `脱壳忍者(神奇守护)`；W100=`超极巨巴大蝶(有色眼镜)`，`超级烈空坐(LEFTOVERS)`、`烈箭鹰(FOCUS_BAND)`、`月月熊(SHELL_BELL)` 均已生效 |
+
+### 12.4 待办
+
+- 敌方后期具体配招由用户后续调整；如需更新 `偶像战编排表.xlsx` 中 W15/W20/携带道具并重新打包 Windows ASAR EXE / 提交 Git，请告知。
+
+---
+
+## 13. 2026-12-21 同步 Excel 第 15、20 层配置（Antigravity）
+
+- **改动文件**：`pokerogue-src/src/data/trainers/idol-battle-lineup.ts`
+  - **W15 冬优子**：已与 Excel 一致（`小火马（加勒尔）` / `莫鲁贝可` / `索罗亚`），未重复修改。
+  - **W20 叶月+日花**：`ace1` 由 `LYCANROC`（`SAND_RUSH`）改为 `ROCKRUFF`（`VITAL_SPIRIT` / 干劲）；`extra[0]` 由 `MIGHTYENA`（`INTIMIDATE`）改为 `POOCHYENA`（`RUN_AWAY` / 逃跑）；`MEW`（梦幻）保留 4 个纯变化技能 `[帮助, 反射壁, 光墙, 神秘守护]`；`EEVEE` 不变。
+- **验证与同步**：
+  - `tsc --noEmit -p tsconfig.json`：退出码 `0`。
+  - Vite 生产构建与 `battle/release` 同步：新入口 `./assets/index-4rF87wQY.js`（清理 10 个过期 chunk，`dist/assets == release/assets`，体积 `481.1 MB`）。
+  - Playwright 实机验证（`index-4rF87wQY.js`）：W15=`莫鲁贝可 / 索罗亚 / 小火马`；W20=`土狼犬(逃跑) / 伊布(适应力) / 岩狗狗(干劲) / 梦幻(同步，帮助/反射壁/光墙/神秘守护)`，零 `pageError`。
+- **未执行**：尚未 `git commit` / `push`，Windows ASAR EXE 尚未重打。
+
+## 主页面背景试用记录（2026-12-21，Codex）
+
+- 按用户要求，将新生成的 283 事务所像素图试用于主页面。用户要求本次操作记录日志。
+- 新素材为 `pokerogue-src/assets/images/arenas/title_office.png`，320×180。高清参考、生成大图和预览保存在 `output/office-pixel/`。原场景背景素材保留。
+- `src/loading-scene.ts` 预加载 title_office；`src/ui/handlers/title-ui-handler.ts` 在标题容器底部加入背景，并将标题容器置于菜单后方。飘雪插入位置由 0 改为 1，避免被新背景盖住。背景随标题容器显隐，不替换战斗场地资源。
+- 网页生产构建通过，已同步 battle/release 的入口、脚本和新图片。隔离 Playwright 会话进入 Title 模式成功，纹理存在，未捕获 pageerror；截图 `output/office-pixel/title-preview.png` 显示背景、Logo 和菜单正常。尚未验证全部标题退出及返回路径。
+- 保留原冬季飘雪效果，未改季节逻辑。未重新打包 EXE 或更新 GitHub Release。
+- 回退本次效果时仅移除上述标题背景接入、新素材及对应雪花索引调整，再重新构建。勿覆盖其他协作者当前的未提交修改。
+- 本次未提交工作区。开始时 DEVELOPMENT_LOG、_gen_lineup.py、coordinate-doubles.ts、generation-01.ts、idol-battle-lineup.ts 及 coordinate-doubles.test.ts 已有其他改动，均未在本次主动修改。
+
+### 主页面返回与飘雪调整（2026-12-21，Codex）
+
+- 用户反馈从其他页面返回时透出原背景，要求取消渐入并删除飘雪。
+- title-ui-handler.ts 的 show/clear 取消 325ms 标题交叉淡入淡出，先停止旧 tween，再直接设置标题容器和消息背景 alpha。删除雪花字段、季节判断、创建和清理逻辑。
+- 网页生产构建通过，已同步本地 battle/release。隔离浏览器进入标题后，经 UI 切至菜单模式再调用标题选项恢复，读取到 alpha=1、snow=false、tweens=0。证据 output/office-pixel/return-check.log，截图 title-no-snow.png。没有穷举全部子页面。
+- 未重新生成 EXE、未更新 GitHub Release。本次继续保持未提交状态，其他协作者改动未主动修改。
+
+### 2026-12-21 Codex 宣传片试作
+- 读取用户提供的 NCOP 前 10 秒，提取分镜及真乃立绘参考，写入 output/op。安装 imageio-ffmpeg，准备 cut.py 分镜剪辑脚本。
+- 两次内置图像生成请求仍未返回，尚未合成样片。当前环境无直接视频换角工具。未改游戏和源视频。
+
+### 2026-12-21 Codex 生图等待排查
+- 只读核对会话、工具状态、产物和网络连接。事务所重试 46 秒完成，OP 两次调用截至 02:05 仍在等待，无图片产物。同期对话流有 6 次重试，缺少图像服务端回执，无法确认因果。未新增生图、修改代理或中断任务。
+
+### 2026-12-21 Codex 动态插画 OP 试片
+- 使用事务所背景、battle/_idols_raw 立绘、游戏 Logo 与《ありったけの輝きで》片段制作 output/op10/ShinyPoke-OP.mp4。脚本为同目录 render.py。
+- 检查 1280×720、300 帧、30 fps 及 AAC 双声道，抽帧调整群像取景。仅本地预览，未改游戏或发布。
+
+### 2026-12-21 Codex 真乃高清立绘恢复与动作试片
+- 对比常规版及结局立绘，确认源码和 release 的 idol_mano_hd.png 哈希一致。原像素全身图备份至 output/mano-rig/mano-original-pixel.png，使用常规高清立绘恢复 battle/_idols_raw/mano.png。未改运行时图集。
+- output/mano-rig/rig.py 使用二维骨骼控制点、分区权重和程序眼睑，驱动颈部、呼吸、两侧长发、领结及腰下布料。原图为 400×500 半身图，看不到完整裙摆。Mano.mp4 已解码检查 300 帧，抽查眨眼和远景。试片未发布，未重新打包。
+
+### 2026-12-21 Codex 结局插画试作
+- 并发批次中断后改为逐张生成。单独以 cg/end_true.png 为参考尝试荒废的 283 事务所，等待 8 分钟仍无结果。未替换任何原图，未发布。
+2026-12-21 Codex 单张重试成功，真结局荒废事务所另存 output/ending-cg/end_true-v1.png，保留游戏原图。
+2026-12-21 Codex 修正主页面玻璃贴字 8 的比例与木框遮挡，仅更新中窗区域，已同步源码及本地 release。备份 output/office-pixel/title-before-eight.png。
+真结局 CG 在生成等待期间按中央窗框分区收窄 8，另存 output/ending-cg/end_true-v2.png，原图未改。
+2026-12-21 Codex 仅修复真结局像素图 cg/end_true.png 的 8，保留窗框及人物，同步本地 release，备份 output/ending-cg/pixel-before.png。
+真结局像素 CG 二次校正：按左右数字内缘定位，8 右移 13 px，三字外接框间距约 27、26 px，保留窗框。
+2026-12-21 Codex 真结局像素 CG 遮挡修正。原框上已有贴字浅色残影，按上下未污染的木纹重建中央框，逐像素核对改动仅限 x221–238 y13–105。同步本地 release，保留原字距。
+2026-12-21 Codex 实机宣传短片 output/gameplay/ShinyPoke-gameplay.mp4。隔离浏览器测试入口第5层，预设队伍等级经验招式，真乃战、进化、招募豆豆鸽、奖励。短对白减速、进化加速，配游戏内 battle_wild。未修改游戏或个人存档。
+修正上条记录：首版 MP4 导出后画面冻结，已从 run.webm 按帧重剪并更新原链接和 v2。Chrome 播放至 18.72 秒，468 帧，无解码错误，逐秒抽帧核对五项内容。
+2026-12-21 Codex 重新录制 output/gameplay/ShinyPoke-demo.mp4，37.2 秒。隔离测试入口第5层，预设15级小火龙和经验，招式仅抓、火花，录制页关闭成就。按帧剪辑，配 battle_wild，抽帧检查、Chrome 完整播放930帧无错误。

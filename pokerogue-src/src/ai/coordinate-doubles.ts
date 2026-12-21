@@ -15,8 +15,16 @@ import type { EnemyPokemon, Pokemon } from "#field/pokemon";
 import { getMoveTargets } from "#moves/move-utils";
 import type { TurnMove } from "#types/turn-move";
 
-// Add other encounters here only after tuning them separately.
-const profiles = [{ wave: 100, trainer: TrainerType.IDOL_MANO, guardWeight: 1, koBonus: 1.1 }];
+// Enable coordinated doubles AI for late-game idol double battles (waves 82-100).
+const profiles = [
+  { wave: 82, trainer: TrainerType.IDOL_KOITO, guardWeight: 1, koBonus: 1.1 },
+  { wave: 84, trainer: TrainerType.IDOL_MADOKA, guardWeight: 1, koBonus: 1.1 },
+  { wave: 86, trainer: TrainerType.IDOL_TORU, guardWeight: 1, koBonus: 1.1 },
+  { wave: 88, trainer: TrainerType.IDOL_HINANA, guardWeight: 1, koBonus: 1.1 },
+  { wave: 93, trainer: TrainerType.IDOL_KOGANE, guardWeight: 1, koBonus: 1.1 },
+  { wave: 98, trainer: TrainerType.IDOL_MEGURU, guardWeight: 1, koBonus: 1.1 },
+  { wave: 100, trainer: TrainerType.IDOL_MANO, guardWeight: 1, koBonus: 1.1 },
+];
 
 export function profileFor(wave: number, trainer: TrainerType | undefined) {
   return profiles.find(p => p.wave === wave && p.trainer === trainer);

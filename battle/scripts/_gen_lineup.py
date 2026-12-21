@@ -323,6 +323,13 @@ def build():
             # 原始分组（保留「（异色）」这类标记，strip_label 会把它当标签前缀丢掉）
             ab_groups_raw = split_list(extra_ab_raw) if extra_ab_raw else []
             ab_groups = [strip_label(x) for x in ab_groups_raw]
+            # 若写了「物种：特性」，优先按物种名匹配，避免顺序不同时错配（如 35 层脱壳忍者/铁面忍者）
+            ab_by_name = {}
+            for _raw in ab_groups_raw:
+                _m = re.match(r"^\s*([^：:]+?)\s*[：:]\s*(.+?)\s*$", str(_raw))
+                if _m:
+                    _label = re.sub(r"[（(](?:异色|闪光)[）)]", "", _m.group(1)).strip()
+                    ab_by_name[_label] = (_raw, _m.group(2).strip())
 
             for idx, name in enumerate(extra_names):
                 # 「（异色）」是额外标记，摘掉再解析物种，解析完单独加 shiny
@@ -353,12 +360,15 @@ def build():
 
                 # 「（异色）沙奈朵：复制」这种写法里，异色标记写在特性列，
                 # 从原始串里捞出来，strip_label 之后就拿不到了
-                raw_ab = ab_groups_raw[idx] if idx < len(ab_groups_raw) else ""
+                if clean_name in ab_by_name:
+                    raw_ab, ag = ab_by_name[clean_name]
+                else:
+                    raw_ab = ab_groups_raw[idx] if idx < len(ab_groups_raw) else ""
+                    ag = ab_groups[idx].strip() if idx < len(ab_groups) else ""
                 if "异色" in raw_ab or "闪光" in raw_ab:
                     if "shiny: true" not in parts:
                         parts.append("shiny: true")
 
-                ag = ab_groups[idx].strip() if idx < len(ab_groups) else ""
                 if ag:
                     abid = ABILITY_BY_CN.get(ag) or (ag.upper() if re.fullmatch(r"[A-Z][A-Z0-9_]*", ag) else None)
                     if abid:

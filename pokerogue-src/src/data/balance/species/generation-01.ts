@@ -1180,7 +1180,7 @@ export function initGenerationOne(): SpeciesDataMapConfig {
           weight: 999.9,
           ability1: AbilityId.COMPOUND_EYES,
           ability2: AbilityId.NONE,
-          abilityHidden: AbilityId.COMPOUND_EYES,
+          abilityHidden: AbilityId.TINTED_LENS,
           baseTotal: 495,
           baseHp: 80,
           baseAtk: 40,
