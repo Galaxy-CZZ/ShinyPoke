@@ -72,7 +72,7 @@ python battle/_gen_story_all.py
 
 ## 致谢与许可
 
-感谢 [PokéRogue 开发者和贡献者](pokerogue-src/CREDITS.md) 提供游戏基础，也感谢提供美术、音乐素材的各公司。特别感谢ChatGPT。
+感谢 [PokéRogue 开发者和贡献者](pokerogue-src/CREDITS.md) 提供游戏基础，也感谢提供美术、音乐素材的各公司。特别感谢ChatGPT和Gemini。
 
 本项目为非官方同人作品，与《偶像大师 闪耀色彩》《宝可梦》的官方团队及 PokéRogue 开发团队无隶属关系。相关角色、商标和素材的权利归各自权利人所有。
 
