@@ -48,6 +48,7 @@ export class LoadingScene extends SceneBase {
     // so we should organize these based on type more strongly
     // Load menu images
     this.loadImage("loading_bg", "arenas")
+      .loadImage("title_office", "arenas")
       .loadImage("logo", "")
       .loadImage("logo_fake", "")
       .loadImage(LOADING_WALKER_KEY, "trainer")

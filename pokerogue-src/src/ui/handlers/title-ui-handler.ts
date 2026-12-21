@@ -16,7 +16,7 @@ import type { SettingsUpdateEventArgs } from "#types/event-bus-types";
 import { TimedEventDisplay } from "#ui/event-display";
 import { OptionSelectUiHandler } from "#ui/option-select-ui-handler";
 import { addTextObject } from "#ui/text";
-import { fixedInt, randInt, randItem } from "#utils/common";
+import { randInt, randItem } from "#utils/common";
 import { getEnumValues } from "#utils/enums";
 import i18next, { type TOptions } from "i18next";
 
@@ -29,7 +29,6 @@ export class TitleUiHandler extends OptionSelectUiHandler {
   private playerCountLabel: Phaser.GameObjects.Text;
   private eventDisplay: TimedEventDisplay;
   private appVersionText: Phaser.GameObjects.Text;
-  private snow: Phaser.GameObjects.TileSprite;
   private splashMessageText: Phaser.GameObjects.Text;
 
   private splashMessage: string;
@@ -70,6 +69,8 @@ export class TitleUiHandler extends OptionSelectUiHandler {
       .setName("title")
       .setAlpha(0);
     ui.add(this.titleContainer);
+    this.titleContainer.add(globalScene.add.image(0, 0, "title_office").setOrigin(0).setDisplaySize(width, height));
+    ui.sendToBack(this.titleContainer);
 
     const logo = globalScene.add
       .image(width / 2, 8, this.getLogo()) // formatting
@@ -203,23 +204,15 @@ export class TitleUiHandler extends OptionSelectUiHandler {
       this.eventDisplay.show();
     }
 
-    const now = new Date();
-    if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 15)) {
-      this.addSnow();
-    }
-
-    this.updateTitleStats();
+this.updateTitleStats();
 
     this.titleStatsTimer = setInterval(() => {
       this.updateTitleStats();
     }, 60000);
 
-    globalScene.tweens.add({
-      targets: [this.titleContainer, ui.getMessageHandler().bg],
-      duration: fixedInt(325),
-      alpha: (target: any) => (target === this.titleContainer ? 1 : 0),
-      ease: "Sine.easeInOut",
-    });
+    globalScene.tweens.killTweensOf([this.titleContainer, ui.getMessageHandler().bg]);
+    this.titleContainer.setAlpha(1);
+    ui.getMessageHandler().bg.setAlpha(0);
 
     return true;
   }
@@ -227,21 +220,16 @@ export class TitleUiHandler extends OptionSelectUiHandler {
   public override clear(): void {
     super.clear();
 
-    this.snow?.destroy();
-
-    const ui = this.getUi();
+const ui = this.getUi();
 
     this.eventDisplay?.clear();
 
     this.titleStatsTimer && clearInterval(this.titleStatsTimer);
     this.titleStatsTimer = null;
 
-    globalScene.tweens.add({
-      targets: [this.titleContainer, ui.getMessageHandler().bg],
-      duration: fixedInt(325),
-      alpha: (target: any) => (target === this.titleContainer ? 0 : 1),
-      ease: "Sine.easeInOut",
-    });
+    globalScene.tweens.killTweensOf([this.titleContainer, ui.getMessageHandler().bg]);
+    this.titleContainer.setAlpha(0);
+    ui.getMessageHandler().bg.setAlpha(1);
   }
 
   /**
@@ -255,32 +243,4 @@ export class TitleUiHandler extends OptionSelectUiHandler {
     return aprilFools === !!randInt(FAKE_TITLE_LOGO_CHANCE) ? "logo_fake" : logoKey;
   }
 
-  /** Adds a snow effect on the title screen during the winter season. */
-  private addSnow(): void {
-    const { height, width } = globalScene.scaledCanvas;
-
-    this.snow?.destroy(); // Ensures no duplicate snow layers
-
-    this.snow = globalScene.add //
-      .tileSprite(width, height, width, height, "snow")
-      .setOrigin(1, 1);
-
-    globalScene.tweens.add({
-      targets: this.snow,
-      tilePositionX: { from: 0, to: -512 },
-      tilePositionY: { from: 0, to: -512 },
-      duration: 100000,
-      repeat: -1,
-      yoyo: false,
-      ease: "Linear",
-      onUpdate: () => {
-        if (this.snow) {
-          this.snow.tilePositionX -= 0.5;
-          this.snow.tilePositionY -= 0.5;
-        }
-      },
-    });
-
-    this.titleContainer.addAt(this.snow, 0);
-  }
 }
