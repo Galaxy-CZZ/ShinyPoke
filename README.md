@@ -29,7 +29,9 @@
 
 ## 开始游戏
 
-**Windows 64 位**　去 [Releases](https://github.com/Galaxy-CZZ/ShinyPoke/releases) 下最新的游戏压缩包，完整解压后双击 `ShinyPoke.exe` 就能玩。记得别单独把 exe 拖出来，要保留同目录的其他文件。点右上角绿色的「Download ZIP」下到的只是源码。
+**Windows 64 位（推荐日常游玩）**　去 [Releases](https://github.com/Galaxy-CZZ/ShinyPoke/releases) 下 `ShinyPoke-Windows-x64.zip`，完整解压后双击 `ShinyPoke.exe` 就能玩。记得别单独把 exe 拖出来，要保留同目录的其他文件。点右上角绿色的「Download ZIP」下到的只是源码。
+
+**本地网页版（方便使用测试模式）**　同一 Release 下也提供 `ShinyPoke-Web.zip`，解压后双击 `启动网页版.bat`（需要电脑已装 Python 3），会自动在浏览器打开 `http://127.0.0.1:8000/`。想直接进测试模式可以双击 `启动网页版(测试模式).bat`，或在浏览器地址栏手动加参数。
 
 | 默认键位 | 操作 |
 | --- | --- |
@@ -38,7 +40,24 @@
 | Backspace / X | 取消、返回 |
 | Esc / M | 打开菜单 |
 
-**存档提示**　网页版进度存在当前浏览器的本地数据里，下次继续请用同一个浏览器和地址打开，清缓存可能会丢档。网页版和 Windows 版的存档是分开的。
+**存档提示**　网页版进度存在当前浏览器的本地数据里，下次继续请用同一个浏览器、地址和端口打开，清缓存可能会丢档。Windows EXE 版会额外把存档落盘到 `userData/saves/saves.json`（并留一份 `.bak` 备份）。**两者的存档相互独立、不互通。**
+
+<details>
+<summary>测试模式说明（网页版 URL 参数，含轻微剧透）</summary>
+
+本地网页版打开后，可以在地址栏后面加上以下参数（多个参数用 `&` 连接）：
+
+- `?test=1`：开启测试模式（默认自动开启一击必杀，且敌人等级不会被玩家等级拉高）
+- `?wave=层数`：从指定层数开局，例如 `http://127.0.0.1:8000/?test=1&wave=100`
+- `?oneshot=0` / `?oneshot=1`：单独关闭或开启「玩家打敌人一击必杀」（敌人打玩家仍为正常伤害，满血「结实」仍会触发）
+- `?techI=correct` 或 `wrong`：预设第 25 层灯织的关键选项
+- `?jun=correct` 或 `wrong`：预设第 75 层巡的关键选项
+- `?trinity=1`：开局额外塞一只豆豆鸽进队伍
+
+示例：直接去 100 层验证某条分支，可以访问：
+`http://127.0.0.1:8000/?test=1&wave=100&techI=correct&jun=correct`
+
+</details>
 
 ## 反馈与建议
 
