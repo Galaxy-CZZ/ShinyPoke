@@ -31,7 +31,7 @@
 
 **Windows 64 位（推荐日常游玩）**　去 [Releases](https://github.com/Galaxy-CZZ/ShinyPoke/releases) 下 `ShinyPoke-Windows-x64.zip`，完整解压后双击 `ShinyPoke.exe` 就能玩。记得别单独把 exe 拖出来，要保留同目录的其他文件。点右上角绿色的「Download ZIP」下到的只是源码。
 
-**本地网页版（方便使用测试模式）**　同一 Release 下也提供 `ShinyPoke-Web.zip`，解压后双击 `启动网页版.bat`（需要电脑已装 Python 3），会自动在浏览器打开 `http://127.0.0.1:8000/`。想直接进测试模式可以双击 `启动网页版(测试模式).bat`，或在浏览器地址栏手动加参数。
+**本地网页版（Windows / macOS，方便使用测试模式）**　同一 Release 下也提供 `ShinyPoke-Web.zip`，解压后按系统双击对应脚本（需要电脑已装 Python 3）：Windows 用 `启动网页版(Windows).bat` / `启动网页版-测试模式(Windows).bat`；macOS 用 `启动网页版(Mac).command` / `启动网页版-测试模式(Mac).command`（首次运行若提示无权限，按包内 `测试模式说明.txt` 执行一次 `chmod +x` 即可）。会自动在浏览器打开 `http://127.0.0.1:8000/`。
 
 | 默认键位 | 操作 |
 | --- | --- |
