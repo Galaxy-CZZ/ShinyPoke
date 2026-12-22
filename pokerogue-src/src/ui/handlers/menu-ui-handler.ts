@@ -4,7 +4,6 @@ import { audioManager } from "#app/global-audio-manager";
 import { globalScene } from "#app/global-scene";
 import { handleTutorial, Tutorial } from "#app/tutorial";
 import { bypassLogin, isApp, isBeta, isDev } from "#constants/app-constants";
-import { AdminMode, getAdminModeName } from "#enums/admin-mode";
 import { Button } from "#enums/buttons";
 import { GameDataType } from "#enums/game-data-type";
 import { TextStyle } from "#enums/text-style";
@@ -52,9 +51,6 @@ enum MenuOptions {
   LOG_OUT,
 }
 
-let wikiUrl = import.meta.env.VITE_WIKI_URL;
-const { VITE_DISCORD_URL, VITE_GITHUB_URL, VITE_REDDIT_URL, VITE_DONATE_URL } = import.meta.env;
-
 export class MenuUiHandler extends OptionSelectUiHandler {
   private readonly textPadding = 8;
 
@@ -92,11 +88,6 @@ export class MenuUiHandler extends OptionSelectUiHandler {
     super.setup();
 
     const { ui } = globalScene;
-    // wiki url directs based on languges available on wiki
-    const lang = (i18next.resolvedLanguage ?? "en").slice(0, 2);
-    if (["de", "fr", "ko", "zh"].includes(lang)) {
-      wikiUrl = `https://wiki.pokerogue.net/${lang}:start`;
-    }
 
     this.bgmBar = new BgmBar();
     this.bgmBar.setup();
@@ -437,21 +428,11 @@ export class MenuUiHandler extends OptionSelectUiHandler {
   }
 
   private initCommunityMenuOptions(): void {
-    const ui = this.getUi();
-
     const communityOptions: OptionSelectItem[] = [
       {
-        label: "Wiki",
+        label: "B站",
         handler: () => {
-          window.open(wikiUrl, "_blank")?.focus();
-          return true;
-        },
-        keepOpen: true,
-      },
-      {
-        label: "Discord",
-        handler: () => {
-          window.open(VITE_DISCORD_URL, "_blank")?.focus();
+          window.open("https://space.bilibili.com/175368700", "_blank")?.focus();
           return true;
         },
         keepOpen: true,
@@ -459,87 +440,19 @@ export class MenuUiHandler extends OptionSelectUiHandler {
       {
         label: "GitHub",
         handler: () => {
-          window.open(VITE_GITHUB_URL, "_blank")?.focus();
+          window.open("https://github.com/Galaxy-CZZ/ShinyPoke", "_blank")?.focus();
           return true;
         },
         keepOpen: true,
       },
       {
-        label: "Reddit",
+        label: i18next.t("menuUiHandler:cancel"),
         handler: () => {
-          window.open(VITE_REDDIT_URL, "_blank")?.focus();
+          globalScene.ui.revertMode();
           return true;
         },
-        keepOpen: true,
-      },
-      {
-        label: i18next.t("menuUiHandler:donate"),
-        handler: () => {
-          window.open(VITE_DONATE_URL, "_blank")?.focus();
-          return true;
-        },
-        keepOpen: true,
       },
     ];
-    if (bypassLogin || loggedInUser?.hasAdminRole) {
-      communityOptions.push({
-        label: "Admin",
-        handler: () => {
-          // this is here so that we can skip the menu populating enums that aren't meant for the menu
-          const skippedAdminModes: AdminMode[] = [AdminMode.ADMIN];
-          const options: OptionSelectItem[] = [];
-          Object.values(AdminMode)
-            .filter(v => !skippedAdminModes.includes(v))
-            .forEach(mode => {
-              // this gets all the enums in a way we can use
-              options.push({
-                label: getAdminModeName(mode),
-                handler: () => {
-                  ui.playSelect();
-                  ui.setOverlayMode(
-                    UiMode.ADMIN,
-                    {
-                      buttonActions: [
-                        // we double revert here and below to go back 2 layers of menus
-                        () => {
-                          ui.revertMode();
-                          ui.revertMode();
-                        },
-                        () => {
-                          ui.revertMode();
-                          ui.revertMode();
-                        },
-                      ],
-                    },
-                    // mode is our AdminMode enum
-                    mode,
-                  );
-                  return true;
-                },
-              });
-            });
-          options.push({
-            label: "Cancel",
-            handler: () => {
-              ui.revertMode();
-              return true;
-            },
-          });
-          const yOffset = this.menuMessageBox.displayHeight + 1;
-          const optionSelectConfig: OptionSelectModeConfig = { options, yOffset };
-          globalScene.ui.setOverlayMode(UiMode.OPTION_SELECT, optionSelectConfig);
-          return true;
-        },
-        keepOpen: true,
-      });
-    }
-    communityOptions.push({
-      label: i18next.t("menuUiHandler:cancel"),
-      handler: () => {
-        globalScene.ui.revertMode();
-        return true;
-      },
-    });
     this.communityConfig = {
       xOffset: this.optionSelectBg.displayWidth,
       yOffset: this.menuMessageBox.displayHeight + 1,
